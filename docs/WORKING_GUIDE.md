@@ -43,7 +43,7 @@ Publish only complete, validated snapshots according to the project's policy. Di
 
 ## Versioning and upgrades
 
-Record the approved Datacon release/image used for the delivery. The Tech Lead owns upgrade and supported-release policy; adoption receives compatibility checks. Keep the project binding small and avoid floating tags, implicit startup upgrades or project-owned platform forks. Declare inter-project dependencies through versioned code/data interfaces rather than another developer's checkout paths.
+Record the approved Datacon release/image used for the delivery. Check the [adoption deadlines](RELEASES.md#adoption-deadlines) when a release ships. Complete compatibility checks and merge the reviewed delivery pin within 45 calendar days of an approved minor successor’s publication. Critical security fixes follow the earlier mandatory deadline in the release notes. Keep the project binding small and avoid floating tags, implicit startup upgrades or project-owned platform forks. Declare inter-project dependencies through versioned code/data interfaces rather than another developer's checkout paths.
 
 Treat changed keys, grains, metric meaning, policy and publication cadence as potentially breaking changes, even if the columns remain identical. Review a migration or rebuild plan before changing published state. Keep generated artefacts reproducible from committed inputs.
 
