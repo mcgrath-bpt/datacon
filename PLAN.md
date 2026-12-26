@@ -10,6 +10,8 @@ The [platform and delivery operating model](docs/OPERATING_MODEL.md) clarifies t
 
 The [S1–S5 proof](docs/LOCAL_PIPELINE.md) now connects reference replay to the warehouse and a private catalogue. Five GX Checkpoints and eight measure comparisons cover the pinned snapshots. The [manifest verifier](docs/DELIVERY_WORKSPACES.md#check-delivery-inputs) is reusable across local deliveries. The [semantic and PostgreSQL evidence](docs/evidence/2026-12-26-semantics.md) covers the portable S1–S5 bundle and local S2/S4 transformations. The [authenticated five-service profile](docs/CATALOGUE.md) publishes ownership, lineage and quality history. DEP-002 and native targets remain open.
 
+The [first-run tutorial](docs/ONBOARDING.md) covers the local M1 exercise. DC-006 still needs an independently timed walkthrough.
+
 ## 1. Confirmed direction
 
 - Version infrastructure, dependencies, configuration templates, contracts, semantics, examples, tests, decisions, onboarding and the backlog.

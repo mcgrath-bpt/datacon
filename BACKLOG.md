@@ -98,6 +98,8 @@ Baseline, 2026-12-25: a fresh ARM64 instance (`dc005-baseline-20261225-4ca9a37a`
 
 Turn [the working guide](docs/WORKING_GUIDE.md) into a verified onboarding path: prerequisites, clone/open, project selection, conventions, first replay, first deliberate failure, first tested change and PR. Include branch/review practice, contract evolution, debugging, secrets, reset/recovery and local-versus-target evidence.
 
+**Progress:** [First-run exercise](docs/ONBOARDING.md) and [animated release note](docs/WHATS_NEW.md). A fresh macOS ARM64 checkout at `657a208` passed replay, rejection, practice test and restart checks. The editor configuration was generated. Independent timing and unaided completion remain open.
+
 **Done when:** a person unfamiliar with the project completes the exercise using only the guide; every command is exercised from a fresh checkout; support gaps are corrected and the observed onboarding time is recorded.
 
 ### DC-007 — Pin and diagnose the toolchain
