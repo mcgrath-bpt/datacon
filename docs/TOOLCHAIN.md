@@ -40,7 +40,24 @@ The job shares the instance's persistent `/workspaces` volume and registered hos
 
 The [schema manifest](../platform/schemas.json) records upstream commit, source URL, Git blob identity and SHA-256 for each vendored schema. The files retain the [Apache-2.0 licence](../platform/schemas/LICENSE). Upstream version-named files can change, so version names alone are insufficient pins; see [upstream schema versioning](https://github.com/bitol-io/open-data-contract-standard/blob/d3e1cb3e69849e05c9a7522abed9b27fb9af50d7/schema/README.md).
 
-`contracts.py` checks hashes before selecting the declared `apiVersion`, rejects unsupported versions, and uses a JSON Schema registry without a network retriever. Only local schema references are present. JSON and YAML are supported; input errors report paths/rules without copying data values. A valid schema does not prove business correctness. Opharma's independently vendored schema and reference behaviour remain unchanged.
+`contracts.py` selects the declared `apiVersion`, checks that schema's hash and validates without network access. The report includes the SHA-256 of the original JSON or YAML bytes. Duplicate mapping keys fail before validation. Input errors report paths and rules without copying data values. The schema check verifies structure. Executable quality rules and business correctness need separate checks.
+
+### Export coverage
+
+Use the platform generator for a bounded PostgreSQL subset:
+
+```sh
+./datacon tools -- python /opt/datacon/scripts/contracts.py /workspaces/my-project/example.odcs.yaml --artifact inventory
+./datacon tools -- python /opt/datacon/scripts/contracts.py /workspaces/my-project/example.odcs.yaml --artifact postgres-ddl
+```
+
+Both reports include the source hash and contract ID. Object, column and rule identities use the explicit ODCS ID or fall back to the name within their containing scope. Missing or duplicate identities fail export. The inventory includes rule types so delivery-owned rules remain visible across multi-object bundles.
+
+PostgreSQL export uses explicit, allowlisted physical types and emits required values, single-column uniqueness, ordered primary keys and local foreign keys, including composite keys. Relationships resolve by logical name or local ODCS ID. All tables are created before foreign keys are added. Descriptive fields such as tags, synonyms and deprecation remain in the source. Top-level fields outside the mapping are listed in the report. Unmapped schema and column fields, external relationships and executable quality rules fail generation. The original ODCS bundle remains the source for business rules and contract metadata.
+
+The pinned Data Contract CLI 1.2.8 produced byte-identical PostgreSQL DDL on two offline runs of a single-table ODCS 3.1 fixture. It emitted `id integer not null` and nullable `amount numeric(12,2)`, and omitted the source's uniqueness constraint. The platform generator was separately verified on PostgreSQL 17.7 with exact decimal, NULL, unique and composite primary and foreign key cases.
+
+The offline smoke also generated two equivalent GX suites and loaded five expectations from its integer fixture. DC-011 covers generation of the supported executable GX rule subset, execution and outcome policy. Keep Opharma's five bundles and existing SQL checks in its delivery repository.
 
 ## Read-only diagnosis
 

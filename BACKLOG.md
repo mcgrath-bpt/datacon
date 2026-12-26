@@ -126,9 +126,11 @@ Completed, 2026-10-29: a newly built ARM64 container checked out `b43c6897f6bdda
 
 ### DC-009 — Validate ODCS and generate supported artefacts
 
-**P0 · M1 · OPEN · Owner: contract tooling maintainer · Dependencies: DC-007, DC-008**
+**P0 · M1 · DONE · Owner: contract tooling maintainer · Dependencies: DC-007, DC-008**
 
 Accept ODCS JSON/YAML and explicit 3.1/3.2 versions. Preserve Opharma's five bundles and multi-object identity. Evaluate existing DDL/GX exporters; document type, key, relationship and quality coverage. Record source checksums and stable object/rule IDs.
+
+Completed, 2026-12-26: offline ARM64 checks passed for ODCS 3.1/3.2 JSON and YAML, duplicate-key rejection and deterministic vendor GX export. All five Opharma bundles at `f1d68d0` validated and produced checksummed inventories covering 43 objects. The vendor SQL exporter omitted declared uniqueness, so the platform PostgreSQL generator owns the documented subset. Its 3.1 and 3.2 CLI exports repeated byte-for-byte; an executable SQL quality rule was rejected. In isolated PostgreSQL 17.7 on ARM64, generated DDL preserved exact decimal and NULL values and rejected duplicate composite keys, duplicate unique values and orphan foreign keys. See [export coverage](docs/TOOLCHAIN.md#export-coverage). Delivery-owned executable rules remain in Opharma, with platform GX rule generation and execution tracked under DC-011.
 
 **Done when:** invalid contracts and unsupported executable rules fail clearly; repeated generation is identical; decimal/NULL/composite-key cases are covered; newer fields cannot be silently discarded. Schema evolution is handled through DC-024.
 
