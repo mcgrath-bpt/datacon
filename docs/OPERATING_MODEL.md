@@ -22,7 +22,7 @@ A project can record its approved baseline for reproducibility without becoming 
 
 Checkouts belong in persistent bind mounts or named workspace volumes. Cloning from inside the container is supported; a host-side clone is not required. Docker volumes persist independently of container replacement. See [Docker's volume lifecycle](https://docs.docker.com/engine/storage/volumes/).
 
-Separate containers per task/project remain an option, not a consequence of having separate repositories. Project data/service identities still need isolation. A fresh workspace must not erase the retained dirty workspace. Clean acceptance must exclude inherited personal packages, virtual environments/node_modules and uncontrolled data; simply restarting the container does not achieve this.
+Separate containers per task/project remain an option, not a consequence of having separate repositories. Registered projects use separate PostgreSQL databases and login roles. The shared developer can access all registered checkouts and credentials. A fresh workspace must not erase the retained dirty workspace. Clean acceptance must exclude inherited personal packages, virtual environments/node_modules and uncontrolled data; simply restarting the container does not achieve this.
 
 ## Personal additions and approved dependencies
 

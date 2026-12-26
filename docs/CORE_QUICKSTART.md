@@ -1,12 +1,12 @@
 # First core increment
 
-Updated: 2026-10-30. This core increment implements parts of DC-002/DC-003/DC-007 and completes DC-008's local reference acceptance. Host tests, Compose validation, ARM64 build/smoke, Opharma acceptance and retained/fresh lifecycle checks have passed. WSL and resource-envelope certification remain outstanding; native ARM64 and AMD64 core locks are now qualified in [the core lock report](evidence/2026-10-29-core-locks.md). It is not the complete v1 release: OpenMetadata, GX integration and native Snowflake execution remain on the backlog.
+The immutable [v0.1.0-rc.1](https://github.com/mcgrath-bpt/datacon/releases/tag/v0.1.0-rc.1) core preview builds from source at `1aa9d2c`. The ODCS inventory and PostgreSQL DDL commands landed later in [PR #6](https://github.com/mcgrath-bpt/datacon/pull/6) at `a34552c`. The [core locks](evidence/2026-10-29-core-locks.md) passed on ARM64 and AMD64. Fresh-machine, Windows and capped resource acceptance remain open.
 
 ## Prerequisites
 
 Use macOS or Linux, including the Linux side of WSL 2. The host needs Git, stable Python 3.12 or later, Docker and a Compose plugin supporting `up --wait`. Start Docker Desktop/the Docker daemon and ensure the terminal can access it. Windows acceptance must separately exercise WSL package 3.0.3.
 
-The container targets Python 3.15.2, the latest stable release verified on 2026-10-29. The shell launcher tries installed `python3.15`, `python3.14`, `python3.13`, `python3.12`, then a qualifying `python3`; it rejects pre-releases and versions below 3.12. Set `DATACON_PYTHON` to an executable path for an explicit choice. Editor initialisation uses this same selector. On the current Mac, it selects installed Python 3.14.8; it does not replace Apple's Python or install host packages. `.python-version` records the desired development version for compatible version managers.
+The container targets Python 3.15.2, the latest stable release verified on 2026-10-29. The shell launcher tries installed `python3.15`, `python3.14`, `python3.13`, `python3.12`, then a qualifying `python3`; it rejects pre-releases and versions below 3.12. Set `DATACON_PYTHON` to an executable path for an explicit choice. Editor initialisation uses this same selector. Use `./datacon doctor --json` to check the selected host interpreter. `.python-version` records the desired development version for compatible version managers.
 
 Allocate two CPUs and 4 GiB to Docker for the intended core measurement. The workspace is capped at 768 MiB and the warehouse at 1536 MiB; these limits leave headroom for the VM and do not establish that the target workload fits. Running additional instances increases total consumption.
 
@@ -79,7 +79,7 @@ The warehouse exposes no host port. Use [the delivery workspace commands](DELIVE
 ./datacon --instance delivery-002 down
 ```
 
-`down` removes only the selected instance's containers/network and preserves named volumes. `up` resumes those volumes and credentials. `fresh` requires an unused name and creates separate workspace, home and database volumes; it refuses existing state or Docker resources. It never deletes the retained instance. A new instance is not yet full clean acceptance of a released baseline: immutable platform releases and CI enforcement remain outstanding.
+`down` removes only the selected instance's containers/network and preserves named volumes. `up` resumes those volumes and credentials. `fresh` requires an unused name and creates separate workspace, home and database volumes; it refuses existing state or Docker resources. It never deletes the retained instance. DC-033 also requires a [verified release pin](RELEASES.md#independent-delivery-pin), a committed delivery revision and evidence that personal packages cannot satisfy the run.
 
 Project checkouts live in the `workspaces` volume; personal home state lives in `developer-home`; database files live in `warehouse-data`. Names are scoped by the Compose project `datacon-<instance>`. The explicit `project reset-db` command resets only one managed project database; no checkout reset or volume prune command is supplied. Never use `docker compose down --volumes` for routine shutdown.
 

@@ -1,6 +1,6 @@
 # Platform releases and delivery adoption
 
-Recorded: 2026-10-30. DC-001/DC-032 introduce release preparation and verification. There is **no published approved release yet**. The initial proposed release is a **0.1.0 core preview**, not Datacon v1. [The catalogue](../platform/capabilities.json) describes existing technically qualified capabilities; qualification alone is not delivery approval.
+The immutable [v0.1.0-rc.1](https://github.com/mcgrath-bpt/datacon/releases/tag/v0.1.0-rc.1) core preview builds from source at `1aa9d2c`. The ODCS inventory and PostgreSQL DDL commands landed later in [PR #6](https://github.com/mcgrath-bpt/datacon/pull/6) at `a34552c`. The preview includes a manifest, an example Linux ARM64 delivery pin and qualification evidence. Each delivery reviews its own pin.
 
 ## Identity and support
 
@@ -16,11 +16,11 @@ Current evidence is from an existing macOS ARM64/Docker Desktop host and native 
 
 1. Obtain Tech Lead review of dependency decisions, the capability catalogue, compatibility notes and qualification evidence. Merge through the normal PR route. The deferred reviewer configuration below must be resolved before claiming enforced review.
 2. Use a clean checkout of the exact release commit. Run host tests and appropriate native qualification on ARM64 and AMD64; retain sanitised evidence tied to that commit/runtime fingerprint. Do not reuse old runtime evidence after runtime inputs change. Write final release notes with the scope and explicit unsupported targets.
-3. Prepare the asset outside the checkout or under ignored local state:
+3. Set `NEXT_VERSION` to an unused candidate version without the leading `v`. Prepare the asset outside the checkout or under ignored local state:
 
    ```sh
    ./datacon release catalogue
-   ./datacon release candidate --version 0.1.0-rc.1 --output /tmp/datacon-release.json
+   ./datacon release candidate --version "$NEXT_VERSION" --output /tmp/datacon-release.json
    ```
 
    Candidate generation refuses dirty source, untracked files and ignored runtime overlays. It is deterministic and refuses to overwrite an existing file. It does not execute native qualification, attest the result or grant approval.
@@ -31,15 +31,15 @@ Administrative release verification currently uses GitHub CLI 2.102.0, observed 
 
 ## Independent delivery pin
 
-A delivery commits a small `datacon.lock.json` through its own reviewed PR. It stores identity and requested capabilities only; it does not copy Datacon source or add a competing toolchain. Example shape (replace the explicit placeholders with actual reviewed release values):
+A delivery commits a small `datacon.lock.json` through its own reviewed PR. It stores identity and requested capabilities only; it does not copy Datacon source or add a competing toolchain. The following example uses the published preview commit and manifest digest. Review the target and capabilities for your delivery.
 
 ```json
 {
   "schema_version": 1,
   "repository": "mcgrath-bpt/datacon",
   "release": "v0.1.0-rc.1",
-  "commit": "<40-character platform commit>",
-  "manifest_sha256": "<SHA-256 of the published manifest bytes>",
+  "commit": "1aa9d2cadd48fdc0b50accf8b26f05d6a2198a61",
+  "manifest_sha256": "9d3a2bc18f295083dd2e23a946ca8f2ef38bfe07686ec2262f854d68e4e99629",
   "target": "local-linux-arm64",
   "capabilities": ["workspace-python", "postgres-duckdb", "quality-contracts"]
 }
@@ -53,7 +53,7 @@ Use `local-linux-amd64` for the native AMD64 container runtime. The host evidenc
 
 The command checks the reviewed digest, exact checkout identity, catalogue/policy, requested capabilities and target, then verifies immutable publication, the signed asset attestation and remote tag commit. Any failed gate exits non-zero. `--offline` runs only the content checks and returns `CONTENT_ONLY`; it cannot satisfy release publication or delivery approval. A malicious or unreviewed delivery pin is not a trust root: protect the delivery's pin, lockfiles, CI and dependency manifests with Tech Lead ownership and required review.
 
-`doctor` continues to show an unreleased checkout as development. Readiness and a matching runtime fingerprint are not release approval. Release verification does not execute the delivery, exclude personal package overlays from its runtime or certify its business outputs; the full clean-execution boundary remains DC-033.
+`doctor` reports a static development label for the local build. Use `release verify` to check publication and the delivery pin. Readiness and a matching runtime fingerprint are not release approval. Release verification does not execute the delivery, exclude personal package overlays from its runtime or certify its business outputs; the full clean-execution boundary remains DC-033.
 
 For upgrades, review the release notes and pin diff, select the new commit in a separate platform checkout, and run the project's committed revision in a uniquely named acceptance instance. Preserve the retained instance and its credentials. Promote the delivery pin only after its tests, capability/target checks and migration evidence pass. Roll back by selecting the previous reviewed pin and matching retained state. If a migration changes data incompatibly, restore a tested backup into a new scoped instance; never point older code at incompatible data or reset another project.
 

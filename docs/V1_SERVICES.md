@@ -1,6 +1,6 @@
 # Datacon v1 service inventory
 
-Recorded: 2026-10-29. Status: agreed scope; workspace/warehouse build, smoke and reference acceptance passed on ARM64, while the catalogue group remains planned. See [the core quick-start](CORE_QUICKSTART.md) and [runtime evidence](evidence/2026-10-29-core-runtime.md).
+Updated 2026-12-26. Datacon Compose provides the workspace, warehouse and optional finite toolchain job. DC-018 to DC-020 cover the planned catalogue services and integrations. See the [core quick-start](CORE_QUICKSTART.md).
 
 OpenMetadata is a required part of the Datacon v1 platform. The Tech Lead owns its supported versions, configuration, lifecycle commands, ingestion tooling and integration tests in the platform repository. Delivery repositories supply their own contracts, ownership declarations, semantic definitions, transformation dependencies and quality rules/results. They do not provision a competing catalogue stack.
 
@@ -51,4 +51,4 @@ OpenMetadata packaging, populated project metadata and GX result publication are
 
 Acceptance must demonstrate startup/readiness, migration failure handling, persistence across recreation, a project reset that preserves catalogue records, repeatable ingestion, retained evidence and successful publication retry, matching SDK/server versions, and full/core start-stop behaviour. Record actual host/architecture and resource measurements. Platform-managed volumes and lifecycle commands must preserve both catalogue data and retained project checkouts unless an explicit scoped reset is requested.
 
-Core startup, smoke, reference replay and instance persistence have been demonstrated on macOS ARM64. The complete service inventory, resource envelope and native integrations remain unqualified.
+Core startup, smoke, reference replay and instance persistence have been demonstrated on macOS ARM64 and in native Linux AMD64 CI. The complete service inventory, resource envelope and native integrations remain unqualified.
