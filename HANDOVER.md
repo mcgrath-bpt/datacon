@@ -28,7 +28,7 @@ The preview includes a manifest, an example ARM64 pin and qualification evidence
 - Prefer GX Core, ODCS contracts and versioned semantics. Early Snowflake S2/S4 and a Semantic View precede completion of catalogue integration. Do not silently introduce project-owned toolchains.
 - Aim for a measured 4-GiB/two-vCPU core. This target remains unqualified. Test macOS ARM64, Linux AMD64 and an actual Windows host with WSL package 3.0.3 and a WSL 2 distribution.
 - Prefer the latest stable Python, pinned exactly; workspace target **3.15.2**, host minimum stable **3.12**. The isolated Python 3.14.8 job passed local GX checks and Snowflake connector imports.
-- Use British English, prefer “indifferent”, and use `YYYY-MM-dd` dates with an explicit timezone where needed. “Test yourself, before you wreck yourself.”
+- Use `YYYY-MM-dd` dates with an explicit timezone where needed. “Test yourself, before you wreck yourself.”
 
 ## Runtime state to preserve
 

@@ -67,8 +67,6 @@ During independent evaluation, the builder cannot receive the hidden expected re
 
 Reviewers retain responsibility for meaning, changes to acceptance rules, merge and deployment. A successful visible example is not enough to approve a general pipeline generator.
 
-Use British English in team-facing documentation and responses. Prefer “indifferent” when describing freedom of choice.
-
 Use ISO dates in `YYYY-MM-dd` format, for example `2026-10-29`. Where a time is needed, include 24-hour time with seconds: `YYYY-MM-dd HH:mm:ss`. State the timezone or UTC offset when it matters. Machine-readable timestamps should use ISO 8601 with an explicit offset or `Z`, for example `2026-10-29T08:30:00Z`.
 
 “Test yourself, before you wreck yourself.”

@@ -1,7 +1,5 @@
 # Repository instructions
 
-- Use British English in responses and team-facing documentation.
-- Avoid the word "agnostic"; prefer "indifferent".
 - "Test yourself, before you wreck yourself." Run checks appropriate to the change and report observed results and limitations.
 - Use dates in `YYYY-MM-dd` format. Add `HH:mm:ss` and a timezone or UTC offset where needed; machine timestamps use ISO 8601 with an explicit offset or `Z`.
 - Read [CONTRIBUTING.md](CONTRIBUTING.md), [the operating model](docs/OPERATING_MODEL.md) and the relevant backlog item before implementation.
