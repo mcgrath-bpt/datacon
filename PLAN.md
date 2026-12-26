@@ -1,8 +1,8 @@
 # Datacon implementation plan
 
-Updated: 2026-10-29. Status: ARM64 core build, smoke, Opharma reference and retained/fresh lifecycle acceptance passed. Cross-platform, resource-envelope and native cloud/catalogue qualification remain outstanding. This revision incorporates the confirmed requirements and the review of [Opharma PR #1](https://github.com/mcgrath-bpt/opharma/pull/1). See [the core quick-start](docs/CORE_QUICKSTART.md) and [runtime evidence](docs/evidence/2026-10-29-core-runtime.md) for current commands and limits.
+Updated 2026-12-26. The immutable [v0.1.0-rc.1](https://github.com/mcgrath-bpt/datacon/releases/tag/v0.1.0-rc.1) core preview builds from source at `1aa9d2c`. The ODCS inventory and PostgreSQL DDL commands landed later in [PR #6](https://github.com/mcgrath-bpt/datacon/pull/6) at `a34552c`. See [the backlog](BACKLOG.md) for acceptance evidence.
 
-Datacon is a versioned development environment and engineering handbook. Developers obtain the platform repository, learn the working conventions, and use its container to deliver pipelines in independent Git repositories. Local development is the default; native Snowflake validation arrives in the first two implementation iterations, before the full catalogue integration.
+Datacon is a versioned development environment and engineering handbook. Developers obtain the platform repository, learn the working conventions, and use its container to deliver pipelines in independent Git repositories. Local development is the default; native Snowflake validation awaits development access.
 
 Read [BACKLOG.md](BACKLOG.md) for prioritised, testable work, [the working guide](docs/WORKING_GUIDE.md) for the proposed team workflow, and [the Opharma reference](docs/OPHARMA_REFERENCE.md) for inspected use cases and evidence boundaries.
 
@@ -82,7 +82,7 @@ Git is authoritative for contracts and their managed catalogue fields. Generate 
 
 ### Quality engine decision
 
-GX Core is the preferred starting engine because this is a Python-based workflow with PostgreSQL locally and Snowflake as the target. GX documents both backends and batch-aware validation. Data Contract CLI already exports GX 1.x suites, reducing the amount of custom generation required. This is a fit assessment; the exact pinned versions still need execution tests. See [GX SQL sources](https://docs.greatexpectations.io/docs/core/connect_to_data/sql_data/), [Checkpoints](https://docs.greatexpectations.io/docs/core/trigger_actions_based_on_results/run_a_checkpoint/), and the [GX exporter](https://cli.datacontract.com/exports/great-expectations).
+GX Core is the preferred starting engine because this is a Python-based workflow with PostgreSQL locally and Snowflake as the target. GX documents both backends and batch-aware validation. Data Contract CLI already exports GX 1.x suites, reducing the amount of custom generation required. GX 1.24.1 passed PostgreSQL success and failure fixtures. Data Contract CLI 1.2.8 produced repeatable GX exports. DC-011 covers generated suite execution and outcome policy. See [GX SQL sources](https://docs.greatexpectations.io/docs/core/connect_to_data/sql_data/), [Checkpoints](https://docs.greatexpectations.io/docs/core/trigger_actions_based_on_results/run_a_checkpoint/), and the [GX exporter](https://cli.datacontract.com/exports/great-expectations).
 
 | Choice | Fit here | Consequence |
 | --- | --- | --- |
@@ -180,4 +180,4 @@ The first core milestone is an implementation increment. Datacon v1 must include
 - Semantic tests cover joins, aggregation grain, NULL/zero, time and non-additive measures; native targets have separate acceptance.
 - Agent evaluation uses a separate evaluator and records failed as well as successful attempts.
 
-DC-008's local reference acceptance is complete. Other implementation items remain open or await an external test environment. The core containers have runtime evidence; a complete v1 release, cloud deployment and automated agent workflow remain undelivered.
+DC-007, DC-008 and DC-009 are complete. Windows, resource limits, clean delivery adoption, native Snowflake, the catalogue group and agent evaluation still need acceptance.

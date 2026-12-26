@@ -1,6 +1,6 @@
 # Datacon backlog
 
-Updated: 2026-10-30. Source: confirmed user requirements, [PLAN.md](PLAN.md), and [Opharma PR #1](https://github.com/mcgrath-bpt/opharma/pull/1) at `b43c6897f6bdda2adcf60fc468fe8aaff31f52eb`.
+Updated 2026-12-26. The [reference manifest](platform/reference.json) pins [Opharma PR #1](https://github.com/mcgrath-bpt/opharma/pull/1) at merge commit `f1d68d0`.
 
 This backlog was initially committed in `601cee3`. The canonical remote is [mcgrath-bpt/datacon](https://github.com/mcgrath-bpt/datacon); no GitHub issues have been created. IDs remain stable when items are split or promoted to an issue tracker. Owners below are responsibility types, not assignments sent to individuals.
 
@@ -38,11 +38,13 @@ Create the platform Git repository/history, agree its remote, and commit the des
 
 Progress, 2026-10-29: the user created initial commit `601cee3` on `main`, containing the design and repository conventions. Approved Git writes created `feat/DC-002-core-runtime` with all existing work preserved. The user subsequently supplied the public GitHub repository, now configured as `origin`; its initial MIT licence commit `6b955ac` is preserved alongside the local history. Protected reviews and release policy/locks remain outstanding, so this item stays open.
 
-Progress, 2026-10-30: [release policy and tooling](docs/RELEASES.md) prepare deterministic content-bound manifests and verify independent delivery pins, immutable publication, signed asset attestations and tag commits. The capability catalogue records qualified targets and exclusions; v1 preparation is rejected while scope remains a core preview. Required-check rules and a separate owner-review configuration are reproducible. The user deferred creating the second reviewer account. No approved release has been published; this item remains open.
+Progress, 2026-10-30: [release policy and tooling](docs/RELEASES.md) prepare deterministic content-bound manifests and verify independent delivery pins, immutable publication, signed asset attestations and tag commits. The capability catalogue records qualified targets and exclusions; v1 preparation is rejected while scope remains a core preview. Required-check rules and a separate owner-review configuration are reproducible. The user deferred creating the second reviewer account. Publication was pending at this checkpoint.
 
 Validation, 2026-10-30: required PR/CI checks and future-release immutability are active and read-back verified. All 59 host tests passed under both supported host interpreters tested; native ARM64/AMD64 core and optional-toolchain regressions passed, including full AMD64 delivery checks. Fresh independent checkout/pin and adverse adoption tests passed. [Evidence](docs/evidence/2026-10-30-release-governance.md) records exact commits, artefact hashes and the deferred review/publication gates.
 
 Decision, 2026-10-30: the user enabled repository-administrator `always` bypass and accepted proceeding without a second reviewer account. The checked-in required-check template preserves this exception. Independent review enforcement remains deferred, but is not an operational blocker.
+
+Progress, 2026-12-26. The immutable [v0.1.0-rc.1](https://github.com/mcgrath-bpt/datacon/releases/tag/v0.1.0-rc.1) core preview builds from source at `1aa9d2c`. The ODCS inventory and PostgreSQL DDL commands landed later in [PR #6](https://github.com/mcgrath-bpt/datacon/pull/6) at `a34552c`. Opharma main has no `datacon.lock.json`. Independent adoption and clean execution remain open.
 
 **Done when:** a fresh checkout identifies its approved platform version; release inputs are pinned; a delivery adopts releases under the Tech Lead's compatibility/upgrade policy without sharing platform source/history; initial history and remote location are recorded.
 
@@ -108,7 +110,7 @@ Core lock increment, 2026-10-29: added SHA-256 wheel locks, dated signed Debian 
 
 Handover update, 2026-10-29: user requests the latest stable Python, with 3.12 as the minimum. The workspace candidate is now `python:3.15.2-slim-bookworm`, `.python-version` records 3.15.2, and `rpds-py==2026.9.1` supplies published CPython 3.15 wheel candidates. The host launcher enforces stable Python >=3.12 and selects installed 3.14.8 on this Mac. Docker diagnostics now distinguish `access_denied`. See [HANDOVER.md](HANDOVER.md) for measured checks and remaining qualification.
 
-Toolchain increment, 2026-10-30: the [isolated toolchain](docs/TOOLCHAIN.md) pins GX 1.24.1, Data Contract CLI 1.2.8, SQLAlchemy/PostgreSQL/Snowflake drivers and all transitive wheels under Python 3.14.8, preserving workspace Python 3.15.2. Native ARM64 repeated builds, actual PostgreSQL/GX success/failure/rollback, offline schema/export checks and deliberate integrity failures passed. Schemas are vendored at an exact upstream commit; doctor now reports readiness, input/image identity, paths and resource availability without exposing secrets. Native AMD64 [run 41023704093](https://github.com/mcgrath-bpt/datacon/actions/runs/41023704093) passed both toolchain/core builds and the full delivery workflow. All three artefacts were downloaded, digest-verified and inspected; [final evidence](docs/evidence/2026-10-30-toolchain.md) completes DC-007 technical acceptance. The isolated capability is presented for Tech Lead review in [PR #4](https://github.com/mcgrath-bpt/datacon/pull/4); no release is published. Native Snowflake execution remains DC-014–DC-016.
+Toolchain increment, 2026-10-30: the [isolated toolchain](docs/TOOLCHAIN.md) pins GX 1.24.1, Data Contract CLI 1.2.8, SQLAlchemy/PostgreSQL/Snowflake drivers and all transitive wheels under Python 3.14.8, preserving workspace Python 3.15.2. Native ARM64 repeated builds, actual PostgreSQL/GX success/failure/rollback, offline schema/export checks and deliberate integrity failures passed. Schemas are vendored at an exact upstream commit; doctor now reports readiness, input/image identity, paths and resource availability without exposing secrets. Native AMD64 [run 41023704093](https://github.com/mcgrath-bpt/datacon/actions/runs/41023704093) passed both toolchain/core builds and the full delivery workflow. All three artefacts were downloaded, digest-verified and inspected; [final evidence](docs/evidence/2026-10-30-toolchain.md) completes DC-007 technical acceptance. The isolated capability merged in [PR #4](https://github.com/mcgrath-bpt/datacon/pull/4) and shipped in the core preview. Native Snowflake execution remains DC-014–DC-016.
 
 **Done when:** locked installs work on ARM64 and AMD64; required tools do not use floating latest versions; diagnostics explain missing prerequisites without exposing secrets. Catalogue dependencies may be locked later in DC-018.
 
@@ -120,7 +122,7 @@ Toolchain increment, 2026-10-30: the [isolated toolchain](docs/TOOLCHAIN.md) pin
 
 Fetch PR #1's inspected commit into an independent delivery checkout and run its existing contract, operations and test entry points. Keep SQLite as the initial reference. Capture actual results against the PR's recorded 14-checkpoint baseline; investigate differences and skips instead of copying prior success claims.
 
-Completed, 2026-10-29: a newly built ARM64 container checked out `b43c6897f6bdda2adcf60fc468fe8aaff31f52eb` independently, validated five ODCS bundles, ran 35 tests (34 passed, one expected skip), hydrated/reconciled 14 checkpoints and repeated all 14 with `IDENTICAL_REPLAY`. Every stored table's row multiset was unchanged. [Runtime evidence](docs/evidence/2026-10-29-core-runtime.md) includes source, contract and fixture hashes plus both reports. This completes the local reference scope; DC-007's broader locks and platform qualification remain open.
+Completed, 2026-10-29: a newly built ARM64 container checked out `b43c6897f6bdda2adcf60fc468fe8aaff31f52eb` independently, validated five ODCS bundles, ran 35 tests (34 passed, one expected skip), hydrated/reconciled 14 checkpoints and repeated all 14 with `IDENTICAL_REPLAY`. Every stored table's row multiset was unchanged. [Runtime evidence](docs/evidence/2026-10-29-core-runtime.md) includes source, contract and fixture hashes plus both reports. This completes the local reference scope; DC-007 subsequently qualified the locked toolchain.
 
 **Done when:** a fresh container rebuilds the runtime database, performs identical replay and records new test/reconciliation evidence; source/fixture/contract hashes are attached. Only the agreed public fixture is exposed to builders in later benchmarks.
 
@@ -173,6 +175,8 @@ Link ODCS IDs to entity grains, join/cardinality rules, authoritative sources, t
 ### DC-014 — Bind a bounded Snowflake development environment
 
 **P0 · M0/M2 · NEEDS_ENVIRONMENT · Owner: platform owner · Dependencies: none**
+
+Development credentials are unavailable as of 2026-12-26. Defer native DC-014 to DC-016 checks until access is available.
 
 Identify an existing account, named connection/authentication method, role, warehouse, isolated schema, stage and object-store route. Prepare configuration templates and diagnostics on day one. Scope cleanup, query tags, timeouts and warehouse limits; keep credentials outside the repositories.
 

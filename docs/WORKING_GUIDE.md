@@ -1,6 +1,6 @@
 # Working with Datacon
 
-Status: proposed team conventions and onboarding route. The [core implementation](CORE_QUICKSTART.md) has ARM64 runtime/reference/persistence evidence; independent new-joiner acceptance remains to be exercised.
+The [core quick-start](CORE_QUICKSTART.md) covers the tested local workflow. DC-006 still requires independent onboarding by a new joiner.
 
 ## What belongs where
 
@@ -10,7 +10,7 @@ Status: proposed team conventions and onboarding route. The [core implementation
 
 Commit small, stable evidence summaries and immutable links/checksums; retain full execution artefacts in the project's chosen store or ignored output directory. Never replace a recorded execution result with an assertion that a file exists.
 
-Each delivery remains a separate Git repository. Start the shared Datacon baseline and clone or open one or more delivery repositories inside its persistent workspace; host-mounted checkouts and isolated task containers are also supported. The Tech Lead owns baseline releases and dependency decisions. See the [operating model](OPERATING_MODEL.md).
+Each delivery remains a separate Git repository. Start the shared Datacon baseline and clone or open one or more delivery repositories inside its persistent workspace; use host-mounted checkouts or named volumes. The optional toolchain runs as a finite job. The Tech Lead owns baseline releases and dependency decisions. See the [operating model](OPERATING_MODEL.md).
 
 Personal experimental installs are permitted. Any tool/package/version required by another developer, CI or the delivery must first be agreed with the Tech Lead and provisioned reproducibly through the platform repository. This applies even for a single project. Project lockfiles describe approved application dependencies; they do not replace that approval. The platform may provide optional features or isolated environments to avoid enlarging the default image.
 
@@ -18,10 +18,10 @@ Personal experimental installs are permitted. Any tool/package/version required 
 
 The target onboarding exercise is:
 
-1. Check the documented host/container prerequisites. On Windows, clone into the WSL Linux filesystem and record the WSL package and distribution versions.
-2. Obtain Datacon at the approved release and start a fresh baseline. Read its working rules and supported tool versions.
-3. Clone or open the delivery repository inside the persistent workspace, select its working directory and confirm its identity. A host-side checkout is optional; several projects can share the workspace.
-4. Run the doctor/preflight task, then the reference contract and fixture tests. Start the database only for tasks that need it.
+1. Check the [host prerequisites](CORE_QUICKSTART.md). On Windows, clone into the WSL Linux filesystem and record the WSL package and distribution versions.
+2. Check the [release and delivery pin](RELEASES.md#independent-delivery-pin). The core preview predates the DC-009 exports. Start a fresh instance with `./datacon fresh <unused-name>`.
+3. [Register the delivery checkout](DELIVERY_WORKSPACES.md#register-existing-checkouts) in that instance. Confirm the working directory and project identity.
+4. Run `./datacon --instance <name> doctor --require-ready`, then `./datacon --instance <name> smoke` and `./datacon --instance <name> reference`.
 5. Inspect a contract, a transformation, a semantic definition and the resulting evidence for one use case.
 6. Make an intentional bad-data change in a disposable fixture and observe the expected failure. Restore it and verify the passing path.
 7. Make a small requested delivery change, run affected checks, and prepare a PR that links the requirement, contract and evidence.

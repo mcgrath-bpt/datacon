@@ -1,6 +1,6 @@
 # Optional toolchain and diagnostics
 
-Recorded: 2026-10-30. DC-007 provides a platform-owned, finite tool job alongside the Python 3.15.2 workspace. Delivery business logic remains in independent repositories. These pins and the isolated interpreter are a baseline dependency decision for Tech Lead review through the DC-007 PR; no immutable Datacon release is claimed.
+The immutable [v0.1.0-rc.1](https://github.com/mcgrath-bpt/datacon/releases/tag/v0.1.0-rc.1) core preview builds from source at `1aa9d2c`. The ODCS inventory and PostgreSQL DDL commands landed later in [PR #6](https://github.com/mcgrath-bpt/datacon/pull/6) at `a34552c`. The preview includes the isolated toolchain and offline validation. Use the merged source for the export commands below.
 
 ## Compatibility decision
 
@@ -21,7 +21,7 @@ GX 1.24.1 and Data Contract CLI 1.2.8 declare Python `>=3.10,<3.15`. Use an isol
 
 [Direct requirements](../requirements/toolchain.in), the [complete hash lock](../requirements/toolchain.txt) and [wheel provenance](../requirements/toolchain-wheels.json) record 68 distributions and 83 independently downloaded and SHA-256-verified wheels for CPython 3.14 on Linux ARM64/AMD64. All transitive dependencies are exact. The image uses `--only-binary=:all: --require-hashes`, followed by `pip check`. Bootstrap pip and every OS package come from the [digest-pinned Python image](../containers/toolchain/Dockerfile); no OS packages are installed or updated in that image. Qualification records its complete OS/Python inventories and compares two uncached builds.
 
-The workspace's existing OS snapshot, wheel locks and PostgreSQL/pg_duckdb image pins are retained. Catalogue dependencies remain DC-018. This increment does not implement the complete ODCS-to-GX mapping in DC-009/DC-011 or claim native Snowflake, WSL or 4-GiB resource acceptance.
+DC-011 covers contract-derived GX checks. Native Snowflake, Windows and capped resource acceptance remain open.
 
 ## Run a finite tool job
 
@@ -68,7 +68,7 @@ The offline smoke also generated two equivalent GX suites and loaded five expect
 
 The normal command succeeds when Docker and Compose are accessible, including before initialisation. It reports missing/denied prerequisites, host and daemon architecture, resource availability, repository/state paths, credential-file completeness without reading their values, and selected service states, image identities and configured resource limits. It never initialises credentials or starts services. Docker environment, secret contents and raw connection errors are excluded.
 
-`--require-ready` also requires healthy workspace/warehouse services, matching workspace runtime-input fingerprint and warehouse image digest, and native host/daemon architecture. A retained older image without a fingerprint is visibly unmatched. Run `up` to rebuild it while preserving volumes. The fingerprint covers runtime definitions, scripts, locks and schemas; documentation changes do not alter it. It identifies checkout inputs, not a released/approved baseline. `release` remains null and `runtime_qualification` remains `NOT_EXECUTED`: the doctor does not turn readiness into acceptance evidence.
+`--require-ready` checks service health, the workspace fingerprint, the warehouse image digest, credentials and native architecture. The static development label and null `release` describe local build identity. Check the [published release](RELEASES.md) separately. Use qualification reports for runtime evidence.
 
 ## Refresh and qualification
 
