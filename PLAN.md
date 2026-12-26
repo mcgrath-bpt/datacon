@@ -184,4 +184,4 @@ The first core milestone is an implementation increment. Datacon v1 must include
 - Semantic tests cover joins, aggregation grain, NULL/zero, time and non-additive measures; native targets have separate acceptance.
 - Agent evaluation uses a separate evaluator and records failed as well as successful attempts.
 
-DC-003, DC-007 through DC-013 and DC-033 have local acceptance evidence. The [warehouse evidence](docs/evidence/2026-12-26-warehouse.md) covers the supported PostgreSQL 17.7 workload and the 18.7 candidate. Windows, resource limits, clean delivery adoption, native Snowflake, catalogue adoption and agent evaluation still need acceptance.
+DC-003, DC-007 through DC-013 and DC-033 have local acceptance evidence. The [warehouse evidence](docs/evidence/2026-12-26-warehouse.md) covers the supported PostgreSQL 17.7 workload and the 18.7 candidate. The [Linux container budget](docs/CORE_QUICKSTART.md#measuring-the-core-resource-envelope-dc-005) passed twice. Windows, whole-VM resource limits, delivery adoption, native Snowflake, catalogue adoption and agent evaluation still need acceptance.

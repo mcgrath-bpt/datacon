@@ -88,13 +88,13 @@ Exercise the workflow on an actual Windows host with WSL package 3.0.3 and WSL 2
 
 ### DC-005 — Enforce a modest resource envelope
 
-**P0 · M1 · OPEN · Owner: platform maintainer · Dependencies: DC-002, DC-008, DC-011**
+**P0 · M1 · NEEDS_ENVIRONMENT · Owner: platform maintainer · Dependencies: DC-002, DC-008, DC-011**
 
 Run the core reference under a 4 GiB total container/VM allocation and two vCPUs. Bound PostgreSQL connections, DuckDB memory/threads and validation concurrency. Measure idle/peak memory, elapsed time, disk footprint and warm/cold startup. Catalogue and extra-tool profiles get independent figures.
 
 Baseline, 2026-12-25: a fresh ARM64 instance (`dc005-baseline-20261225-4ca9a37a`) at platform commit `1aa9d2c` passed readiness, core smoke, and all 14 Opharma checkpoints on both initial hydration and replay. The Docker VM reported four CPUs and 14,636,896,256 bytes of memory. A sample taken during the workload showed cgroup peaks to that point of 107,425,792 bytes for the workspace and 123,805,696 bytes for the warehouse, with zero OOM events in both. The capped run still needs end-of-run peaks, VM overhead, timings and disk measurements. The baseline containers and network were removed, with evidence retained in the named workspace volume.
 
-Progress, 2026-12-26. The [Linux budget job](docs/CORE_QUICKSTART.md#measuring-the-core-resource-envelope-dc-005) measures a shared quota for the two core containers. A Docker Desktop VM measurement remains separate.
+Progress, 2026-12-26. The [Linux budget job](docs/CORE_QUICKSTART.md#measuring-the-core-resource-envelope-dc-005) passed twice under a shared two-CPU, 4 GiB limit. Both runs completed all 14 checkpoints and replay with zero OOM events. A capped Docker Desktop VM measurement remains open.
 
 **Done when:** the selected workload finishes without OOMs or missing work under the cap; a regression budget and measurement recipe are checked in. If the target cannot be met, record the measured minimum and an explicit design decision rather than silently raising it.
 

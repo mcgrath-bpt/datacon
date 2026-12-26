@@ -18,6 +18,13 @@ Allocate two CPUs and 4 GiB to Docker for the intended core measurement. The wor
 
 The `core-budget-amd64` CI job runs [the measurement script](../scripts/qualify_budget.py) twice on a dedicated Linux runner with systemd and cgroup v2. Each run puts both core services under a single 200% CPU quota and 4 GiB memory ceiling with swap disabled. It verifies container membership, smoke results, all 14 reference checkpoints, replay, restart and kernel OOM counters. The JSON artifact records startup and replay times, idle and peak bytes, volume sizes and image sizes. Image sizes include shared layers. Fresh startup includes the build and any pulls. The second run can use cached layers.
 
+[AMD64 run 51999956404](https://github.com/mcgrath-bpt/datacon/actions/runs/51999956404) tested PR #15 at head `d6e7811` on 2026-12-26. Both instances completed 14 checkpoints and identical replay with zero OOM events. The [two receipts](evidence/2026-12-26-core-budget.json) record the same runtime fingerprint and Opharma commit. Times are wall-clock seconds. Reference time includes checkout, delivery tests, hydration and replay.
+
+| Instance | Fresh start | Reference | Restart | Fresh idle (MiB) | Shared peak (MiB) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| First | 28.37 | 31.46 | 10.84 | 72.2 | 185.8 |
+| Second | 10.84 | 31.48 | 10.84 | 71.7 | 185.2 |
+
 This budget covers the running services. It excludes BuildKit, the Docker daemon and host overhead. The separate whole-VM procedure follows.
 
 Use a dedicated native Docker daemon with a two-vCPU, 4 GiB allocation. Record the configured allocation and the daemon's reported resources before starting. On a shared Docker Desktop daemon, arrange downtime before changing the allocation. Keep catalogue services and other workloads out of the measurement.

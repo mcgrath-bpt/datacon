@@ -24,7 +24,7 @@ The preview includes a manifest, an example ARM64 pin and qualification evidence
 
 1. Review DEP-002 and plan independent adoption. DC-010 passed twice per image on ARM64. Review the [warehouse evidence](docs/evidence/2026-12-26-warehouse.md) before planning an upgrade. PostgreSQL 17.7 remains the default. The 18.7 candidate needs a separate volume, migration rehearsal and Tech Lead agreement.
 2. Review and adopt a delivery pin under DC-001. Keep the separate ownership decision under DC-032.
-3. Run [DC-005 measurements](docs/CORE_QUICKSTART.md#measuring-the-core-resource-envelope-dc-005) on a dedicated two-vCPU, 4 GiB daemon or arrange downtime first. The 2026-12-25 baseline used four CPUs and 13.6 GiB. Arrange fresh-machine and Windows WSL 3.0.3 acceptance.
+3. Both [Linux container runs](docs/evidence/2026-12-26-core-budget.json) passed. Run [whole-VM DC-005 measurements](docs/CORE_QUICKSTART.md#measuring-the-core-resource-envelope-dc-005) on a dedicated two-vCPU, 4 GiB daemon or arrange downtime first. The 2026-12-25 baseline used four CPUs and 13.6 GiB. Arrange fresh-machine and Windows WSL 3.0.3 acceptance.
 4. Defer native Snowflake checks until credentials are available. Catalogue adoption still requires DEP-002 approval.
 
 ## Decisions to preserve
