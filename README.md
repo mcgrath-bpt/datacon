@@ -35,9 +35,11 @@ The Tech Lead owns Datacon's shared tooling and standards baseline. Developers c
 
 Snowflake Semantic Views and the existing Opharma Power BI TMDL model are distinct native targets. Their shared business meaning will supply context and tests for supervised agent-built pipelines.
 
+The [portable bundle](docs/LOCAL_PIPELINE.md#semantic-bundle) covers S1–S5. PostgreSQL reproduces S2 and S4 from public files. See the [semantic and PostgreSQL evidence](docs/evidence/2026-12-26-semantics.md).
+
 ## Next implementation batch
 
-1. **DC-013**. Extend the semantic bundle with explicit joins, time rules and access intent. The [S1–S5 run](docs/evidence/2026-12-26-scenarios.md) covers the pinned local delivery. DC-010 passed on ARM64 for PostgreSQL 17.7 and the 18.7 candidate. See the [warehouse evidence](docs/evidence/2026-12-26-warehouse.md) for the upgrade decision.
+1. **DC-018**. Qualify the authenticated catalogue lifecycle. The [S1–S5 run](docs/evidence/2026-12-26-scenarios.md) covers the pinned local delivery. DC-010 passed on ARM64 for PostgreSQL 17.7 and the 18.7 candidate. See the [warehouse evidence](docs/evidence/2026-12-26-warehouse.md) for the upgrade decision.
 2. **DC-001, DC-032 and DC-033**. Demonstrate reviewed release adoption in an independent delivery and clean execution without personal dependencies. DEP-001 awaits a Tech Lead decision.
 3. **DC-002 to DC-006**. Verify fresh-machine onboarding, Windows with WSL 3.0.3 and the capped core workload.
-4. **DC-014 to DC-016**. Run S2, S4 and one Semantic View when Snowflake access is available. OpenMetadata integration remains required for v1.
+4. **DC-014 to DC-017**. Run S2, S4 and one Semantic View when Snowflake access is available. OpenMetadata integration remains required for v1.

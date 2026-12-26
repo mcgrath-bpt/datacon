@@ -1,0 +1,159 @@
+{
+  "run": "opharma-2026-12-26T18-58-11Z-efdb13dd",
+  "finished": "2026-12-26T18:58:39.702402+00:00",
+  "registry": "27073c77045040ad84e10495e2a2a19995bfd7b94d1c9fdb0ca8b05ca8bf2cbe",
+  "reference": "f1d68d01e6659ba3b279b98afbb9538cbece7473",
+  "postgresql": {
+    "public_source_replays": 2,
+    "snapshots": {
+      "b001": {
+        "S02": {
+          "rows": 299,
+          "sha256": "b7836180c773950cfde3df8684e47b85580dd0ca4213948da5dd5bfa03df1aa9"
+        },
+        "S04": {
+          "rows": 300,
+          "sha256": "328533feb7bf585528596053c252809979bbc841328c2684a6fa950cd56f76b5"
+        }
+      },
+      "b002": {
+        "S02": {
+          "rows": 300,
+          "sha256": "22ee633c981efebfa311c80eaa4c6b4b685b8e4f18791046e39b51060342ac1a"
+        },
+        "S04": {
+          "rows": 301,
+          "sha256": "4e8cba8f5b0c97b510404b5aa029f5dc521e368a59befcf35f5c462c16f6bd91"
+        }
+      },
+      "b003": {
+        "S02": {
+          "rows": 324,
+          "sha256": "231ae1bf1f539b08ea3df0f8bd8ffb751ce3574db7bb2b2d219a06f1662c9cba"
+        },
+        "S04": {
+          "rows": 325,
+          "sha256": "337eae553ce7356f021adfb4552c572af4fdab1daa2856260eb83a22d333b39f"
+        }
+      },
+      "b004": {
+        "S02": {
+          "rows": 348,
+          "sha256": "05043dd1316f9192851f6473e4d9dd022e054dee59595a74a6ece892db729971"
+        },
+        "S04": {
+          "rows": 349,
+          "sha256": "4777bea38efb814d7dceede8c2ed2816f462ad5d5827c2faa391232f7624b69d"
+        }
+      },
+      "b005": {
+        "S02": {
+          "rows": 368,
+          "sha256": "f0a6147458655bda689c6bff8315804d508c4419cc614a451cb036eb65ed8253"
+        },
+        "S04": {
+          "rows": 372,
+          "sha256": "2fee29e8276a7326a857fcfa050649c46c50ac28e4e05a9b302a91b4ed019f77"
+        }
+      },
+      "b006": {
+        "S02": {
+          "rows": 392,
+          "sha256": "332e7bbe1cf5c4e39aa38cf1f4c9a07fd535434b052110db78e7880f8640121a"
+        },
+        "S04": {
+          "rows": 396,
+          "sha256": "d3e66e7be809c7b2fa3d91dbeb26397b25ef2e8a11e6145d9832be8ba18b4f34"
+        }
+      },
+      "b007": {
+        "S02": {
+          "rows": 416,
+          "sha256": "b7fe92f53da2f95d472a25511930810971036dd58afad8e2c4ffe8890309e585"
+        },
+        "S04": {
+          "rows": 420,
+          "sha256": "004c61ce0f633bd0d48637cfee5a0377c6a4ba4ad9a6ba666db926c3a14f8676"
+        }
+      },
+      "b008": {
+        "S02": {
+          "rows": 440,
+          "sha256": "1abc36a84f5769fc2c6fecf67250d685f05def347162c20bc18595354d3aa04d"
+        },
+        "S04": {
+          "rows": 444,
+          "sha256": "88f9c84b37d41144399ed9ef114167e04c06e4d00ebd09c72e010f075caf7271"
+        }
+      },
+      "b009": {
+        "S02": {
+          "rows": 460,
+          "sha256": "f580d8661ed644fb13799d2ee6ca8f1f3713ac6519e653dac59045986d24ff22"
+        },
+        "S04": {
+          "rows": 467,
+          "sha256": "7f7671a3ea8d7d33d51539db637053fa09187b32312c42d2034c09daf58c8669"
+        }
+      },
+      "b010": {
+        "S02": {
+          "rows": 484,
+          "sha256": "19a35185ce9a28880d7527bf64c07f7dfb8387dcddcf7dc5b0f838cabce9b859"
+        },
+        "S04": {
+          "rows": 491,
+          "sha256": "87a6ef3063816a15e2b11f3517d9e32e77519a3d48db5be48dc49f21bed8720e"
+        }
+      },
+      "b011": {
+        "S02": {
+          "rows": 508,
+          "sha256": "9893cdd99a6bf084d30ebf8bbcca9ae0fdc7fb9c56aa76173832951971a1c88f"
+        },
+        "S04": {
+          "rows": 515,
+          "sha256": "8a98733656ce2a2a03e48ce39cf5eed275a6598104bef7f8fc2da6ba26600152"
+        }
+      },
+      "b012": {
+        "S02": {
+          "rows": 532,
+          "sha256": "6b4edd500857261d39eda3a7aa72a751f9479adb39132e8d2a64f81ee17dc554"
+        },
+        "S04": {
+          "rows": 539,
+          "sha256": "09ad144391b3021e38eb811da86eb6072bd9b79ca52b7fa8a904be3768c5d463"
+        }
+      },
+      "b013": {
+        "S02": {
+          "rows": 552,
+          "sha256": "aeb45d7da238e689f12f78dfb6ed683ea26e167ca13d5d2caf21fcea584315e9"
+        },
+        "S04": {
+          "rows": 562,
+          "sha256": "86f0f5b883bba2ede27bf71ca8a51a49c2b0a95089d7e318b43ffc6ffd6dcc70"
+        }
+      },
+      "b014": {
+        "S02": {
+          "rows": 576,
+          "sha256": "aaf6736f8bb353fcdaf3371319ee03157f0dd564d9b85bb2a81f7cfcc4286e29"
+        },
+        "S04": {
+          "rows": 586,
+          "sha256": "9fb0afb5e1d4d111253b9c9df33f4a20f79d7c39e0bf9ee6d9d07cccafdd0409"
+        }
+      }
+    }
+  },
+  "measures": {
+    "S02": {
+      "Product Interactions": 578
+    },
+    "S04": {
+      "Latest Interactions": 586
+    }
+  }
+}

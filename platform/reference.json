@@ -115,5 +115,11 @@
         }
       ]
     }
+  },
+  "semantic_assets": {
+    "scenarios": "1d07ea3cc08a212df50493ffc350d80471c43604f8c4b34d5edc7f1b6eb06f4e",
+    "access": "420e96348b50035f0ad6bbf914b88de9a9f9da674e2d34fbe8e7d5fec6ffc112",
+    "history": "abe7d4ff813e6f8eb6243d003e88b7e7e26fdb2a0d2eaafb06c6f0571233a06c",
+    "sql_template": "5c1e45bb2f9490c52fe3da6ecd78980f819eda963768881562e1ad149cbfd4b9"
   }
 }
