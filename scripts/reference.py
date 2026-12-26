@@ -31,6 +31,33 @@ def database_snapshot(database):
         return snapshot
 
 
+def input_hashes(project, fixture):
+    hashes = {}
+    for label, base in (("contracts", project / "contracts"), ("public_s3", fixture / "public_s3")):
+        for path in sorted(base.rglob("*")):
+            if path.is_file():
+                hashes[label + "/" + str(path.relative_to(base))] = hashlib.sha256(path.read_bytes()).hexdigest()
+    if not any(k.startswith("public_s3/") for k in hashes):
+        raise RuntimeError("Missing source inputs")
+    return hashes
+
+
+def verify_replay(initial, replay, count):
+    validate_report(initial, count)
+    validate_report(replay, count)
+    batches = [f"b{i:03}" for i in range(1, count + 1)]
+    for report, status in ((initial, "PUBLISHED"), (replay, "IDENTICAL_REPLAY")):
+        points = report["checkpoints"]
+        if list(points) != batches:
+            raise RuntimeError("Missing or out-of-order checkpoint")
+        for batch, point in points.items():
+            hydration = point["hydration"]
+            if (hydration["status"] != status or hydration["batch"] != batch
+                    or hydration["as_of"] != initial["checkpoints"][batch]["hydration"]["as_of"]
+                    or not point["reconciliation"]["passed"]):
+                raise RuntimeError("Checkpoint identity or reconciliation failed for " + batch)
+
+
 def main():
     spec = json.loads((PLATFORM / "platform/reference.json").read_text())
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H-%M-%SZ")
@@ -71,6 +98,7 @@ sys.exit(0 if result.wasSuccessful() else 1)
     initial_report = json.loads(report_file.read_text())
     (evidence / "first-run.json").write_text(json.dumps(initial_report, indent=2) + "\n")
     validate_report(initial_report, spec["expected_checkpoints"])
+    hashes = input_hashes(project, fixture)
     before = database_snapshot(database)
     run(command, project, env)
     report = json.loads(report_file.read_text())
@@ -78,17 +106,15 @@ sys.exit(0 if result.wasSuccessful() else 1)
     validate_report(report, spec["expected_checkpoints"])
     if database_snapshot(database) != before:
         raise RuntimeError("Identical replay changed stored table rows")
-    hashes = {}
-    for label, base in (("contracts", project / "contracts"), ("public_s3", fixture / "public_s3")):
-        for path in sorted(base.rglob("*")):
-            if path.is_file():
-                hashes[label + "/" + str(path.relative_to(base))] = hashlib.sha256(path.read_bytes()).hexdigest()
+    verify_replay(initial_report, report, spec["expected_checkpoints"])
+    if hashes != input_hashes(project, fixture):
+        raise RuntimeError("Reference inputs changed during replay")
     summary = {"recorded_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                "reference_commit": revision, "python": sys.version, "tests": tests,
                "checkpoints": len(report["checkpoints"]), "identical_replay": True,
-               "file_sha256": hashes, "snowflake": "NOT_EXECUTED", "passed": True}
+               "table_sha256": before, "file_sha256": hashes, "snowflake": "NOT_EXECUTED", "passed": True}
     (evidence / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
-    print(json.dumps({"passed": True, "checkout": str(destination), "evidence": str(evidence)}, indent=2))
+    print(json.dumps({"passed": True, "checkout": str(destination), "evidence": str(evidence)}))
 
 
 def validate_report(report, expected):

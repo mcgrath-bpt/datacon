@@ -1,0 +1,86 @@
+# Private, synthetic reference catalogue. No host ports or external networks.
+name: dcmeta-${DATACON_INSTANCE:?select an instance}
+
+x-server: &server
+  image: docker.getcollate.io/openmetadata/server:2.0.5@sha256:ede23602d8e7cc2447e14f67b36d8ee2e468671fb3157a39e776ecfd6d7cc11b
+  environment:
+    DB_DRIVER_CLASS: org.postgresql.Driver
+    DB_SCHEME: postgresql
+    DB_HOST: metadata-db
+    DB_PORT: "5432"
+    DB_USER: catalogue
+    OM_DATABASE: catalogue
+    DB_PARAMS: sslmode=disable
+    ELASTICSEARCH_HOST: metadata-search
+    SEARCH_TYPE: elasticsearch
+    PIPELINE_SERVICE_CLIENT_ENABLED: "false"
+    AUTHENTICATION_PROVIDER: basic
+    AUTHORIZER_CLASS_NAME: org.openmetadata.service.security.NoopAuthorizer
+    AUTHORIZER_REQUEST_FILTER: org.openmetadata.service.security.NoopFilter
+    OPENMETADATA_HEAP_OPTS: "-Xmx1G -Xms512M"
+  secrets: [catalogue_password]
+  entrypoint: ["/bin/bash", "-ec", 'export DB_USER_PASSWORD="$$(cat /run/secrets/catalogue_password)"; exec /bin/bash "$$@"', "--"]
+
+services:
+  metadata-db:
+    image: postgres:17.7-alpine@sha256:bb377b7239d2774ac8cc76f481596ce96c5a6b5e9d141f6d0a0ee371a6e7c0f2
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: catalogue
+      POSTGRES_DB: catalogue
+      POSTGRES_PASSWORD_FILE: /run/secrets/catalogue_password
+    secrets: [catalogue_password]
+    volumes: [metadata-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "catalogue"]
+      interval: 5s
+      retries: 20
+
+  metadata-search:
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.3.0@sha256:4f6bdcb742e892539c6ac49b0dd3e4e182e90218546e8c6a22db378c344acb60
+    restart: unless-stopped
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: "-Xms768m -Xmx768m"
+    volumes: [metadata-index:/usr/share/elasticsearch/data]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=5s"]
+      interval: 5s
+      retries: 25
+
+  migrate:
+    <<: *server
+    restart: "no"
+    command: ["./bootstrap/openmetadata-ops.sh", "migrate"]
+    depends_on:
+      metadata-db: {condition: service_healthy}
+      metadata-search: {condition: service_healthy}
+
+  openmetadata:
+    <<: *server
+    restart: unless-stopped
+    command: ["/openmetadata-start.sh"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8585/api/v1/system/version"]
+      interval: 5s
+      retries: 40
+
+  publish:
+    profiles: [jobs]
+    image: docker.getcollate.io/openmetadata/ingestion:2.0.5@sha256:03198edfe7b4ded16e7521bb7ceb7b881c8fcb3e5250397d069bdedbbb2e98be
+    restart: "no"
+    entrypoint: ["python", "/opt/datacon/publish.py"]
+    volumes: ["./scripts/publish.py:/opt/datacon/publish.py:ro"]
+
+networks:
+  default:
+    internal: true
+secrets:
+  catalogue_password:
+    file: ${DATACON_STATE_DIR:?select an instance}/catalogue_password
+volumes:
+  metadata-data:
+  metadata-index:

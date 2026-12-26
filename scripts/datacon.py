@@ -190,10 +190,10 @@ def doctor(instance, as_json=False, require_ready=False):
     return 0 if prerequisites and (not require_ready or ready) else 1
 
 
-def assert_unused(instance, env):
+def assert_unused(instance, env, prefix="datacon-"):
     for kind in ("container", "volume"):
         result = run(["docker", kind, "ls", *(["--all"] if kind == "container" else []),
-                      "--filter", "label=com.docker.compose.project=datacon-" + instance,
+                      "--filter", "label=com.docker.compose.project=" + prefix + instance,
                       "--format", "{{.Name}}" if kind == "volume" else "{{.Names}}"],
                      env=env, capture=True, timeout=15)
         if result.stdout.strip():
@@ -201,8 +201,65 @@ def assert_unused(instance, env):
     # Also protect volumes created/restored without Compose labels.
     result = run(["docker", "volume", "ls", "--format", "{{.Name}}"],
                  env=env, capture=True, timeout=15)
-    if any(name.startswith("datacon-" + instance + "_") for name in result.stdout.splitlines()):
+    if any(name.startswith(prefix + instance + "_") for name in result.stdout.splitlines()):
         raise DataconError("A named volume already uses this instance's prefix. Choose another name or restore its original credentials.")
+
+
+def job(command, env, output=None, payload=None):
+    result = subprocess.run(command, env=env, text=True, stdout=subprocess.PIPE, input=payload)
+    if result.stdout and result.stdout.splitlines()[-1].startswith("{"):
+        receipt = json.loads(result.stdout.splitlines()[-1])
+        if output:
+            projects.save_json(output, receipt)
+        result.check_returncode()
+        return receipt
+    result.check_returncode()
+    raise DataconError("Missing job receipt")
+
+
+def catalogue(instance, env, action):
+    state = state_path(instance)
+    password = state / "catalogue_password"
+    proof = state / "pipeline.json"
+    if not proof.exists():
+        raise DataconError("No pipeline evidence for this instance.")
+    command = ["docker", "compose", "--project-name", "dcmeta-" + instance,
+               "--file", str(ROOT / "compose.catalogue.yaml")]
+    if action == "down":
+        run(command + ["down"], env=env)
+        return
+    report = json.loads(proof.read_text())
+    if report["outcome"] != "PASS":
+        raise DataconError("The pipeline failed. Publication refused.")
+    if not password.exists():
+        assert_unused(instance, env, prefix="dcmeta-")
+        with password.open("x") as stream:
+            os.chmod(password, 0o444)
+            stream.write(secrets.token_urlsafe(32) + "\n")
+    run(command + ["up", "-d", "--wait", "--wait-timeout", "300", "openmetadata"], env=env)
+    receipt = job(command + ["run", "--rm", "--no-deps", "-T", "publish"], env,
+                  payload=json.dumps(report))
+    previous = state / "publication.json"
+    if previous.exists() and json.loads(previous.read_text()) != receipt:
+        raise DataconError("Catalogue identifiers changed. Inspect the retained publication.")
+    projects.save_json(previous, receipt)
+    print(json.dumps(receipt))
+
+
+def pipeline(instance, env, publish):
+    assert_unused(instance, env)
+    state = initialise(instance, fresh=True)
+    run(compose(instance, "up", "--detach", "--build", "--wait", "--wait-timeout", "120",
+                "workspace", "warehouse"), env=env)
+    receipt = job(compose(instance, "exec", "-T", "workspace", "/opt/datacon/venv/bin/python",
+                          "/opt/datacon/scripts/reference.py"), env)
+    name = Path(receipt["checkout"]).name
+    proof = state / "pipeline.json"
+    result = job(compose(instance, "run", "--rm", "--no-deps", "--build", "-T", "toolchain",
+                         "python", "/opt/datacon/scripts/local_pipeline.py", name), env, proof)
+    print(f'{result["outcome"]} {result["snapshot"]}, {len(result["checks"])} GX checks. Evidence in {proof}')
+    if publish:
+        catalogue(instance, env, "publish")
 
 
 def main(argv=None):
@@ -219,6 +276,11 @@ def main(argv=None):
     start = commands.add_parser("up", help="Build and start the core; resume persistent volumes")
     start.add_argument("--workspace-only", action="store_true")
     fresh = commands.add_parser("fresh", help="Start a new named instance without altering retained work")
+    delivery = commands.add_parser("pipeline", help="Run the local S2 proof on an unused instance")
+    delivery.add_argument("name")
+    delivery.add_argument("--catalogue", action="store_true")
+    metadata = commands.add_parser("catalogue", help="Publish retained S2 evidence or stop its private catalogue")
+    metadata.add_argument("operation", choices=("publish", "down"))
     fresh.add_argument("name")
     fresh.add_argument("--workspace-only", action="store_true")
     commands.add_parser("config", help="Validate Compose configuration without starting containers")
@@ -236,8 +298,14 @@ def main(argv=None):
     releases.add_parser(commands)
     args = parser.parse_args(argv)
     try:
-        instance = instance_name(args.name if args.action == "fresh" else args.instance)
+        instance = instance_name(args.name if args.action in ("fresh", "pipeline") else args.instance)
         env = environment(instance)
+        if args.action == "pipeline":
+            pipeline(instance, env, args.catalogue)
+            return 0
+        if args.action == "catalogue":
+            catalogue(instance, env, args.operation)
+            return 0
         if args.action == "release":
             return releases.handle(args, ROOT)
         if args.action == "project":

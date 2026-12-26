@@ -10,6 +10,27 @@ permissions:
   contents: read
 
 jobs:
+  snapshot-amd64:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Reconcile the pinned snapshot and exercise rejection cases
+        run: |
+          ./datacon pipeline snapshot
+          run=$(jq -er '.run' .local/instances/snapshot/pipeline.json)
+          ./datacon --instance snapshot tools -- python /opt/datacon/scripts/qualify_snapshot.py "$run"
+      - name: Retain the snapshot evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: snapshot-amd64
+          path: .local/instances/snapshot/pipeline.json
+          include-hidden-files: true
+          retention-days: 30
+
   warehouse-pg18-amd64:
     runs-on: ubuntu-24.04
     timeout-minutes: 8

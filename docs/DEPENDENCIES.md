@@ -26,3 +26,9 @@ The existing quality capability illustrates platform provision: DC-007 introduce
 - **Remaining evidence:** Tech Lead decision, exact pins/provision, both native runs, immutable release, delivery adoption and remote review rejection. The host negative test is useful evidence for the pin boundary; it is not completion of this process.
 
 No unrequested dependency is introduced solely to make the backlog appear complete. DC-032 remains open until the approved example and remote enforcement have been demonstrated.
+
+## DEP-002
+
+Pending Tech Lead review. The optional [private catalogue experiment](LOCAL_PIPELINE.md) exercises the v1 publication interface without changing delivery prerequisites. [Compose](../compose.catalogue.yaml) pins OpenMetadata server and ingestion images 2.0.5, PostgreSQL 17.7 Alpine and Elasticsearch 9.3.0 by digest. The ingestion image reports SDK 2.0.5.1. Publication uses the HTTP API. No native Snowflake packages change.
+
+Before adoption, qualify authenticated operation, backup and recovery, resource limits, supported hosts and quality history. Keep this synthetic trial off shared networks. No release or delivery pin includes this capability.

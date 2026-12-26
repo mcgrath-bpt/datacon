@@ -5,5 +5,12 @@
   "subdirectory": "pharma-commercial-lab",
   "expected_checkpoints": 14,
   "expected_tests": 35,
-  "expected_skipped_tests": 1
+  "expected_skipped_tests": 1,
+  "s2": {
+    "model_sha256": "5a90714b628b2488d7510ec5ea05f6789a0014914212175f44423b2b5ff3b6f8",
+    "inputs_sha256": "3e6b5df76809c3b377cc76926ba80e525f2f94f401582e2f5a99a159817200ac",
+    "snapshot": "b014",
+    "rows": 576,
+    "total": 578
+  }
 }
