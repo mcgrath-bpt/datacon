@@ -1,0 +1,74 @@
+[
+  {
+    "instance": "budget-72c5ad41d4",
+    "seconds": {
+      "fresh": 28.37,
+      "fresh_smoke": 0.41,
+      "reference": 31.46,
+      "resume": 10.84,
+      "resume_smoke": 0.36
+    },
+    "fresh_idle_bytes": 75665408,
+    "baseline": "a16a3416cbdc9c9d822e19541c0a76dc79f3ba49fc9dcc603db9101fa060acc2",
+    "checkpoints": 14,
+    "reference": "f1d68d01e6659ba3b279b98afbb9538cbece7473",
+    "fresh_memory": {
+      "peak_bytes": 194826240,
+      "oom": 0,
+      "oom_kill": 0
+    },
+    "resume_idle_bytes": 116318208,
+    "resume_memory": {
+      "peak_bytes": 194826240,
+      "oom": 0,
+      "oom_kill": 0
+    },
+    "storage": {
+      "workspace_KiB": 35172,
+      "workspace_image_bytes": 244597589,
+      "warehouse_KiB": 47220,
+      "warehouse_image_bytes": 589476614
+    },
+    "final": {
+      "peak_bytes": 194826240,
+      "oom": 0,
+      "oom_kill": 0
+    }
+  },
+  {
+    "instance": "budget-ebc1159baf",
+    "seconds": {
+      "fresh": 10.84,
+      "fresh_smoke": 0.36,
+      "reference": 31.48,
+      "resume": 10.84,
+      "resume_smoke": 0.36
+    },
+    "fresh_idle_bytes": 75157504,
+    "baseline": "a16a3416cbdc9c9d822e19541c0a76dc79f3ba49fc9dcc603db9101fa060acc2",
+    "checkpoints": 14,
+    "reference": "f1d68d01e6659ba3b279b98afbb9538cbece7473",
+    "fresh_memory": {
+      "peak_bytes": 194220032,
+      "oom": 0,
+      "oom_kill": 0
+    },
+    "resume_idle_bytes": 115286016,
+    "resume_memory": {
+      "peak_bytes": 194220032,
+      "oom": 0,
+      "oom_kill": 0
+    },
+    "storage": {
+      "workspace_KiB": 35172,
+      "workspace_image_bytes": 244597589,
+      "warehouse_KiB": 47220,
+      "warehouse_image_bytes": 589476614
+    },
+    "final": {
+      "peak_bytes": 194220032,
+      "oom": 0,
+      "oom_kill": 0
+    }
+  }
+]

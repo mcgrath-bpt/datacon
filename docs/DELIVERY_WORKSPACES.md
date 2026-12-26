@@ -2,6 +2,8 @@
 
 Updated: 2026-10-30. The `project` commands attach independent repositories to one Datacon instance and give each a database, login role and persistent credential. They use the existing approved core dependencies. See [observed acceptance](evidence/2026-10-30-delivery-workspaces.md) for native runs and graphical editor evidence.
 
+For a committed revision on a verified release, use [clean acceptance](CLEAN_ACCEPTANCE.md). The commands below work with your retained edits.
+
 ## Register existing checkouts
 
 Run host commands from Datacon. Choose an instance name; `init` creates its local state without starting services. A host binding requires an existing Git checkout root. Paths with spaces and dollar signs are supported; quote them in your shell.

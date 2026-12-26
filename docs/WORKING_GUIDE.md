@@ -44,7 +44,7 @@ Keep curated synthetic fixtures in Git. Use immutable references for larger data
 
 Begin with doctor output, service readiness and the failed step's structured report. Identify the platform version, delivery commit, project name, input release and contract fingerprint before comparing two runs.
 
-Resume retains chosen personal work and installed experiments. Fresh starts a clean approved baseline in an isolated task workspace without deleting retained checkouts. Keep code on persistent storage rather than only in a disposable container layer. A clean acceptance run uses a committed revision and excludes inherited personal packages, virtual environments/node_modules and uncontrolled data state; a restart alone is not sufficient.
+Resume retains chosen personal work and installed experiments. The `fresh` command uses the current platform checkout. Use [clean acceptance](CLEAN_ACCEPTANCE.md) to verify and run a pinned release. Keep code on persistent storage rather than only in a disposable container layer. A clean acceptance run uses a committed revision and excludes inherited personal packages, virtual environments/node_modules and uncontrolled data state; a restart alone is not sufficient.
 
 Normal stop/start preserves volumes. A destructive reset must be explicit and scoped to the named project; never use a global Docker prune as ordinary recovery. CI must reproduce delivery without personal additions, and required Tech Lead review must cover changes to baseline/dependency requirements. These enforcement controls are tracked in DC-032/DC-033.
 

@@ -38,7 +38,7 @@ Illustrative persistent workspace layout, visible inside the container through a
 
 Start the approved Datacon environment, then clone or open delivery repositories inside its persistent workspace. Host-side checkouts can also be mounted. Make released platform tools and guidance available separately, such as `/opt/datacon`. One workspace may hold several projects; isolated instances remain available for individual tasks. Container recreation must preserve retained uncommitted work.
 
-A minimal compatibility declaration, such as `.datacon/project.yaml`, can record the approved baseline release/image and selected platform capabilities. Working-directory, target and command metadata can be added when needed; this must not define a competing toolchain or import Datacon source. For Opharma, the working subdirectory is `pharma-commercial-lab/`; adoption must not require moving its existing files.
+A delivery commits `datacon.lock.json` with its release identity and selected capabilities. The [acceptance command](docs/CLEAN_ACCEPTANCE.md) verifies the pin and tests a separate checkout. Working-directory, target and command metadata can be added when needed; this must not define a competing toolchain or import Datacon source. For Opharma, the working subdirectory is `pharma-commercial-lab/`; adoption must not require moving its existing files.
 
 Keep machine-specific paths in an ignored local registry. Do not copy a delivery repository into the platform repository or require submodules. An optional delivery Dev Container descriptor may reference the approved image for convenience; it must not become a separately maintained baseline.
 
@@ -184,4 +184,4 @@ The first core milestone is an implementation increment. Datacon v1 must include
 - Semantic tests cover joins, aggregation grain, NULL/zero, time and non-additive measures; native targets have separate acceptance.
 - Agent evaluation uses a separate evaluator and records failed as well as successful attempts.
 
-DC-007 through DC-013 have local acceptance evidence. The [warehouse evidence](docs/evidence/2026-12-26-warehouse.md) covers the supported PostgreSQL 17.7 workload and the 18.7 candidate. Windows, resource limits, clean delivery adoption, native Snowflake, catalogue adoption and agent evaluation still need acceptance.
+DC-003, DC-007 through DC-013 and DC-033 have local acceptance evidence. The [warehouse evidence](docs/evidence/2026-12-26-warehouse.md) covers the supported PostgreSQL 17.7 workload and the 18.7 candidate. The [Linux container budget](docs/CORE_QUICKSTART.md#measuring-the-core-resource-envelope-dc-005) passed twice. Windows, whole-VM resource limits, delivery adoption, native Snowflake, catalogue adoption and agent evaluation still need acceptance.
