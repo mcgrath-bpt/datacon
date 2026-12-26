@@ -10,6 +10,31 @@ The container targets Python 3.15.2, the latest stable release verified on 2026-
 
 Allocate two CPUs and 4 GiB to Docker for the intended core measurement. The workspace is capped at 768 MiB and the warehouse at 1536 MiB; these limits leave headroom for the VM and do not establish that the target workload fits. Running additional instances increases total consumption.
 
+### Measuring the core resource envelope (DC-005)
+
+Use a dedicated native Docker daemon with a two-vCPU, 4 GiB allocation. Record the configured allocation and the daemon's reported resources before starting. On a shared Docker Desktop daemon, arrange downtime before changing the allocation. Keep catalogue services and other workloads out of the measurement.
+
+```sh
+docker info --format 'CPUs={{.NCPU}} memory_bytes={{.MemTotal}} architecture={{.Architecture}}'
+docker ps --format '{{.Names}} {{.Status}}'
+instance="dc005-$(date -u +%Y%m%d%H%M%S)"
+time ./datacon fresh "$instance"
+./datacon --instance "$instance" doctor --require-ready --json
+docker stats --no-stream "datacon-$instance-workspace-1" "datacon-$instance-warehouse-1"
+time ./datacon --instance "$instance" smoke
+time ./datacon --instance "$instance" reference
+for service in workspace warehouse; do
+  docker exec "datacon-$instance-$service-1" sh -c 'cat /sys/fs/cgroup/memory.peak /sys/fs/cgroup/memory.events'
+done
+docker system df -v
+./datacon --instance "$instance" down
+time ./datacon --instance "$instance" up
+./datacon --instance "$instance" doctor --require-ready --json
+./datacon --instance "$instance" down
+```
+
+Record whether the first start included image pulls or builds. Sample VM memory before startup and throughout the workload using the VM host's process or hypervisor metrics, recording the metric and sampling interval. Container memory peaks can occur at different times and exclude VM overhead. Use the disk report to identify the instance volumes and image footprint, including shared layers. Retain the reference reports and confirm 14 checkpoints on initial hydration and replay. Repeat on a second fresh instance before setting a regression budget. Record any OOM, restart or incomplete run and retain the named volumes for inspection.
+
 Run commands below from the Datacon checkout. No host Python packages are required for the launcher or its tests.
 
 ```sh
