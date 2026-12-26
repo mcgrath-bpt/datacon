@@ -1,0 +1,911 @@
+{
+  "run": "opharma-2026-12-26T09-32-11Z-6a48980d",
+  "outcome": "ALERT",
+  "snowflake": "NOT_EXECUTED",
+  "reference": "f1d68d01e6659ba3b279b98afbb9538cbece7473",
+  "inputs_sha256": "3e6b5df76809c3b377cc76926ba80e525f2f94f401582e2f5a99a159817200ac",
+  "scenarios": {
+    "S01": {
+      "snapshot": "b014",
+      "as_of": "2026-10-14T06:00:00Z",
+      "semantic": {
+        "annotations": {
+          "ContractId": "pharma.commercial.consumption",
+          "ContractVersion": "0.2.0",
+          "RegistrySHA256": "27073c77045040ad84e10495e2a2a19995bfd7b94d1c9fdb0ca8b05ca8bf2cbe",
+          "Grain": "one currently consented approved interaction per reporting snapshot",
+          "SourceObject": "consumption_s01_engagement_current"
+        },
+        "columns": {
+          "snapshot_id": "text",
+          "as_of": "timestamptz",
+          "activity_key": "text",
+          "customer_key": "text",
+          "activity_date": "date",
+          "consent_status": "text"
+        },
+        "table": "consumption_s01_engagement",
+        "required": [
+          "snapshot_id",
+          "as_of",
+          "activity_key",
+          "customer_key",
+          "activity_date",
+          "consent_status"
+        ],
+        "key": [
+          "snapshot_id",
+          "activity_key"
+        ],
+        "name": "S1 Engagement",
+        "measures": {
+          "Engagement Activities": "DISTINCTCOUNT('S1 Engagement'[activity_key])"
+        },
+        "minimum": {},
+        "model": "https://github.com/mcgrath-bpt/opharma/blob/f1d68d01e6659ba3b279b98afbb9538cbece7473/pharma-commercial-lab/integrations/powerbi/PharmaCommercial.SemanticModel/definition/tables/S1%20Engagement.tmdl",
+        "model_sha256": "ff42cbf72cbe55ce71f92caf1b486f1da505365337bf7a3238aff0d9618155c6",
+        "contract": "https://github.com/mcgrath-bpt/opharma/blob/f1d68d01e6659ba3b279b98afbb9538cbece7473/pharma-commercial-lab/contracts/odcs/consumption.odcs.json"
+      },
+      "expected": 549,
+      "checks": {
+        "properties": {
+          "outcome": "PASS",
+          "expectation": "expect_table_columns_to_match_ordered_list",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column_list": [
+              "snapshot_id",
+              "as_of",
+              "activity_key",
+              "customer_key",
+              "activity_date",
+              "consent_status"
+            ]
+          },
+          "observed": [
+            "snapshot_id",
+            "as_of",
+            "activity_key",
+            "customer_key",
+            "activity_date",
+            "consent_status"
+          ]
+        },
+        "reconciliation": {
+          "outcome": "PASS",
+          "expectation": "expect_table_row_count_to_equal",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "value": 549
+          },
+          "observed": 549
+        },
+        "uniqueGrain": {
+          "outcome": "PASS",
+          "expectation": "expect_compound_columns_to_be_unique",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column_list": [
+              "snapshot_id",
+              "activity_key"
+            ]
+          },
+          "observed": 0
+        },
+        "snapshot_id.required": {
+          "outcome": "PASS",
+          "expectation": "expect_column_values_to_not_be_null",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column": "snapshot_id"
+          },
+          "observed": 0
+        },
+        "as_of.required": {
+          "outcome": "PASS",
+          "expectation": "expect_column_values_to_not_be_null",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column": "as_of"
+          },
+          "observed": 0
+        },
+        "activity_key.required": {
+          "outcome": "PASS",
+          "expectation": "expect_column_values_to_not_be_null",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column": "activity_key"
+          },
+          "observed": 0
+        },
+        "customer_key.required": {
+          "outcome": "PASS",
+          "expectation": "expect_column_values_to_not_be_null",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column": "customer_key"
+          },
+          "observed": 0
+        },
+        "activity_date.required": {
+          "outcome": "PASS",
+          "expectation": "expect_column_values_to_not_be_null",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column": "activity_date"
+          },
+          "observed": 0
+        },
+        "consent_status.required": {
+          "outcome": "PASS",
+          "expectation": "expect_column_values_to_not_be_null",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column": "consent_status"
+          },
+          "observed": 0
+        }
+      },
+      "rates": [
+        {
+          "scope": "ALL",
+          "numerator": 18,
+          "denominator": 579,
+          "threshold": 0.02,
+          "status": "ALERT",
+          "postgresql": "ALERT"
+        }
+      ],
+      "expected_measures": [
+        549
+      ],
+      "quality": "ALERT",
+      "observed": {
+        "Engagement Activities": 549
+      }
+    },
+    "S02": {
+      "snapshot": "b014",
+      "as_of": "2026-10-14T06:00:00Z",
+      "semantic": {
+        "annotations": {
+          "ContractId": "pharma.commercial.consumption",
+          "ContractVersion": "0.2.0",
+          "RegistrySHA256": "27073c77045040ad84e10495e2a2a19995bfd7b94d1c9fdb0ca8b05ca8bf2cbe",
+          "Grain": "one customer/product/activity date per reporting snapshot",
+          "SourceObject": "consumption_s02_product_activity_current"
+        },
+        "columns": {
+          "snapshot_id": "text",
+          "as_of": "timestamptz",
+          "customer_key": "text",
+          "product_code": "text",
+          "activity_date": "date",
+          "brand": "text",
+          "therapy": "text",
+          "interaction_count": "bigint"
+        },
+        "table": "consumption_s02_product_activity",
+        "required": [
+          "snapshot_id",
+          "as_of",
+          "customer_key",
+          "product_code",
+          "activity_date",
+          "brand",
+          "therapy",
+          "interaction_count"
+        ],
+        "key": [
+          "snapshot_id",
+          "customer_key",
+          "product_code",
+          "activity_date"
+        ],
+        "name": "S2 Product Activity",
+        "measures": {
+          "Product Interactions": "SUM('S2 Product Activity'[interaction_count])"
+        },
+        "minimum": {},
+        "model": "https://github.com/mcgrath-bpt/opharma/blob/f1d68d01e6659ba3b279b98afbb9538cbece7473/pharma-commercial-lab/integrations/powerbi/PharmaCommercial.SemanticModel/definition/tables/S2%20Product%20Activity.tmdl",
+        "model_sha256": "5a90714b628b2488d7510ec5ea05f6789a0014914212175f44423b2b5ff3b6f8",
+        "contract": "https://github.com/mcgrath-bpt/opharma/blob/f1d68d01e6659ba3b279b98afbb9538cbece7473/pharma-commercial-lab/contracts/odcs/consumption.odcs.json"
+      },
+      "expected": 576,
+      "checks": {
+        "properties": {
+          "outcome": "PASS",
+          "expectation": "expect_table_columns_to_match_ordered_list",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column_list": [
+              "snapshot_id",
+              "as_of",
+              "customer_key",
+              "product_code",
+              "activity_date",
+              "brand",
+              "therapy",
+              "interaction_count"
+            ]
+          },
+          "observed": [
+            "snapshot_id",
+            "as_of",
+            "customer_key",
+            "product_code",
+            "activity_date",
+            "brand",
+            "therapy",
+            "interaction_count"
+          ]
+        },
+        "reconciliation": {
+          "outcome": "PASS",
+          "expectation": "expect_table_row_count_to_equal",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "value": 576
+          },
+          "observed": 576
+        },
+        "uniqueGrain": {
+          "outcome": "PASS",
+          "expectation": "expect_compound_columns_to_be_unique",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column_list": [
+              "snapshot_id",
+              "customer_key",
+              "product_code",
+              "activity_date"
+            ]
+          },
+          "observed": 0
+        },
+        "snapshot_id.required": {
+          "outcome": "PASS",
+          "expectation": "expect_column_values_to_not_be_null",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column": "snapshot_id"
+          },
+          "observed": 0
+        },
+        "as_of.required": {
+          "outcome": "PASS",
+          "expectation": "expect_column_values_to_not_be_null",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column": "as_of"
+          },
+          "observed": 0
+        },
+        "customer_key.required": {
+          "outcome": "PASS",
+          "expectation": "expect_column_values_to_not_be_null",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column": "customer_key"
+          },
+          "observed": 0
+        },
+        "product_code.required": {
+          "outcome": "PASS",
+          "expectation": "expect_column_values_to_not_be_null",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column": "product_code"
+          },
+          "observed": 0
+        },
+        "activity_date.required": {
+          "outcome": "PASS",
+          "expectation": "expect_column_values_to_not_be_null",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column": "activity_date"
+          },
+          "observed": 0
+        },
+        "brand.required": {
+          "outcome": "PASS",
+          "expectation": "expect_column_values_to_not_be_null",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column": "brand"
+          },
+          "observed": 0
+        },
+        "therapy.required": {
+          "outcome": "PASS",
+          "expectation": "expect_column_values_to_not_be_null",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column": "therapy"
+          },
+          "observed": 0
+        },
+        "interaction_count.required": {
+          "outcome": "PASS",
+          "expectation": "expect_column_values_to_not_be_null",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column": "interaction_count"
+          },
+          "observed": 0
+        }
+      },
+      "rates": [
+        {
+          "scope": "ALL",
+          "numerator": 2,
+          "denominator": 579,
+          "threshold": 0.01,
+          "status": "PASS",
+          "postgresql": "PASS"
+        }
+      ],
+      "expected_measures": [
+        578
+      ],
+      "quality": "PASS",
+      "observed": {
+        "Product Interactions": 578
+      }
+    },
+    "S03": {
+      "snapshot": "b014",
+      "as_of": "2026-10-14T06:00:00Z",
+      "semantic": {
+        "annotations": {
+          "ContractId": "pharma.commercial.consumption",
+          "ContractVersion": "0.2.0",
+          "RegistrySHA256": "27073c77045040ad84e10495e2a2a19995bfd7b94d1c9fdb0ca8b05ca8bf2cbe",
+          "Grain": "one active approved customer per reporting snapshot",
+          "SourceObject": "consumption_s03_customer_territory_current"
+        },
+        "columns": {
+          "snapshot_id": "text",
+          "as_of": "timestamptz",
+          "customer_key": "text",
+          "territory_code": "text",
+          "assignment_status": "text"
+        },
+        "table": "consumption_s03_customer_territory",
+        "required": [
+          "snapshot_id",
+          "as_of",
+          "customer_key",
+          "assignment_status"
+        ],
+        "key": [
+          "snapshot_id",
+          "customer_key"
+        ],
+        "name": "S3 Customer Territory",
+        "measures": {
+          "Territory Customers": "DISTINCTCOUNT('S3 Customer Territory'[customer_key])"
+        },
+        "minimum": {},
+        "model": "https://github.com/mcgrath-bpt/opharma/blob/f1d68d01e6659ba3b279b98afbb9538cbece7473/pharma-commercial-lab/integrations/powerbi/PharmaCommercial.SemanticModel/definition/tables/S3%20Customer%20Territory.tmdl",
+        "model_sha256": "e600ab499d06f8f0cae190dff4ef8eb0fb29414acf83ebdf93059fb2dc17e124",
+        "contract": "https://github.com/mcgrath-bpt/opharma/blob/f1d68d01e6659ba3b279b98afbb9538cbece7473/pharma-commercial-lab/contracts/odcs/consumption.odcs.json"
+      },
+      "expected": 99,
+      "checks": {
+        "properties": {
+          "outcome": "PASS",
+          "expectation": "expect_table_columns_to_match_ordered_list",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column_list": [
+              "snapshot_id",
+              "as_of",
+              "customer_key",
+              "territory_code",
+              "assignment_status"
+            ]
+          },
+          "observed": [
+            "snapshot_id",
+            "as_of",
+            "customer_key",
+            "territory_code",
+            "assignment_status"
+          ]
+        },
+        "reconciliation": {
+          "outcome": "PASS",
+          "expectation": "expect_table_row_count_to_equal",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "value": 99
+          },
+          "observed": 99
+        },
+        "uniqueGrain": {
+          "outcome": "PASS",
+          "expectation": "expect_compound_columns_to_be_unique",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column_list": [
+              "snapshot_id",
+              "customer_key"
+            ]
+          },
+          "observed": 0
+        },
+        "snapshot_id.required": {
+          "outcome": "PASS",
+          "expectation": "expect_column_values_to_not_be_null",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column": "snapshot_id"
+          },
+          "observed": 0
+        },
+        "as_of.required": {
+          "outcome": "PASS",
+          "expectation": "expect_column_values_to_not_be_null",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column": "as_of"
+          },
+          "observed": 0
+        },
+        "customer_key.required": {
+          "outcome": "PASS",
+          "expectation": "expect_column_values_to_not_be_null",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column": "customer_key"
+          },
+          "observed": 0
+        },
+        "assignment_status.required": {
+          "outcome": "PASS",
+          "expectation": "expect_column_values_to_not_be_null",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column": "assignment_status"
+          },
+          "observed": 0
+        }
+      },
+      "rates": [],
+      "expected_measures": [
+        99
+      ],
+      "quality": "PASS",
+      "observed": {
+        "Territory Customers": 99
+      }
+    },
+    "S04": {
+      "snapshot": "b014",
+      "as_of": "2026-10-14T06:00:00Z",
+      "semantic": {
+        "annotations": {
+          "ContractId": "pharma.commercial.consumption",
+          "ContractVersion": "0.2.0",
+          "RegistrySHA256": "27073c77045040ad84e10495e2a2a19995bfd7b94d1c9fdb0ca8b05ca8bf2cbe",
+          "Grain": "one accepted latest nondeleted CRM activity per reporting snapshot",
+          "SourceObject": "consumption_s04_interaction_current"
+        },
+        "columns": {
+          "snapshot_id": "text",
+          "as_of": "timestamptz",
+          "activity_key": "text",
+          "customer_key": "text",
+          "primary_product_code": "text",
+          "occurred_at": "timestamptz",
+          "channel": "text",
+          "duration_minutes": "bigint",
+          "source_version": "bigint"
+        },
+        "table": "consumption_s04_interaction",
+        "required": [
+          "snapshot_id",
+          "as_of",
+          "activity_key",
+          "customer_key",
+          "primary_product_code",
+          "occurred_at",
+          "channel",
+          "duration_minutes",
+          "source_version"
+        ],
+        "key": [
+          "snapshot_id",
+          "activity_key"
+        ],
+        "name": "S4 Interaction",
+        "measures": {
+          "Latest Interactions": "DISTINCTCOUNT('S4 Interaction'[activity_key])"
+        },
+        "minimum": {
+          "duration_minutes": 0,
+          "source_version": 1
+        },
+        "model": "https://github.com/mcgrath-bpt/opharma/blob/f1d68d01e6659ba3b279b98afbb9538cbece7473/pharma-commercial-lab/integrations/powerbi/PharmaCommercial.SemanticModel/definition/tables/S4%20Interaction.tmdl",
+        "model_sha256": "3498356f4df031d584d45d87d918f4d44fdafb2d23ab90813dd240980c2f4c56",
+        "contract": "https://github.com/mcgrath-bpt/opharma/blob/f1d68d01e6659ba3b279b98afbb9538cbece7473/pharma-commercial-lab/contracts/odcs/consumption.odcs.json"
+      },
+      "expected": 586,
+      "checks": {
+        "properties": {
+          "outcome": "PASS",
+          "expectation": "expect_table_columns_to_match_ordered_list",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column_list": [
+              "snapshot_id",
+              "as_of",
+              "activity_key",
+              "customer_key",
+              "primary_product_code",
+              "occurred_at",
+              "channel",
+              "duration_minutes",
+              "source_version"
+            ]
+          },
+          "observed": [
+            "snapshot_id",
+            "as_of",
+            "activity_key",
+            "customer_key",
+            "primary_product_code",
+            "occurred_at",
+            "channel",
+            "duration_minutes",
+            "source_version"
+          ]
+        },
+        "reconciliation": {
+          "outcome": "PASS",
+          "expectation": "expect_table_row_count_to_equal",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "value": 586
+          },
+          "observed": 586
+        },
+        "uniqueGrain": {
+          "outcome": "PASS",
+          "expectation": "expect_compound_columns_to_be_unique",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column_list": [
+              "snapshot_id",
+              "activity_key"
+            ]
+          },
+          "observed": 0
+        },
+        "snapshot_id.required": {
+          "outcome": "PASS",
+          "expectation": "expect_column_values_to_not_be_null",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column": "snapshot_id"
+          },
+          "observed": 0
+        },
+        "as_of.required": {
+          "outcome": "PASS",
+          "expectation": "expect_column_values_to_not_be_null",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column": "as_of"
+          },
+          "observed": 0
+        },
+        "activity_key.required": {
+          "outcome": "PASS",
+          "expectation": "expect_column_values_to_not_be_null",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column": "activity_key"
+          },
+          "observed": 0
+        },
+        "customer_key.required": {
+          "outcome": "PASS",
+          "expectation": "expect_column_values_to_not_be_null",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column": "customer_key"
+          },
+          "observed": 0
+        },
+        "primary_product_code.required": {
+          "outcome": "PASS",
+          "expectation": "expect_column_values_to_not_be_null",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column": "primary_product_code"
+          },
+          "observed": 0
+        },
+        "occurred_at.required": {
+          "outcome": "PASS",
+          "expectation": "expect_column_values_to_not_be_null",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column": "occurred_at"
+          },
+          "observed": 0
+        },
+        "channel.required": {
+          "outcome": "PASS",
+          "expectation": "expect_column_values_to_not_be_null",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column": "channel"
+          },
+          "observed": 0
+        },
+        "duration_minutes.required": {
+          "outcome": "PASS",
+          "expectation": "expect_column_values_to_not_be_null",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column": "duration_minutes"
+          },
+          "observed": 0
+        },
+        "duration_minutes.minimum": {
+          "outcome": "PASS",
+          "expectation": "expect_column_values_to_be_between",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column": "duration_minutes",
+            "min_value": 0.0
+          },
+          "observed": 0
+        },
+        "source_version.required": {
+          "outcome": "PASS",
+          "expectation": "expect_column_values_to_not_be_null",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column": "source_version"
+          },
+          "observed": 0
+        },
+        "source_version.minimum": {
+          "outcome": "PASS",
+          "expectation": "expect_column_values_to_be_between",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column": "source_version",
+            "min_value": 1.0
+          },
+          "observed": 0
+        }
+      },
+      "rates": [],
+      "expected_measures": [
+        586
+      ],
+      "quality": "PASS",
+      "observed": {
+        "Latest Interactions": 586
+      }
+    },
+    "S05": {
+      "snapshot": "b012",
+      "as_of": "2026-10-12T06:00:00Z",
+      "semantic": {
+        "annotations": {
+          "ContractId": "pharma.commercial.consumption",
+          "ContractVersion": "0.2.0",
+          "RegistrySHA256": "27073c77045040ad84e10495e2a2a19995bfd7b94d1c9fdb0ca8b05ca8bf2cbe",
+          "Grain": "one enrolled customer/campaign; explicit zero contact retained per reporting snapshot",
+          "SourceObject": "consumption_s05_campaign_current"
+        },
+        "columns": {
+          "snapshot_id": "text",
+          "as_of": "timestamptz",
+          "campaign_key": "text",
+          "customer_key": "text",
+          "product_code": "text",
+          "contacted": "boolean",
+          "qualifying_interactions": "bigint"
+        },
+        "table": "consumption_s05_campaign",
+        "required": [
+          "snapshot_id",
+          "as_of",
+          "campaign_key",
+          "customer_key",
+          "product_code",
+          "contacted",
+          "qualifying_interactions"
+        ],
+        "key": [
+          "snapshot_id",
+          "campaign_key",
+          "customer_key"
+        ],
+        "name": "S5 Campaign",
+        "measures": {
+          "Campaign Member Product Pairs": "COUNTROWS('S5 Campaign')",
+          "Contacted Campaign Pairs": "CALCULATE(COUNTROWS('S5 Campaign'), 'S5 Campaign'[contacted] = TRUE())",
+          "Campaign Reach": "DIVIDE([Contacted Campaign Pairs], [Campaign Member Product Pairs])",
+          "Qualifying Campaign Interactions": "SUM('S5 Campaign'[qualifying_interactions])"
+        },
+        "minimum": {},
+        "model": "https://github.com/mcgrath-bpt/opharma/blob/f1d68d01e6659ba3b279b98afbb9538cbece7473/pharma-commercial-lab/integrations/powerbi/PharmaCommercial.SemanticModel/definition/tables/S5%20Campaign.tmdl",
+        "model_sha256": "911154aa61b37c1aec9fff857ad80108ec229f22cc247dfec91d0bff4e37da54",
+        "contract": "https://github.com/mcgrath-bpt/opharma/blob/f1d68d01e6659ba3b279b98afbb9538cbece7473/pharma-commercial-lab/contracts/odcs/consumption.odcs.json"
+      },
+      "expected": 79,
+      "checks": {
+        "properties": {
+          "outcome": "PASS",
+          "expectation": "expect_table_columns_to_match_ordered_list",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column_list": [
+              "snapshot_id",
+              "as_of",
+              "campaign_key",
+              "customer_key",
+              "product_code",
+              "contacted",
+              "qualifying_interactions"
+            ]
+          },
+          "observed": [
+            "snapshot_id",
+            "as_of",
+            "campaign_key",
+            "customer_key",
+            "product_code",
+            "contacted",
+            "qualifying_interactions"
+          ]
+        },
+        "reconciliation": {
+          "outcome": "PASS",
+          "expectation": "expect_table_row_count_to_equal",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "value": 79
+          },
+          "observed": 79
+        },
+        "uniqueGrain": {
+          "outcome": "PASS",
+          "expectation": "expect_compound_columns_to_be_unique",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column_list": [
+              "snapshot_id",
+              "campaign_key",
+              "customer_key"
+            ]
+          },
+          "observed": 0
+        },
+        "snapshot_id.required": {
+          "outcome": "PASS",
+          "expectation": "expect_column_values_to_not_be_null",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column": "snapshot_id"
+          },
+          "observed": 0
+        },
+        "as_of.required": {
+          "outcome": "PASS",
+          "expectation": "expect_column_values_to_not_be_null",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column": "as_of"
+          },
+          "observed": 0
+        },
+        "campaign_key.required": {
+          "outcome": "PASS",
+          "expectation": "expect_column_values_to_not_be_null",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column": "campaign_key"
+          },
+          "observed": 0
+        },
+        "customer_key.required": {
+          "outcome": "PASS",
+          "expectation": "expect_column_values_to_not_be_null",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column": "customer_key"
+          },
+          "observed": 0
+        },
+        "product_code.required": {
+          "outcome": "PASS",
+          "expectation": "expect_column_values_to_not_be_null",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column": "product_code"
+          },
+          "observed": 0
+        },
+        "contacted.required": {
+          "outcome": "PASS",
+          "expectation": "expect_column_values_to_not_be_null",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column": "contacted"
+          },
+          "observed": 0
+        },
+        "qualifying_interactions.required": {
+          "outcome": "PASS",
+          "expectation": "expect_column_values_to_not_be_null",
+          "parameters": {
+            "batch_id": "warehouse-snapshot",
+            "column": "qualifying_interactions"
+          },
+          "observed": 0
+        }
+      },
+      "rates": [
+        {
+          "scope": "SA_09fe5acf0ff223",
+          "numerator": 0,
+          "denominator": 20,
+          "threshold": 0.05,
+          "status": "PASS",
+          "postgresql": "PASS"
+        },
+        {
+          "scope": "SA_811ce35864b24c",
+          "numerator": 1,
+          "denominator": 21,
+          "threshold": 0.05,
+          "status": "PASS",
+          "postgresql": "PASS"
+        },
+        {
+          "scope": "SA_d351b0c1f7862f",
+          "numerator": 1,
+          "denominator": 20,
+          "threshold": 0.05,
+          "status": "PASS",
+          "postgresql": "PASS"
+        },
+        {
+          "scope": "SA_dc2c943c2b2559",
+          "numerator": 0,
+          "denominator": 20,
+          "threshold": 0.05,
+          "status": "PASS",
+          "postgresql": "PASS"
+        }
+      ],
+      "expected_measures": [
+        79,
+        21,
+        "21/79",
+        33
+      ],
+      "quality": "PASS",
+      "observed": {
+        "Campaign Member Product Pairs": 79,
+        "Contacted Campaign Pairs": 21,
+        "Campaign Reach": "21/79",
+        "Qualifying Campaign Interactions": 33
+      }
+    }
+  },
+  "stage": "complete",
+  "unmatched_engagements": 0,
+  "finished": "2026-12-26T09:32:37.318199+00:00"
+}

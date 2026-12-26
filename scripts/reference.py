@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+from contextlib import closing
 import sqlite3
 import subprocess
 import sys
@@ -19,7 +20,7 @@ def run(command, cwd, env):
 
 
 def database_snapshot(database):
-    with sqlite3.connect(database) as connection:
+    with closing(sqlite3.connect(database)) as connection:
         tables = connection.execute("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name").fetchall()
         snapshot = {}
         for (table,) in tables:

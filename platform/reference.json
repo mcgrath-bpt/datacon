@@ -6,11 +6,114 @@
   "expected_checkpoints": 14,
   "expected_tests": 35,
   "expected_skipped_tests": 1,
-  "s2": {
-    "model_sha256": "5a90714b628b2488d7510ec5ea05f6789a0014914212175f44423b2b5ff3b6f8",
-    "inputs_sha256": "3e6b5df76809c3b377cc76926ba80e525f2f94f401582e2f5a99a159817200ac",
-    "snapshot": "b014",
-    "rows": 576,
-    "total": 578
+  "inputs_sha256": "3e6b5df76809c3b377cc76926ba80e525f2f94f401582e2f5a99a159817200ac",
+  "scenarios": {
+    "S01": {
+      "object": "s01_engagement",
+      "model": "integrations/powerbi/PharmaCommercial.SemanticModel/definition/tables/S1 Engagement.tmdl",
+      "model_sha256": "ff42cbf72cbe55ce71f92caf1b486f1da505365337bf7a3238aff0d9618155c6",
+      "snapshot": "b014",
+      "rows": 549,
+      "measures": [
+        549
+      ],
+      "rates": [
+        {
+          "scope": "ALL",
+          "numerator": 18,
+          "denominator": 579,
+          "threshold": 0.02,
+          "status": "ALERT"
+        }
+      ]
+    },
+    "S02": {
+      "object": "s02_product_activity",
+      "model": "integrations/powerbi/PharmaCommercial.SemanticModel/definition/tables/S2 Product Activity.tmdl",
+      "model_sha256": "5a90714b628b2488d7510ec5ea05f6789a0014914212175f44423b2b5ff3b6f8",
+      "snapshot": "b014",
+      "rows": 576,
+      "measures": [
+        578
+      ],
+      "rates": [
+        {
+          "scope": "ALL",
+          "numerator": 2,
+          "denominator": 579,
+          "threshold": 0.01,
+          "status": "PASS"
+        }
+      ]
+    },
+    "S03": {
+      "object": "s03_customer_territory",
+      "model": "integrations/powerbi/PharmaCommercial.SemanticModel/definition/tables/S3 Customer Territory.tmdl",
+      "model_sha256": "e600ab499d06f8f0cae190dff4ef8eb0fb29414acf83ebdf93059fb2dc17e124",
+      "snapshot": "b014",
+      "rows": 99,
+      "measures": [
+        99
+      ],
+      "rates": []
+    },
+    "S04": {
+      "object": "s04_interaction",
+      "model": "integrations/powerbi/PharmaCommercial.SemanticModel/definition/tables/S4 Interaction.tmdl",
+      "model_sha256": "3498356f4df031d584d45d87d918f4d44fdafb2d23ab90813dd240980c2f4c56",
+      "snapshot": "b014",
+      "rows": 586,
+      "measures": [
+        586
+      ],
+      "minimum": {
+        "duration_minutes": 0,
+        "source_version": 1
+      },
+      "rates": []
+    },
+    "S05": {
+      "object": "s05_campaign",
+      "model": "integrations/powerbi/PharmaCommercial.SemanticModel/definition/tables/S5 Campaign.tmdl",
+      "model_sha256": "911154aa61b37c1aec9fff857ad80108ec229f22cc247dfec91d0bff4e37da54",
+      "snapshot": "b012",
+      "rows": 79,
+      "measures": [
+        79,
+        21,
+        "21/79",
+        33
+      ],
+      "rates": [
+        {
+          "scope": "SA_09fe5acf0ff223",
+          "numerator": 0,
+          "denominator": 20,
+          "threshold": 0.05,
+          "status": "PASS"
+        },
+        {
+          "scope": "SA_811ce35864b24c",
+          "numerator": 1,
+          "denominator": 21,
+          "threshold": 0.05,
+          "status": "PASS"
+        },
+        {
+          "scope": "SA_d351b0c1f7862f",
+          "numerator": 1,
+          "denominator": 20,
+          "threshold": 0.05,
+          "status": "PASS"
+        },
+        {
+          "scope": "SA_dc2c943c2b2559",
+          "numerator": 0,
+          "denominator": 20,
+          "threshold": 0.05,
+          "status": "PASS"
+        }
+      ]
+    }
   }
 }

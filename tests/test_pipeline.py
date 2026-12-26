@@ -59,6 +59,37 @@ raise SystemExit(1)"""], None, path)
             self.assertEqual(json.loads(path.read_text()), {"outcome": "ERROR"})
 
     def test_no_database_needed_for_empty_or_mixed_batch(self):
-        report = {"semantic": {}, "snapshot": "b001"}
-        self.assertEqual(local_pipeline.warehouse([], report), "NO_DATA")
-        self.assertEqual(local_pipeline.warehouse([{"snapshot_id": "b002"}], report), "FAIL")
+        report = {"scenarios": {code: {"snapshot": "b001"} for code in ("S02", "S01", "S03", "S04", "S05")}}
+        self.assertEqual(local_pipeline.warehouse({"S02": []}, report), "NO_DATA")
+        self.assertEqual(local_pipeline.warehouse({"S02": [{"snapshot_id": "b002"}]}, report), "FAIL")
+
+    def test_exact_rate_boundaries(self):
+        for n, d, outcome in ((0, 0, "NO_DATA"), (1, 100, "PASS"), (2, 100, "PASS"),
+                              (3, 100, "ALERT"), (-1, 100, "FAIL"), (2, 1, "FAIL")):
+            self.assertEqual(local_pipeline.rate_status(n, d, 0.02), outcome)
+        self.assertEqual(local_pipeline.rate_status(1, 20, 0.05), "PASS")
+
+    def test_scope_and_reported_status_must_agree(self):
+        rate = dict(scope="ALL", numerator=18, denominator=579, threshold=0.02, status="ALERT")
+        self.assertEqual(local_pipeline.quality("S01", {"rates": [rate]}), "ALERT")
+        for rates in ([], [rate, rate], [dict(rate, status="PASS")], [dict(rate, scope="other")]):
+            self.assertEqual(local_pipeline.quality("S01", {"rates": rates}), "FAIL")
+
+    def test_publication_refuses_masked_alert_and_incomplete_validation(self):
+        path = Path(__file__).resolve().parents[1] / "docs/evidence/2026-12-26-scenarios/pipeline.json"
+        with patch.object(publish, "request") as request:
+            for field, value in (("quality", "PASS"), ("checks", {}), ("expected_measures", [0])):
+                report = json.loads(path.read_text())
+                report["scenarios"]["S01"][field] = value
+                with self.assertRaises(ValueError):
+                    publish.publish(report)
+            request.assert_not_called()
+
+    def test_previous_s2_report_can_still_be_published(self):
+        path = Path(__file__).resolve().parents[1] / "docs/evidence/2026-12-26-s2/pipeline.json"
+        with patch.object(publish, "request", return_value={"version": "2.0.5"}), \
+                patch.object(publish, "version", return_value="2.0.5.1"), \
+                patch.object(publish, "publish_table", return_value={"source": "a", "target": "b"}):
+            result = publish.publish(json.loads(path.read_text()))
+        self.assertEqual(result["target"], "b")
+        self.assertNotIn("scenarios", result)

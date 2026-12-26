@@ -8,7 +8,23 @@ A release comprises an exact `vMAJOR.MINOR.PATCH` (or `-rc.N`) tag, its 40-chara
 
 The first release uses reproducible source builds from the pinned commit and existing digest/hash locks. It does not claim published Datacon OCI images. Base/warehouse image digests and complete dependency locks remain in the source manifest. Record the actual built image IDs in acceptance evidence; do not present those local image IDs as registry digests. If registry images are introduced, publish multi-platform images by digest and qualify them before adding them to the release manifest.
 
-Before 1.0, a minor release may change interfaces; a patch preserves documented commands, project bindings and retained data. From 1.0, breaking changes require a major version. Every release states supported capabilities/targets, dependency changes, migration/recovery and remaining limitations. The Tech Lead supports the latest approved minor line and the preceding minor line for 30 days after its successor is published. Security fixes may require a documented earlier upgrade; announce the deadline and reason in the release notes. No unattended upgrade or data migration is permitted. Release candidates are opt-in evaluations with no production support commitment.
+Before 1.0, a minor release may change interfaces. A patch preserves documented commands, project bindings and retained data. From 1.0, breaking changes require a major version. Every release states supported capabilities and targets, dependency changes, migration and recovery steps, and remaining limitations.
+
+## Adoption deadlines
+
+The Tech Lead supports the latest approved minor line. Each delivery team owns its [reviewed pin](#independent-delivery-pin) and must complete adoption before support for its current line ends.
+
+| Release | Adoption policy |
+| --- | --- |
+| Major | The Tech Lead and affected teams agree an explicit migration plan and deadline. |
+| Minor | Teams on the preceding minor line have **45 calendar days** from publication of the approved successor to adopt the new minor line. Support for the preceding line ends at that deadline. |
+| Routine patch | Adopt at the next convenient opportunity. A patch does not restart the minor release window. |
+| Critical security fix | Adoption is mandatory by the accelerated deadline in the release notes. This overrides the normal schedule. |
+| Release candidate | Evaluation is optional. A newer candidate or the corresponding final release supersedes it immediately. Candidates carry no production support commitment and do not start a minor release window. |
+
+The Tech Lead records the affected versions, replacement and applicable deadline in the release notes, including the reason for any accelerated deadline. Use UTC for publication and deadline timestamps. For example, publication on 2027-01-01 at 12:00:00 UTC ends support for the preceding minor line on 2027-02-15 at 12:00:00 UTC.
+
+End of support leaves existing pins and published artefacts intact. No unattended upgrade or data migration is permitted. `release verify` checks release identity and publication. Delivery teams check the support deadline separately.
 
 Current evidence is from an existing macOS ARM64/Docker Desktop host and native Linux AMD64 CI. Actual Windows/WSL, fresh-machine onboarding, the 4-GiB/two-vCPU allocation, native Snowflake and OpenMetadata remain unqualified. OpenMetadata and project integration remain required before v1. Local Snowflake connector imports/SQL compilation do not qualify packages inside Snowflake.
 

@@ -4,7 +4,7 @@ Updated 2026-12-26. The [reference manifest](platform/reference.json) pins [Opha
 
 This backlog was initially committed in `601cee3`. The canonical remote is [mcgrath-bpt/datacon](https://github.com/mcgrath-bpt/datacon); no GitHub issues have been created. IDs remain stable when items are split or promoted to an issue tracker. Owners below are responsibility types, not assignments sent to individuals.
 
-The [S2 evidence](docs/evidence/2026-12-26-s2.md) covers part of DC-011–013 and DC-018–020. PostgreSQL reconciliation, GX, single-snapshot TMDL binding and private catalogue publication work for S2. General rule handling, reusable replay and semantic interfaces, catalogue lifecycle and quality history remain open.
+The [S1–S5 evidence](docs/evidence/2026-12-26-scenarios.md) extends the [S2 trial](docs/evidence/2026-12-26-s2.md) to all five scenarios. Reusable replay and semantic interfaces, authenticated catalogue lifecycle and native quality history remain open.
 
 ## Operating rules
 
@@ -152,11 +152,13 @@ Completed 2026-12-26. Two ARM64 runs per image passed for the pinned 17.7 wareho
 
 ### DC-011 — Generate and run GX checks with explicit outcome policy
 
-**P0 · M1 · OPEN · Owner: quality maintainer · Dependencies: DC-009, DC-010**
+**P0 · M1 · DONE · Owner: quality maintainer · Dependencies: DC-009, DC-010**
 
 Produce GX 1.x suites from the supported ODCS subset and configure batches/Checkpoints. Retain custom domain tests. Define common PASS/ALERT/FAIL/ERROR/NO_DATA results and exit/publication policy. Exercise schema, uniqueness, ranges, relationships and exact rate boundaries with good/bad fixtures.
 
 **Done when:** required checks execute on PostgreSQL; JSON evidence identifies source rules and observed values; intentional alerts remain distinct from structural failures; empty batches and validator errors cannot pass silently. Snowflake execution follows in M2.
+
+Completed locally, 2026-12-26. [Five-scenario acceptance](docs/evidence/2026-12-26-scenarios.md) covers 51 GX checks, an S1–S4 relationship, exact PostgreSQL thresholds, the expected S1 alert, empty input, validator failure and atomic rollback. The [outcome policy](docs/LOCAL_PIPELINE.md#outcomes-and-evidence) applies to the pinned subset. Native Snowflake execution remains under DC-015.
 
 ### DC-012 — Standardise immutable inputs and replay evidence
 
