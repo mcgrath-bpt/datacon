@@ -1,0 +1,184 @@
+{
+  "image": "pgduckdb/pgduckdb:18-v1.2.3@sha256:515797cd8728efa5fb5a291aaec3a4e8ceaf225923479c5563c2dbf121f6fa09",
+  "architecture": "arm64",
+  "versions": [
+    "18.7 (Debian 18.7-1.pgdg12+5)",
+    "1.2.3"
+  ],
+  "plans": {
+    "blue-postgres": {
+      "join": [
+        "Sort  (cost=55.68..55.69 rows=6 width=36)",
+        "  Sort Key: products.label",
+        "  ->  Hash Join  (cost=28.07..55.60 rows=6 width=36)",
+        "        Hash Cond: (products.product = sales.product)",
+        "        ->  Seq Scan on products  (cost=0.00..22.70 rows=1270 width=36)",
+        "        ->  Hash  (cost=28.00..28.00 rows=6 width=8)",
+        "              ->  Seq Scan on sales  (cost=0.00..28.00 rows=6 width=8)",
+        "                    Filter: (tenant = CURRENT_USER)"
+      ],
+      "view": [
+        "Sort  (cost=28.08..28.09 rows=6 width=8)",
+        "  Sort Key: sales.product",
+        "  ->  Seq Scan on sales  (cost=0.00..28.00 rows=6 width=8)",
+        "        Filter: (tenant = CURRENT_USER)"
+      ],
+      "prepared": [
+        "Seq Scan on sales  (cost=0.00..31.00 rows=1 width=4)",
+        "  Filter: ((product = 1) AND (tenant = CURRENT_USER))"
+      ]
+    },
+    "blue-duckdb": {
+      "join": [
+        "Custom Scan (DuckDBScan)  (cost=0.00..0.00 rows=0 width=0)",
+        "  DuckDB Execution Plan: ",
+        "",
+        "\u256d\u2500 Order By \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e",
+        "\u2502 Order By: label ASC           \u2502",
+        "\u2502 ~1,270 rows                   \u2502",
+        "\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f",
+        "\u256d\u2500 Hash Join \u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e",
+        "\u2502 Join Type: INNER              \u2502",
+        "\u2502 Conditions: product = product \u2502",
+        "\u2502 ~1,270 rows                   \u2502",
+        "\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f",
+        "                \u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e",
+        "\u256d\u2500 Pgduckdb Postgres Scan \u2500\u2500\u2500\u2500\u2500\u2500\u256e  \u256d\u2500 Pgduckdb Postgres Scan \u2500\u256e",
+        "\u2502 Table: products               \u2502  \u2502 Table: sales             \u2502",
+        "\u2502 Projections: product, label   \u2502  \u2502 Projections: product,    \u2502",
+        "\u2502 ~1,270 rows                   \u2502  \u2502              amount      \u2502",
+        "\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f  \u2502 ~1,200 rows              \u2502",
+        "                                   \u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f",
+        "",
+        ""
+      ],
+      "view": [
+        "Custom Scan (DuckDBScan)  (cost=0.00..0.00 rows=0 width=0)",
+        "  DuckDB Execution Plan: ",
+        "",
+        "\u256d\u2500 Order By \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e",
+        "\u2502 Order By: #1 ASC         \u2502",
+        "\u2502 ~1,200 rows              \u2502",
+        "\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f",
+        "\u256d\u2500 Projection \u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e",
+        "\u2502 Projections: amount,     \u2502",
+        "\u2502              product     \u2502",
+        "\u2502 ~1,200 rows              \u2502",
+        "\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f",
+        "\u256d\u2500 Pgduckdb Postgres Scan \u2500\u256e",
+        "\u2502 Table: sales             \u2502",
+        "\u2502 Projections: product,    \u2502",
+        "\u2502              amount      \u2502",
+        "\u2502 ~1,200 rows              \u2502",
+        "\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f",
+        "",
+        ""
+      ],
+      "prepared": [
+        "Custom Scan (DuckDBScan)  (cost=0.00..0.00 rows=0 width=0)",
+        "  DuckDB Execution Plan: ",
+        "",
+        "\u256d\u2500 Pgduckdb Postgres Scan \u2500\u256e",
+        "\u2502 Table: sales             \u2502",
+        "\u2502 Projections: amount      \u2502",
+        "\u2502 Filters: product = 1     \u2502",
+        "\u2502 ~240 rows                \u2502",
+        "\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f",
+        "",
+        ""
+      ]
+    },
+    "green-postgres": {
+      "join": [
+        "Sort  (cost=55.68..55.69 rows=6 width=36)",
+        "  Sort Key: products.label",
+        "  ->  Hash Join  (cost=28.07..55.60 rows=6 width=36)",
+        "        Hash Cond: (products.product = sales.product)",
+        "        ->  Seq Scan on products  (cost=0.00..22.70 rows=1270 width=36)",
+        "        ->  Hash  (cost=28.00..28.00 rows=6 width=8)",
+        "              ->  Seq Scan on sales  (cost=0.00..28.00 rows=6 width=8)",
+        "                    Filter: (tenant = CURRENT_USER)"
+      ],
+      "view": [
+        "Sort  (cost=28.08..28.09 rows=6 width=8)",
+        "  Sort Key: sales.product",
+        "  ->  Seq Scan on sales  (cost=0.00..28.00 rows=6 width=8)",
+        "        Filter: (tenant = CURRENT_USER)"
+      ],
+      "prepared": [
+        "Seq Scan on sales  (cost=0.00..31.00 rows=1 width=4)",
+        "  Filter: ((product = 1) AND (tenant = CURRENT_USER))"
+      ]
+    },
+    "green-duckdb": {
+      "join": [
+        "Custom Scan (DuckDBScan)  (cost=0.00..0.00 rows=0 width=0)",
+        "  DuckDB Execution Plan: ",
+        "",
+        "\u256d\u2500 Order By \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e",
+        "\u2502 Order By: label ASC           \u2502",
+        "\u2502 ~1,270 rows                   \u2502",
+        "\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f",
+        "\u256d\u2500 Hash Join \u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e",
+        "\u2502 Join Type: INNER              \u2502",
+        "\u2502 Conditions: product = product \u2502",
+        "\u2502 ~1,270 rows                   \u2502",
+        "\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f",
+        "                \u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e",
+        "\u256d\u2500 Pgduckdb Postgres Scan \u2500\u2500\u2500\u2500\u2500\u2500\u256e  \u256d\u2500 Pgduckdb Postgres Scan \u2500\u256e",
+        "\u2502 Table: products               \u2502  \u2502 Table: sales             \u2502",
+        "\u2502 Projections: product, label   \u2502  \u2502 Projections: product,    \u2502",
+        "\u2502 ~1,270 rows                   \u2502  \u2502              amount      \u2502",
+        "\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f  \u2502 ~1,200 rows              \u2502",
+        "                                   \u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f",
+        "",
+        ""
+      ],
+      "view": [
+        "Custom Scan (DuckDBScan)  (cost=0.00..0.00 rows=0 width=0)",
+        "  DuckDB Execution Plan: ",
+        "",
+        "\u256d\u2500 Order By \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e",
+        "\u2502 Order By: #1 ASC         \u2502",
+        "\u2502 ~1,200 rows              \u2502",
+        "\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f",
+        "\u256d\u2500 Projection \u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e",
+        "\u2502 Projections: amount,     \u2502",
+        "\u2502              product     \u2502",
+        "\u2502 ~1,200 rows              \u2502",
+        "\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f",
+        "\u256d\u2500 Pgduckdb Postgres Scan \u2500\u256e",
+        "\u2502 Table: sales             \u2502",
+        "\u2502 Projections: product,    \u2502",
+        "\u2502              amount      \u2502",
+        "\u2502 ~1,200 rows              \u2502",
+        "\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f",
+        "",
+        ""
+      ],
+      "prepared": [
+        "Custom Scan (DuckDBScan)  (cost=0.00..0.00 rows=0 width=0)",
+        "  DuckDB Execution Plan: ",
+        "",
+        "\u256d\u2500 Pgduckdb Postgres Scan \u2500\u256e",
+        "\u2502 Table: sales             \u2502",
+        "\u2502 Projections: amount      \u2502",
+        "\u2502 Filters: product = 1     \u2502",
+        "\u2502 ~240 rows                \u2502",
+        "\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f",
+        "",
+        ""
+      ]
+    }
+  },
+  "file_error": "ERROR:  XX000: (PGDuckDB/CreatePlan) Prepared query returned an error: Permission Error: File system LocalFileSystem has been disabled by configuration",
+  "cancellation": {
+    "off": "ERROR:  57014: canceling statement due to statement timeout",
+    "on": "ERROR:  57014: (PGDuckDB/Duckdb_ExecCustomScan_Cpp) Executor Error: (PGDuckDB/ExecuteQuery) canceling statement due to statement timeout"
+  },
+  "passed": true,
+  "concurrent_sessions": 2,
+  "joins_per_session": 5,
+  "statement_timeout_ms": 250,
+  "local_file_denied": true
+}

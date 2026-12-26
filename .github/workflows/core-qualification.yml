@@ -10,6 +10,17 @@ permissions:
   contents: read
 
 jobs:
+  warehouse-pg18-amd64:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Check out the tested revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Evaluate PostgreSQL 18.7 separately from the supported warehouse
+        run: python3 scripts/qualify_warehouse.py --pg18
+
   toolchain-amd64:
     runs-on: ubuntu-24.04
     timeout-minutes: 25

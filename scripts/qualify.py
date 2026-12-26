@@ -185,6 +185,8 @@ with tempfile.TemporaryDirectory() as directory:
             self.cli("compose-validation", "config")
             self.run("documentation", [sys.executable, str(ROOT / "scripts/check_docs.py")])
             self.run("whitespace", ["git", "diff", "--check"])
+            self.run("warehouse-access", [sys.executable, str(ROOT / "scripts/qualify_warehouse.py")],
+                     timeout=360)
             if datacon.state_path(self.instance).exists():
                 raise ValueError("Qualification refuses existing local state")
             self.cli("initialise", "init")

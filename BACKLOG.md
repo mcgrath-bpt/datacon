@@ -138,11 +138,13 @@ Completed, 2026-12-26: offline ARM64 checks passed for ODCS 3.1/3.2 JSON and YAM
 
 ### DC-010 — Prove PostgreSQL/pg_duckdb correctness and access
 
-**P0 · M1 · OPEN · Owner: execution maintainer · Dependencies: DC-002**
+**P0 · M1 · DONE · Owner: execution maintainer · Dependencies: DC-002**
 
 Create a small governed fixture and explicit grants/RLS. Test restricted roles against native and accelerated queries, joins, views and prepared statements; inspect plans. Add bounded concurrency/cancellation coverage and limited external-file access. Keep resource limits explicit.
 
 Progress, 2026-10-29: non-superuser forced-RLS smoke passed on PostgreSQL 17.7 and the pinned pg_duckdb v1.1.1 image, with `DuckDBScan` observed. The image's SQL extension version is 1.1.0, verified against upstream metadata. The full access/concurrency/cancellation matrix remains open; see [runtime evidence](docs/evidence/2026-10-29-core-runtime.md).
+
+Completed 2026-12-26. Two ARM64 runs per image passed for the pinned 17.7 warehouse and the PostgreSQL 18.7 candidate. The [warehouse evidence](docs/evidence/2026-12-26-warehouse.md) records restricted non-owner results, plans, denial checks, concurrent joins, cancellation and recovery. The 18.7 migration requires separate approval and rehearsal.
 
 **Done when:** permitted results agree, forbidden rows remain inaccessible, acceleration is actually exercised, and the selected build finishes the supported workload without unexplained hangs/crashes. Record unsupported query paths and use native PostgreSQL for them.
 
