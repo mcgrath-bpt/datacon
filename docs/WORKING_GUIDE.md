@@ -16,18 +16,9 @@ Personal experimental installs are permitted. Any tool/package/version required 
 
 ## First-day route
 
-The target onboarding exercise is:
+Follow [Your first Datacon run](ONBOARDING.md) to replay Opharma, investigate the S1 alert, reject bad data, test a change in a separate checkout and practise resuming work. The [animated release note](WHATS_NEW.md) shows what to expect.
 
-1. Check the [host prerequisites](CORE_QUICKSTART.md). On Windows, clone into the WSL Linux filesystem and record the WSL package and distribution versions.
-2. Check the [release and delivery pin](RELEASES.md#independent-delivery-pin). The core preview predates the DC-009 exports. Start a fresh instance with `./datacon fresh <unused-name>`.
-3. [Register the delivery checkout](DELIVERY_WORKSPACES.md#register-existing-checkouts) in that instance. Confirm the working directory and project identity.
-4. Run `./datacon --instance <name> doctor --require-ready`, then `./datacon --instance <name> smoke` and `./datacon --instance <name> reference`.
-5. Inspect a contract, a transformation, a semantic definition and the resulting evidence for one use case.
-6. Make an intentional bad-data change in a disposable fixture and observe the expected failure. Restore it and verify the passing path.
-7. Make a small requested delivery change, run affected checks, and prepare a PR that links the requirement, contract and evidence.
-8. Run native Snowflake checks when configured; otherwise report their unverified status. The full catalogue is not an onboarding prerequisite.
-
-DC-006 requires this exercise to be performed by someone new to the project. The core quick-start documents the first implemented commands and their verification limits; the complete team exercise remains an acceptance target.
+For a real delivery, verify its [approved release pin](RELEASES.md#independent-delivery-pin) and [register the checkout](DELIVERY_WORKSPACES.md#register-existing-checkouts). Keep the tutorial remote local.
 
 ## Daily delivery method
 

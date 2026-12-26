@@ -2,6 +2,8 @@
 
 A versioned development environment and working method for building governed data pipelines in independent delivery repositories.
 
+**[Start your first run](docs/ONBOARDING.md)** · [Watch the 12-second release note](docs/WHATS_NEW.md)
+
 The immutable [v0.1.0-rc.1](https://github.com/mcgrath-bpt/datacon/releases/tag/v0.1.0-rc.1) core preview builds from source at `1aa9d2c`. The ODCS inventory and PostgreSQL DDL commands landed later in [PR #6](https://github.com/mcgrath-bpt/datacon/pull/6) at `a34552c`. See the [toolchain guide](docs/TOOLCHAIN.md#export-coverage) for the supported contract subset.
 
 Independent deliveries can now share an instance with host/volume checkouts, separate SQL identities and scoped database reset. The [delivery workspace guide](docs/DELIVERY_WORKSPACES.md) explains the commands; [acceptance evidence](docs/evidence/2026-10-30-delivery-workspaces.md) records native ARM64/AMD64 two-project checks and actual Mac graphical attachment.

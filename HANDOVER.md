@@ -4,6 +4,8 @@ Updated 2026-12-26. Preserve retained Docker volumes, matching credentials and d
 
 ## Current outcome
 
+[PR #13](https://github.com/mcgrath-bpt/datacon/pull/13) merged at `657a208`. The [first-run guide](docs/ONBOARDING.md) and [animated release note](docs/WHATS_NEW.md) cover the development checkout. For DC-006, observe a new joiner following the guide unaided and record elapsed time and blockers.
+
 [PR #12](https://github.com/mcgrath-bpt/datacon/pull/12) merged at `8f1b73a`. DC-018–020 have [local catalogue evidence](docs/evidence/2026-12-26-catalogue.md). Follow the [operator guide](docs/CATALOGUE.md). Keep pre-authentication instances separate.
 
 [PR #11](https://github.com/mcgrath-bpt/datacon/pull/11) merged at `09a9cc2`. DC-013 now exports the S1–S5 bundle. DC-017 passed local S2/S4 comparison and awaits Snowflake. See the [semantic and PostgreSQL evidence](docs/evidence/2026-12-26-semantics.md).
