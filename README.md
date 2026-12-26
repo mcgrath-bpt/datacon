@@ -12,6 +12,10 @@ Use the [core quick-start](docs/CORE_QUICKSTART.md) for commands, persistence be
 
 For the next session, read [HANDOVER.md](HANDOVER.md) first. The workspace targets Python 3.15.2; host commands require stable Python 3.12 or later. Git, Docker and GitHub access succeeded with session approval; recheck access when resuming.
 
+## Run the S2 example
+
+Run `./datacon pipeline example-s2` with an unused name. The [local pipeline guide](docs/LOCAL_PIPELINE.md) covers replay, PostgreSQL, GX evidence and optional private OpenMetadata publication. These commands require the development checkout.
+
 ## Start here
 
 1. Read [how we intend to work](docs/WORKING_GUIDE.md).
@@ -31,7 +35,7 @@ Snowflake Semantic Views and the existing Opharma Power BI TMDL model are distin
 
 ## Next implementation batch
 
-1. **DC-011**. Run contract-derived GX checks with explicit outcomes. DC-010 passed on ARM64 for PostgreSQL 17.7 and the 18.7 candidate. See the [warehouse evidence](docs/evidence/2026-12-26-warehouse.md) for the upgrade decision.
+1. **DC-011**. Extend the S2 checks to relationships, ranges and alert boundaries. DC-010 passed on ARM64 for PostgreSQL 17.7 and the 18.7 candidate. See the [warehouse evidence](docs/evidence/2026-12-26-warehouse.md) for the upgrade decision.
 2. **DC-001, DC-032 and DC-033**. Demonstrate reviewed release adoption in an independent delivery and clean execution without personal dependencies. DEP-001 awaits a Tech Lead decision.
 3. **DC-002 to DC-006**. Verify fresh-machine onboarding, Windows with WSL 3.0.3 and the capped core workload.
 4. **DC-014 to DC-016**. Run S2, S4 and one Semantic View when Snowflake access is available. OpenMetadata integration remains required for v1.

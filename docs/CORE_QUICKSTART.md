@@ -2,6 +2,8 @@
 
 The immutable [v0.1.0-rc.1](https://github.com/mcgrath-bpt/datacon/releases/tag/v0.1.0-rc.1) core preview builds from source at `1aa9d2c`. The ODCS inventory and PostgreSQL DDL commands landed later in [PR #6](https://github.com/mcgrath-bpt/datacon/pull/6) at `a34552c`. The [core locks](evidence/2026-10-29-core-locks.md) passed on ARM64 and AMD64. Fresh-machine, Windows and capped resource acceptance remain open.
 
+For a new instance with reference replay and SQL quality checks, follow the [local S2 guide](LOCAL_PIPELINE.md).
+
 ## Prerequisites
 
 Use macOS or Linux, including the Linux side of WSL 2. The host needs Git, stable Python 3.12 or later, Docker and a Compose plugin supporting `up --wait`. Start Docker Desktop/the Docker daemon and ensure the terminal can access it. Windows acceptance must separately exercise WSL package 3.0.3.

@@ -4,6 +4,8 @@ Updated 2026-12-26. The [reference manifest](platform/reference.json) pins [Opha
 
 This backlog was initially committed in `601cee3`. The canonical remote is [mcgrath-bpt/datacon](https://github.com/mcgrath-bpt/datacon); no GitHub issues have been created. IDs remain stable when items are split or promoted to an issue tracker. Owners below are responsibility types, not assignments sent to individuals.
 
+The [S2 evidence](docs/evidence/2026-12-26-s2.md) covers part of DC-011–013 and DC-018–020. PostgreSQL reconciliation, GX, single-snapshot TMDL binding and private catalogue publication work for S2. General rule handling, reusable replay and semantic interfaces, catalogue lifecycle and quality history remain open.
+
 ## Operating rules
 
 - **P0:** needed for the first usable local environment or the early Snowflake proof.

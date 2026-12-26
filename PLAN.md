@@ -8,6 +8,8 @@ Read [BACKLOG.md](BACKLOG.md) for prioritised, testable work, [the working guide
 
 The [platform and delivery operating model](docs/OPERATING_MODEL.md) clarifies the boundary: the Tech Lead governs the shared baseline and delivery dependencies; developers can retain personal workspaces or start fresh. Separate Git repositories do not require separate containers or independent development toolchains.
 
+The [S2 proof](docs/LOCAL_PIPELINE.md) now connects reference replay to the warehouse and a private catalogue. The full service model and general rule coverage below remain targets.
+
 ## 1. Confirmed direction
 
 - Version infrastructure, dependencies, configuration templates, contracts, semantics, examples, tests, decisions, onboarding and the backlog.

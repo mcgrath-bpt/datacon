@@ -1,0 +1,178 @@
+{
+  "run": "opharma-2026-12-26T09-18-43Z-2c942822",
+  "checks": {
+    "properties": {
+      "outcome": "PASS",
+      "expectation": "expect_table_columns_to_match_ordered_list",
+      "parameters": {
+        "batch_id": "warehouse-snapshot",
+        "column_list": [
+          "snapshot_id",
+          "as_of",
+          "customer_key",
+          "product_code",
+          "activity_date",
+          "brand",
+          "therapy",
+          "interaction_count"
+        ]
+      },
+      "observed": [
+        "snapshot_id",
+        "as_of",
+        "customer_key",
+        "product_code",
+        "activity_date",
+        "brand",
+        "therapy",
+        "interaction_count"
+      ]
+    },
+    "reconciliation": {
+      "outcome": "PASS",
+      "expectation": "expect_table_row_count_to_equal",
+      "parameters": {
+        "batch_id": "warehouse-snapshot",
+        "value": 576
+      },
+      "observed": 576
+    },
+    "uniqueGrain": {
+      "outcome": "PASS",
+      "expectation": "expect_compound_columns_to_be_unique",
+      "parameters": {
+        "batch_id": "warehouse-snapshot",
+        "column_list": [
+          "snapshot_id",
+          "customer_key",
+          "product_code",
+          "activity_date"
+        ]
+      },
+      "observed": 0
+    },
+    "snapshot_id.required": {
+      "outcome": "PASS",
+      "expectation": "expect_column_values_to_not_be_null",
+      "parameters": {
+        "batch_id": "warehouse-snapshot",
+        "column": "snapshot_id"
+      },
+      "observed": 0
+    },
+    "as_of.required": {
+      "outcome": "PASS",
+      "expectation": "expect_column_values_to_not_be_null",
+      "parameters": {
+        "batch_id": "warehouse-snapshot",
+        "column": "as_of"
+      },
+      "observed": 0
+    },
+    "customer_key.required": {
+      "outcome": "PASS",
+      "expectation": "expect_column_values_to_not_be_null",
+      "parameters": {
+        "batch_id": "warehouse-snapshot",
+        "column": "customer_key"
+      },
+      "observed": 0
+    },
+    "product_code.required": {
+      "outcome": "PASS",
+      "expectation": "expect_column_values_to_not_be_null",
+      "parameters": {
+        "batch_id": "warehouse-snapshot",
+        "column": "product_code"
+      },
+      "observed": 0
+    },
+    "activity_date.required": {
+      "outcome": "PASS",
+      "expectation": "expect_column_values_to_not_be_null",
+      "parameters": {
+        "batch_id": "warehouse-snapshot",
+        "column": "activity_date"
+      },
+      "observed": 0
+    },
+    "brand.required": {
+      "outcome": "PASS",
+      "expectation": "expect_column_values_to_not_be_null",
+      "parameters": {
+        "batch_id": "warehouse-snapshot",
+        "column": "brand"
+      },
+      "observed": 0
+    },
+    "therapy.required": {
+      "outcome": "PASS",
+      "expectation": "expect_column_values_to_not_be_null",
+      "parameters": {
+        "batch_id": "warehouse-snapshot",
+        "column": "therapy"
+      },
+      "observed": 0
+    },
+    "interaction_count.required": {
+      "outcome": "PASS",
+      "expectation": "expect_column_values_to_not_be_null",
+      "parameters": {
+        "batch_id": "warehouse-snapshot",
+        "column": "interaction_count"
+      },
+      "observed": 0
+    }
+  },
+  "outcome": "PASS",
+  "snowflake": "NOT_EXECUTED",
+  "reference": "f1d68d01e6659ba3b279b98afbb9538cbece7473",
+  "inputs_sha256": "3e6b5df76809c3b377cc76926ba80e525f2f94f401582e2f5a99a159817200ac",
+  "snapshot": "b014",
+  "as_of": "2026-10-14T06:00:00Z",
+  "semantic": {
+    "annotations": {
+      "ContractId": "pharma.commercial.consumption",
+      "ContractVersion": "0.2.0",
+      "RegistrySHA256": "27073c77045040ad84e10495e2a2a19995bfd7b94d1c9fdb0ca8b05ca8bf2cbe",
+      "Grain": "one customer/product/activity date per reporting snapshot",
+      "SourceObject": "consumption_s02_product_activity_current"
+    },
+    "columns": {
+      "snapshot_id": "text",
+      "as_of": "timestamptz",
+      "customer_key": "text",
+      "product_code": "text",
+      "activity_date": "date",
+      "brand": "text",
+      "therapy": "text",
+      "interaction_count": "bigint"
+    },
+    "table": "consumption_s02_product_activity",
+    "required": [
+      "snapshot_id",
+      "as_of",
+      "customer_key",
+      "product_code",
+      "activity_date",
+      "brand",
+      "therapy",
+      "interaction_count"
+    ],
+    "key": [
+      "snapshot_id",
+      "customer_key",
+      "product_code",
+      "activity_date"
+    ],
+    "measure": "Product Interactions",
+    "sum_column": "interaction_count",
+    "model": "https://github.com/mcgrath-bpt/opharma/blob/f1d68d01e6659ba3b279b98afbb9538cbece7473/pharma-commercial-lab/integrations/powerbi/PharmaCommercial.SemanticModel/definition/tables/S2%20Product%20Activity.tmdl",
+    "model_sha256": "5a90714b628b2488d7510ec5ea05f6789a0014914212175f44423b2b5ff3b6f8",
+    "contract": "https://github.com/mcgrath-bpt/opharma/blob/f1d68d01e6659ba3b279b98afbb9538cbece7473/pharma-commercial-lab/contracts/odcs/consumption.odcs.json"
+  },
+  "expected": 576,
+  "expected_total": 578,
+  "total": 578,
+  "finished": "2026-12-26T09:19:23.761996+00:00"
+}

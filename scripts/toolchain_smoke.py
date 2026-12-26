@@ -97,16 +97,20 @@ def offline_checks():
     return results
 
 
+def database_url():
+    from sqlalchemy.engine import URL
+
+    password = Path('/run/secrets/developer_password').read_text().strip()
+    return URL.create('postgresql+psycopg2', username=os.environ['PGUSER'], password=password,
+                     host=os.environ['PGHOST'], port=int(os.environ['PGPORT']), database=os.environ['PGDATABASE'],
+                     query={'connect_timeout': '10', 'options': '-c statement_timeout=30000'})
+
+
 def database_checks():
     import great_expectations as gx
     import great_expectations.expectations as gxe
     from sqlalchemy import create_engine, text
-    from sqlalchemy.engine import URL
-
-    password = Path('/run/secrets/developer_password').read_text().strip()
-    url = URL.create('postgresql+psycopg2', username=os.environ['PGUSER'], password=password,
-                     host=os.environ['PGHOST'], port=int(os.environ['PGPORT']), database=os.environ['PGDATABASE'],
-                     query={'connect_timeout': '10', 'options': '-c statement_timeout=30000'})
+    url = database_url()
     engine = create_engine(url)
     table = 'toolchain_' + uuid.uuid4().hex
     qualified = 'workspace.' + table

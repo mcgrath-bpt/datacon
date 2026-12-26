@@ -1,6 +1,6 @@
 # Datacon v1 service inventory
 
-Updated 2026-12-26. Datacon Compose provides the workspace, warehouse and optional finite toolchain job. DC-018 to DC-020 cover the planned catalogue services and integrations. See the [core quick-start](CORE_QUICKSTART.md).
+Updated 2026-12-26. Datacon Compose provides the workspace, warehouse and optional finite toolchain job. The [private S2 trial](LOCAL_PIPELINE.md) adds the three catalogue services separately. DC-018 to DC-020 still cover supported lifecycle, mapping and quality history. See the [core quick-start](CORE_QUICKSTART.md).
 
 OpenMetadata is a required part of the Datacon v1 platform. The Tech Lead owns its supported versions, configuration, lifecycle commands, ingestion tooling and integration tests in the platform repository. Delivery repositories supply their own contracts, ownership declarations, semantic definitions, transformation dependencies and quality rules/results. They do not provision a competing catalogue stack.
 

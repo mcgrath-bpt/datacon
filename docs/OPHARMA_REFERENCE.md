@@ -6,6 +6,8 @@ Inspected head: `b43c6897f6bdda2adcf60fc468fe8aaff31f52eb`, branch `feat/odcs-ph
 
 This review read the PR description, root and nested READMEs, operating guide, acceptance scenarios, existing backlog, dependency file, selected Snowflake runner code and Power BI binding plan. It did not run the project or validate any live target. The upstream repository and PR were not changed.
 
+The [S2 proof](LOCAL_PIPELINE.md) uses the merged revision in [the reference manifest](../platform/reference.json). The original inspection below predates the merge.
+
 ## What is already available
 
 The PR supplies an implementation under `pharma-commercial-lab/`, with ODCS 3.1 JSON bundles for source, canonical, pipeline, consumption and visualisation concerns. It includes a Python/SQLite reference, immutable synthetic deliveries, independent expected results, Snowflake assets and enterprise integration handoffs. Retain these artefacts in their delivery repository rather than importing their implementation into Datacon.
