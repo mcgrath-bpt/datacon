@@ -3,6 +3,7 @@
 
 import argparse
 from datetime import datetime, timezone
+import hashlib
 import importlib.metadata
 import json
 import os
@@ -42,9 +43,21 @@ def offline_checks():
                 result = subprocess.run([sys.executable, str(Path(__file__).with_name('contracts.py')), str(path)],
                                         capture_output=True, text=True, timeout=30)
                 assert result.returncode == 0, 'Valid offline contract rejected'
+                assert json.loads(result.stdout)['source_sha256'] == hashlib.sha256(path.read_bytes()).hexdigest()
                 results[version + '-' + suffix] = True
             invalid = dict(document, kind='deliberately-invalid')
             assert not validate(invalid)['valid'], 'Invalid contract was accepted'
+        for suffix, data in (
+            ('json', '{"schema":[{"name":"first","name":"second"}]}'),
+            ('yaml', 'schema:\n  - name: first\n    name: second\n'),
+        ):
+            path = directory / ('duplicate.' + suffix)
+            path.write_text(data)
+            result = subprocess.run([sys.executable, str(Path(__file__).with_name('contracts.py')), str(path)],
+                                    capture_output=True, text=True, timeout=30)
+            assert result.returncode == 1
+            assert json.loads(result.stdout)['error'] == 'DuplicateKeyError'
+            results[suffix + '_duplicate_rejected'] = True
         path = directory / 'export.odcs.yaml'
         path.write_text(yaml.safe_dump(contract('3.1.0')))
         outputs = []

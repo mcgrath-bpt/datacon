@@ -84,6 +84,8 @@ Exercise the workflow on an actual Windows host with WSL package 3.0.3 and WSL 2
 
 Run the core reference under a 4 GiB total container/VM allocation and two vCPUs. Bound PostgreSQL connections, DuckDB memory/threads and validation concurrency. Measure idle/peak memory, elapsed time, disk footprint and warm/cold startup. Catalogue and extra-tool profiles get independent figures.
 
+Baseline, 2026-12-25: a fresh ARM64 instance (`dc005-baseline-20261225-4ca9a37a`) at platform commit `1aa9d2c` passed readiness, core smoke, and all 14 Opharma checkpoints on both initial hydration and replay. The Docker VM reported four CPUs and 14,636,896,256 bytes of memory. A sample taken during the workload showed cgroup peaks to that point of 107,425,792 bytes for the workspace and 123,805,696 bytes for the warehouse, with zero OOM events in both. The capped run still needs end-of-run peaks, VM overhead, timings and disk measurements. The baseline containers and network were removed, with evidence retained in the named workspace volume.
+
 **Done when:** the selected workload finishes without OOMs or missing work under the cap; a regression budget and measurement recipe are checked in. If the target cannot be met, record the measured minimum and an explicit design decision rather than silently raising it.
 
 ### DC-006 — Teach the working method to new joiners
@@ -124,9 +126,11 @@ Completed, 2026-10-29: a newly built ARM64 container checked out `b43c6897f6bdda
 
 ### DC-009 — Validate ODCS and generate supported artefacts
 
-**P0 · M1 · OPEN · Owner: contract tooling maintainer · Dependencies: DC-007, DC-008**
+**P0 · M1 · DONE · Owner: contract tooling maintainer · Dependencies: DC-007, DC-008**
 
 Accept ODCS JSON/YAML and explicit 3.1/3.2 versions. Preserve Opharma's five bundles and multi-object identity. Evaluate existing DDL/GX exporters; document type, key, relationship and quality coverage. Record source checksums and stable object/rule IDs.
+
+Completed, 2026-12-26: offline ARM64 checks passed for ODCS 3.1/3.2 JSON and YAML, duplicate-key rejection and deterministic vendor GX export. All five Opharma bundles at `f1d68d0` validated and produced checksummed inventories covering 43 objects. The vendor SQL exporter omitted declared uniqueness, so the platform PostgreSQL generator owns the documented subset. Its 3.1 and 3.2 CLI exports repeated byte-for-byte; an executable SQL quality rule was rejected. In isolated PostgreSQL 17.7 on ARM64, generated DDL preserved exact decimal and NULL values and rejected duplicate composite keys, duplicate unique values and orphan foreign keys. See [export coverage](docs/TOOLCHAIN.md#export-coverage). Delivery-owned executable rules remain in Opharma, with platform GX rule generation and execution tracked under DC-011.
 
 **Done when:** invalid contracts and unsupported executable rules fail clearly; repeated generation is identical; decimal/NULL/composite-key cases are covered; newer fields cannot be silently discarded. Schema evolution is handled through DC-024.
 

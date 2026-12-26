@@ -40,22 +40,71 @@ def validate(document):
             'errors': [{'path': path, 'rule': rule} for path, rule in errors]}
 
 
+class DuplicateKeyError(ValueError):
+    """A mapping contains a repeated key."""
+
+
+def unique_mapping(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise DuplicateKeyError
+        result[key] = value
+    return result
+
+
+def load_contract(data, suffix):
+    if suffix.lower() not in ('.yaml', '.yml'):
+        return json.loads(data, object_pairs_hook=unique_mapping)
+
+    import yaml
+
+    merge_key = object()
+    checked_mappings = set()
+
+    class ContractLoader(yaml.SafeLoader):
+        def flatten_mapping(self, node):
+            # Check explicit entries before YAML merge expansion. Explicit keys
+            # can still override values inherited from an anchor.
+            if node not in checked_mappings:
+                checked_mappings.add(node)
+                unique_mapping((merge_key if key.tag == 'tag:yaml.org,2002:merge'
+                                else self.construct_object(key), None)
+                               for key, _ in node.value)
+            super().flatten_mapping(node)
+
+    return yaml.load(data, Loader=ContractLoader)
+
+
 def main():
+    from contract_artifacts import UnsupportedArtifact, inventory, postgres_ddl
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('contract', type=Path)
+    parser.add_argument('--artifact', choices=('inventory', 'postgres-ddl'),
+                        help='Include a scoped identity inventory or PostgreSQL DDL in the JSON report.')
     args = parser.parse_args()
+    report = {}
     try:
-        if args.contract.suffix.lower() in ('.yaml', '.yml'):
-            import yaml
-            document = yaml.safe_load(args.contract.read_text())
-        else:
-            document = json.loads(args.contract.read_text())
-        report = validate(document)
+        data = args.contract.read_bytes()
+        report['source_sha256'] = hashlib.sha256(data).hexdigest()
+        document = load_contract(data, args.contract.suffix)
+        report.update(validate(document))
+        if report['valid'] and args.artifact:
+            identities = inventory(document)
+            if args.artifact == 'postgres-ddl':
+                report['ddl'] = postgres_ddl(document)
+            report['inventory'] = identities
+            report['unmapped_contract_fields'] = sorted(set(document) - {'id', 'apiVersion', 'schema'})
+    except UnsupportedArtifact as error:
+        report.update(valid=False, error='UnsupportedArtifact', next_step=str(error))
+    except DuplicateKeyError:
+        report.update(valid=False, error='DuplicateKeyError',
+                      next_step='Remove duplicate mapping keys from the contract.')
     except Exception as error:
         # YAML/parser exceptions can contain the full input, so expose only type.
-        print(json.dumps({'valid': False, 'error': type(error).__name__,
-                          'next_step': 'Check the file, supported apiVersion and platform schema hashes.'}))
-        return 1
+        report.update(valid=False, error=type(error).__name__,
+                      next_step='Check the file, supported apiVersion and platform schema hashes.')
     print(json.dumps(report, indent=2))
     return 0 if report['valid'] else 1
 
