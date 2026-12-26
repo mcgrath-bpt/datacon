@@ -102,7 +102,7 @@ Open Datacon in an editor supporting Dev Containers, then reopen using `.devcont
 | Component | Candidate | Qualification remaining |
 | --- | --- | --- |
 | Workspace image | `python:3.15.2-slim-bookworm`, digest pinned in Dockerfile | Snapshot repositories and full architecture inventories enforced; two uncached builds passed on ARM64/AMD64 |
-| Warehouse image | `pgduckdb/pgduckdb:17-v1.1.1`, digest pinned in Compose; PostgreSQL 17.7, SQL extension 1.1.0 | ARM64/AMD64 smoke passed; full RLS/concurrency matrix remains |
+| Warehouse image | `pgduckdb/pgduckdb:17-v1.1.1`, digest pinned in Compose. PostgreSQL 17.7, SQL extension 1.1.0 | ARM64 and AMD64 smoke passed. See the [DC-010 matrix and 18.7 evaluation](evidence/2026-12-26-warehouse.md). |
 | Python dependency set | Exact versions in `requirements/workspace.txt`, including `jsonschema==4.26.0` and `rpds-py==2026.9.1` | Binary-only, hash-checked installs passed on ARM64/AMD64 with identical repeated inventories |
 | Opharma | Commit in `platform/reference.json` | Local reference and identical replay passed; native Snowflake remains separate |
 

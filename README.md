@@ -31,7 +31,7 @@ Snowflake Semantic Views and the existing Opharma Power BI TMDL model are distin
 
 ## Next implementation batch
 
-1. **DC-010 and DC-011**. Expand PostgreSQL and pg_duckdb access, concurrency and cancellation tests. Use the qualified toolchain to run contract-derived GX checks with explicit outcomes.
+1. **DC-011**. Run contract-derived GX checks with explicit outcomes. DC-010 passed on ARM64 for PostgreSQL 17.7 and the 18.7 candidate. See the [warehouse evidence](docs/evidence/2026-12-26-warehouse.md) for the upgrade decision.
 2. **DC-001, DC-032 and DC-033**. Demonstrate reviewed release adoption in an independent delivery and clean execution without personal dependencies. DEP-001 awaits a Tech Lead decision.
 3. **DC-002 to DC-006**. Verify fresh-machine onboarding, Windows with WSL 3.0.3 and the capped core workload.
 4. **DC-014 to DC-016**. Run S2, S4 and one Semantic View when Snowflake access is available. OpenMetadata integration remains required for v1.

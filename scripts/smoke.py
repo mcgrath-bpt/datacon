@@ -48,7 +48,7 @@ ROLLBACK;
         raise RuntimeError("Role/RLS/accelerated-plan assertions failed:\n" + result.stdout)
     print(json.dumps({"passed": True, "uid": os.getuid(), "extension_version": "1.1.0",
                       "rls": "forced, both execution paths",
-                      "duckdb_plan_observed": True, "scope": "basic smoke only; full DC-010 qualification remains"}, indent=2))
+                      "duckdb_plan_observed": True, "scope": "basic smoke only; run qualify_warehouse.py for DC-010"}, indent=2))
 
 
 if __name__ == "__main__":

@@ -6,13 +6,13 @@ Updated 2026-12-26. Preserve retained Docker volumes, matching credentials and d
 
 The immutable [v0.1.0-rc.1](https://github.com/mcgrath-bpt/datacon/releases/tag/v0.1.0-rc.1) core preview builds from source at `1aa9d2c`. The ODCS inventory and PostgreSQL DDL commands landed later in [PR #6](https://github.com/mcgrath-bpt/datacon/pull/6) at `a34552c`.
 
-PR #6 merged on 2026-12-26 at 08:24:22 UTC. Both sets of core, toolchain and governance checks passed. See the [AMD64 run](https://github.com/mcgrath-bpt/datacon/actions/runs/51920714892) and [governance run](https://github.com/mcgrath-bpt/datacon/actions/runs/51920714982). The branch passed 62 local host tests. DC-007, DC-008 and DC-009 are complete. The [toolchain guide](docs/TOOLCHAIN.md#export-coverage) defines the supported export subset.
+PR #6 merged at `a34552c` and [PR #7](https://github.com/mcgrath-bpt/datacon/pull/7) merged at `f9abe30`. Both passed core, toolchain and governance checks. DC-007 through DC-010 have local acceptance evidence. The [toolchain guide](docs/TOOLCHAIN.md#export-coverage) defines the supported export subset.
 
 The preview includes a manifest, an example ARM64 pin and qualification evidence. Opharma main has no reviewed Datacon pin. The [release guide](docs/RELEASES.md) covers verification. Required checks are active. The accepted administrator bypass and deferred second reviewer remain in effect. DEP-001 awaits a Tech Lead decision.
 
 ## Next work
 
-1. Continue DC-010 with restricted PostgreSQL and pg_duckdb access, concurrency and cancellation tests. DC-011 follows with contract-derived GX checks and outcome policy.
+1. Continue DC-011 with contract-derived GX checks and outcome policy. DC-010 passed twice per image on ARM64. Review the [warehouse evidence](docs/evidence/2026-12-26-warehouse.md) before planning an upgrade. PostgreSQL 17.7 remains the default. The 18.7 candidate needs a separate volume, migration rehearsal and Tech Lead agreement.
 2. Demonstrate independent delivery adoption and clean execution under DC-001, DC-003 and DC-033.
 3. Run [DC-005 measurements](docs/CORE_QUICKSTART.md#measuring-the-core-resource-envelope-dc-005) on a dedicated two-vCPU, 4 GiB daemon or arrange downtime first. The 2026-12-25 baseline used four CPUs and 13.6 GiB. Arrange fresh-machine and Windows WSL 3.0.3 acceptance.
 4. Defer native Snowflake checks until credentials are available. OpenMetadata integration remains required for v1.

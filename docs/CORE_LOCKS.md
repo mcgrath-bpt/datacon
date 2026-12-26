@@ -1,6 +1,6 @@
 # Core dependency locks and qualification
 
-Recorded: 2026-10-29; updated: 2026-10-30. This covers the Python/JSON Schema workspace and PostgreSQL/pg_duckdb core. The [optional toolchain](TOOLCHAIN.md) separately locks GX, contract tooling and SQL drivers. Native Snowflake, catalogue dependencies, WSL, resource certification and release publication remain separate gates.
+Updated 2026-12-26. Core qualification includes the [warehouse access matrix](evidence/2026-12-26-warehouse.md). The default run saves plans and cancellation results in `warehouse-access.txt`. A separate CI job evaluates the PostgreSQL 18.7 candidate. The [optional toolchain](TOOLCHAIN.md) locks GX, contract tooling and SQL drivers.
 
 ## Locked inputs
 
