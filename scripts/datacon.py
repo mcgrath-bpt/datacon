@@ -229,7 +229,7 @@ def catalogue(instance, env, action):
         run(command + ["down"], env=env)
         return
     report = json.loads(proof.read_text())
-    if report["outcome"] != "PASS":
+    if report["outcome"] not in ("PASS", "ALERT"):
         raise DataconError("The pipeline failed. Publication refused.")
     if not password.exists():
         assert_unused(instance, env, prefix="dcmeta-")
@@ -257,7 +257,8 @@ def pipeline(instance, env, publish):
     proof = state / "pipeline.json"
     result = job(compose(instance, "run", "--rm", "--no-deps", "--build", "-T", "toolchain",
                          "python", "/opt/datacon/scripts/local_pipeline.py", name), env, proof)
-    print(f'{result["outcome"]} {result["snapshot"]}, {len(result["checks"])} GX checks. Evidence in {proof}')
+    count = sum(len(c["checks"]) for c in result["scenarios"].values())
+    print(f'{result["outcome"]} S1–S5, {count} GX checks. Evidence in {proof}', flush=True)
     if publish:
         catalogue(instance, env, "publish")
 
@@ -276,10 +277,10 @@ def main(argv=None):
     start = commands.add_parser("up", help="Build and start the core; resume persistent volumes")
     start.add_argument("--workspace-only", action="store_true")
     fresh = commands.add_parser("fresh", help="Start a new named instance without altering retained work")
-    delivery = commands.add_parser("pipeline", help="Run the local S2 proof on an unused instance")
+    delivery = commands.add_parser("pipeline", help="Run the local S1–S5 proof on an unused instance")
     delivery.add_argument("name")
     delivery.add_argument("--catalogue", action="store_true")
-    metadata = commands.add_parser("catalogue", help="Publish retained S2 evidence or stop its private catalogue")
+    metadata = commands.add_parser("catalogue", help="Publish retained scenario evidence or stop its private catalogue")
     metadata.add_argument("operation", choices=("publish", "down"))
     fresh.add_argument("name")
     fresh.add_argument("--workspace-only", action="store_true")

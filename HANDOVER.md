@@ -4,7 +4,7 @@ Updated 2026-12-26. Preserve retained Docker volumes, matching credentials and d
 
 ## Current outcome
 
-[PR #8](https://github.com/mcgrath-bpt/datacon/pull/8) merged at `799ba16`. The development branch adds a [local S2 proof](docs/LOCAL_PIPELINE.md) for DC-011–013 and DC-018–020. All six items remain open. See [ARM64 evidence](docs/evidence/2026-12-26-s2.md). DEP-002 covers the private catalogue trial.
+[PR #9](https://github.com/mcgrath-bpt/datacon/pull/9) merged at `db5543a` with five passing checks. The [local pipeline](docs/LOCAL_PIPELINE.md) now covers S1–S5 and reports the expected S1 alert. See [acceptance evidence](docs/evidence/2026-12-26-scenarios.md). DEP-002 covers the private catalogue trial.
 
 The immutable [v0.1.0-rc.1](https://github.com/mcgrath-bpt/datacon/releases/tag/v0.1.0-rc.1) core preview builds from source at `1aa9d2c`. The ODCS inventory and PostgreSQL DDL commands landed later in [PR #6](https://github.com/mcgrath-bpt/datacon/pull/6) at `a34552c`.
 
@@ -14,7 +14,7 @@ The preview includes a manifest, an example ARM64 pin and qualification evidence
 
 ## Next work
 
-1. Extend DC-011 beyond S2 to ranges, relationships and alert thresholds. DC-010 passed twice per image on ARM64. Review the [warehouse evidence](docs/evidence/2026-12-26-warehouse.md) before planning an upgrade. PostgreSQL 17.7 remains the default. The 18.7 candidate needs a separate volume, migration rehearsal and Tech Lead agreement.
+1. Continue DC-012 and DC-013 with reusable replay interfaces and join, time and access rules. DC-010 passed twice per image on ARM64. Review the [warehouse evidence](docs/evidence/2026-12-26-warehouse.md) before planning an upgrade. PostgreSQL 17.7 remains the default. The 18.7 candidate needs a separate volume, migration rehearsal and Tech Lead agreement.
 2. Demonstrate independent delivery adoption and clean execution under DC-001, DC-003 and DC-033.
 3. Run [DC-005 measurements](docs/CORE_QUICKSTART.md#measuring-the-core-resource-envelope-dc-005) on a dedicated two-vCPU, 4 GiB daemon or arrange downtime first. The 2026-12-25 baseline used four CPUs and 13.6 GiB. Arrange fresh-machine and Windows WSL 3.0.3 acceptance.
 4. Defer native Snowflake checks until credentials are available. OpenMetadata integration remains required for v1.

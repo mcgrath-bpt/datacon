@@ -21,7 +21,7 @@ GX 1.24.1 and Data Contract CLI 1.2.8 declare Python `>=3.10,<3.15`. Use an isol
 
 [Direct requirements](../requirements/toolchain.in), the [complete hash lock](../requirements/toolchain.txt) and [wheel provenance](../requirements/toolchain-wheels.json) record 68 distributions and 83 independently downloaded and SHA-256-verified wheels for CPython 3.14 on Linux ARM64/AMD64. All transitive dependencies are exact. The image uses `--only-binary=:all: --require-hashes`, followed by `pip check`. Bootstrap pip and every OS package come from the [digest-pinned Python image](../containers/toolchain/Dockerfile); no OS packages are installed or updated in that image. Qualification records its complete OS/Python inventories and compares two uncached builds.
 
-The [S2 proof](LOCAL_PIPELINE.md) executes a contract-derived GX Checkpoint on PostgreSQL. DC-011 remains open for broader rule coverage. Native Snowflake, Windows and capped resource acceptance remain open.
+The [S1–S5 proof](LOCAL_PIPELINE.md) runs five GX Checkpoints on PostgreSQL. The [evidence](evidence/2026-12-26-scenarios.md) records structural failures separately from the expected S1 alert. Native Snowflake, Windows and capped resource acceptance remain open.
 
 ## Run a finite tool job
 

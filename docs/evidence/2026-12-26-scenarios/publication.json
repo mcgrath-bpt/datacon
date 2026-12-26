@@ -1,0 +1,27 @@
+{
+  "server": "2.0.5",
+  "sdk": "2.0.5.1",
+  "run": "opharma-2026-12-26T09-32-11Z-6a48980d",
+  "scenarios": {
+    "S01": {
+      "source": "ae8388c0-2a88-4c06-ad69-861eef23d516",
+      "target": "95055629-a997-48fa-9b17-c4fa9a64fbe2"
+    },
+    "S02": {
+      "source": "0f460c49-8d45-4f57-adac-072008c84239",
+      "target": "60c0e432-691d-4b4a-9fd0-28efaeaddcef"
+    },
+    "S03": {
+      "source": "591ce9eb-b79f-4ad4-9cdf-5408a7ae5523",
+      "target": "9f9b7e2d-397b-427e-9295-21ec69967447"
+    },
+    "S04": {
+      "source": "d94dee13-8f4b-45d2-b722-2439dba11ff5",
+      "target": "037a5afe-4f9d-4361-a36e-f4768fa14e78"
+    },
+    "S05": {
+      "source": "c344a2f9-a0cf-4ac8-8087-59d6f840e6c7",
+      "target": "ac24ae52-6161-4b33-8370-641cb34a6691"
+    }
+  }
+}

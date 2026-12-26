@@ -1,5 +1,6 @@
 import importlib.util
 from pathlib import Path
+from contextlib import closing
 import sqlite3
 import tempfile
 import unittest
@@ -20,16 +21,16 @@ class ReplayEvidenceTests(unittest.TestCase):
     def test_snapshot_ignores_order_but_detects_duplicates_and_changed_values(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "model.sqlite"
-            with sqlite3.connect(path) as connection:
+            with closing(sqlite3.connect(path)) as connection, connection:
                 connection.executescript("CREATE TABLE facts(value); INSERT INTO facts VALUES (1), (2);")
             original = reference.database_snapshot(path)
-            with sqlite3.connect(path) as connection:
+            with closing(sqlite3.connect(path)) as connection, connection:
                 connection.executescript("DELETE FROM facts; INSERT INTO facts VALUES (2), (1);")
             self.assertEqual(original, reference.database_snapshot(path))
-            with sqlite3.connect(path) as connection:
+            with closing(sqlite3.connect(path)) as connection, connection:
                 connection.execute("INSERT INTO facts VALUES (1)")
             self.assertNotEqual(original, reference.database_snapshot(path))
-            with sqlite3.connect(path) as connection:
+            with closing(sqlite3.connect(path)) as connection, connection:
                 connection.executescript("DELETE FROM facts; INSERT INTO facts VALUES (1), (3);")
             self.assertNotEqual(original, reference.database_snapshot(path))
 

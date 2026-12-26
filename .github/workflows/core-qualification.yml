@@ -17,9 +17,14 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - name: Reconcile the pinned snapshot and exercise rejection cases
+      - name: Reconcile S1–S5 and verify alert handling and rollback
         run: |
           ./datacon pipeline snapshot
+          jq -e '.outcome == "ALERT" and .stage == "complete" and
+            .scenarios.S01.quality == "ALERT" and
+            ([.scenarios[].checks[]] | length == 51) and
+            all(.scenarios[].checks[]; .outcome == "PASS") and
+            all(.scenarios[].rates[]; .postgresql == .status)' .local/instances/snapshot/pipeline.json
           run=$(jq -er '.run' .local/instances/snapshot/pipeline.json)
           ./datacon --instance snapshot tools -- python /opt/datacon/scripts/qualify_snapshot.py "$run"
       - name: Retain the snapshot evidence
