@@ -21,10 +21,14 @@ jobs:
         run: |
           ./datacon pipeline snapshot
           jq -e '.outcome == "ALERT" and .stage == "complete" and
+            (.delivery.batches | length == 14) and
+            .delivery.registry_sha256 == .scenarios.S01.semantic.annotations.RegistrySHA256 and
             .scenarios.S01.quality == "ALERT" and
             ([.scenarios[].checks[]] | length == 51) and
             all(.scenarios[].checks[]; .outcome == "PASS") and
             all(.scenarios[].rates[]; .postgresql == .status)' .local/instances/snapshot/pipeline.json
+          jq -e --slurpfile approved docs/evidence/2026-12-26-replay/receipt.json \
+            '.delivery == $approved[0]' .local/instances/snapshot/pipeline.json
           run=$(jq -er '.run' .local/instances/snapshot/pipeline.json)
           ./datacon --instance snapshot tools -- python /opt/datacon/scripts/qualify_snapshot.py "$run"
       - name: Retain the snapshot evidence

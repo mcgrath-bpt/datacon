@@ -27,6 +27,22 @@ Use your delivery's approved revision or feature branch before making changes. T
 
 After adding a project, `up` attaches its mounts and credential. This may recreate the shared workspace container and interrupt other terminals in that instance. `up` and `down` remain instance-wide operations; repositories, home state and database volumes persist.
 
+## Check delivery inputs
+
+For a registered, provisioned project using manifest v1, run the verifier from its working directory. Adjust the two paths and the expected batch count to the reviewed delivery. The example assumes an existing input tree. It does not generate data.
+
+```sh
+./datacon --instance delivery project exec opharma -- python /opt/datacon/scripts/replay.py \
+  data/operations-release/public_s3 contracts/odcs --expected 14
+```
+
+The command prints a single JSON receipt after every batch passes. To compare a later run, pass `--previous path/to/receipt.json` with an independently retained copy of that JSON inside the workspace. Keep the approved receipt outside the input tree. Never redirect output onto the previous receipt. A failed check exits non-zero without emitting a receipt. The command writes no files and performs no database operations.
+
+- Supply the expected count independently. The verifier requires b001 through that count, bootstrap first, then incremental batches from one release. Each manifest needs a matching sibling ready marker. Arrival must be at or before its reporting cutoff. Cutoffs must advance. Source event dates remain delivery-owned.
+- The registry contains `source.odcs.json` and any other `*.odcs.json` bundles. The source object names, ordered properties and `sourceSchemaVersion` must match the declared files. The verifier checks the source contract ID, version and byte hash and records the canonical registry hash. Continue validating the full ODCS schema separately.
+- Each listed UTF-8 CSV needs a distinct relative key under the delivery root, a matching SHA-256, byte count, ordered header, row count and consistent width. Load only declared files from a stable snapshot. A self-consistent first receipt establishes no independent provenance. A previous receipt detects a rewritten file even if its manifest and marker were regenerated.
+- This interface checks a complete batch sequence. A longer sequence needs a newly reviewed receipt. Delivery code owns atomic publication and retry. The [Opharma pipeline](LOCAL_PIPELINE.md) also checks a pinned input hash, the SQLite publication audit and unchanged stored rows.
+
 ## Run with a project's database identity
 
 ```sh
