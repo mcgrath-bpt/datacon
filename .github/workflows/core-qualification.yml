@@ -38,6 +38,8 @@ jobs:
             '.bundle == $handoff[0] and (.bundle.scenarios | length == 5)' .local/instances/snapshot/pipeline.json
           run=$(jq -er '.run' .local/instances/snapshot/pipeline.json)
           ./datacon --instance snapshot tools -- python /opt/datacon/scripts/qualify_snapshot.py "$run"
+      - name: Verify authenticated publication, failed migration and retry
+        run: python3 scripts/qualify_catalogue.py --disposable-instance snapshot
       - name: Retain the snapshot evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -46,6 +48,8 @@ jobs:
           path: |
             .local/instances/snapshot/pipeline.json
             .local/instances/snapshot/semantic-bundle.json
+            .local/instances/snapshot/publication.json
+            .local/instances/snapshot/catalogue-qualification.json
           include-hidden-files: true
           retention-days: 30
 

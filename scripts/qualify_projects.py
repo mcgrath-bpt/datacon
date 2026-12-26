@@ -33,7 +33,7 @@ def main():
         runner.save('qualification.json', runner.summary)
         runner.summary['platform_commit'] = runner.run('revision', ['git', 'rev-parse', 'HEAD']).strip()
         runner.summary['input_sha256'] = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
-            for pattern in ('scripts/*.py', 'compose.yaml', '.devcontainer/Dockerfile') for p in sorted(ROOT.glob(pattern))}
+            for pattern in ('scripts/*.py', 'compose.yaml', 'compose.catalogue.yaml', '.devcontainer/Dockerfile') for p in sorted(ROOT.glob(pattern))}
         doctor = json.loads(runner.cli('doctor', 'doctor', '--json'))
         architecture = assert_native(platform.machine(), doctor['daemon_architecture'], args.expected_architecture)
         runner.summary.update(native=True, architecture=architecture)

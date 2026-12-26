@@ -15,11 +15,12 @@ x-server: &server
     SEARCH_TYPE: elasticsearch
     PIPELINE_SERVICE_CLIENT_ENABLED: "false"
     AUTHENTICATION_PROVIDER: basic
-    AUTHORIZER_CLASS_NAME: org.openmetadata.service.security.NoopAuthorizer
-    AUTHORIZER_REQUEST_FILTER: org.openmetadata.service.security.NoopFilter
+    AUTHENTICATION_ENABLE_SELF_SIGNUP: "false"
+    RSA_PUBLIC_KEY_FILE_PATH: /run/secrets/catalogue_public
+    RSA_PRIVATE_KEY_FILE_PATH: /run/secrets/catalogue_private
     OPENMETADATA_HEAP_OPTS: "-Xmx1G -Xms512M"
-  secrets: [catalogue_password]
-  entrypoint: ["/bin/bash", "-ec", 'export DB_USER_PASSWORD="$$(cat /run/secrets/catalogue_password)"; exec /bin/bash "$$@"', "--"]
+  secrets: [catalogue_password, catalogue_admin, catalogue_public, catalogue_private, catalogue_fernet]
+  entrypoint: ["/bin/bash", "-ec", 'export DB_USER_PASSWORD="$$(cat /run/secrets/catalogue_password)"; export AUTHORIZER_ADMIN_PRINCIPALS="[admin:$$(cat /run/secrets/catalogue_admin)]" FERNET_KEY="$$(cat /run/secrets/catalogue_fernet)"; exec /bin/bash "$$@"', "--"]
 
 services:
   metadata-db:
@@ -70,15 +71,41 @@ services:
 
   publish:
     profiles: [jobs]
-    image: docker.getcollate.io/openmetadata/ingestion:2.0.5@sha256:03198edfe7b4ded16e7521bb7ceb7b881c8fcb3e5250397d069bdedbbb2e98be
+    image: &ingestion docker.getcollate.io/openmetadata/ingestion:2.0.5@sha256:03198edfe7b4ded16e7521bb7ceb7b881c8fcb3e5250397d069bdedbbb2e98be
     restart: "no"
     entrypoint: ["python", "/opt/datacon/publish.py"]
-    volumes: ["./scripts/publish.py:/opt/datacon/publish.py:ro"]
+    secrets: [catalogue_admin]
+    volumes: &publisher
+      - ./scripts/publish.py:/opt/datacon/publish.py:ro
+      - ./scripts/catalogue_api.py:/opt/datacon/catalogue_api.py:ro
+      - ./scripts/catalogue_assets.py:/opt/datacon/catalogue_assets.py:ro
+      - ./scripts/catalogue_quality.py:/opt/datacon/catalogue_quality.py:ro
+
+  remote:
+    profiles: [jobs]
+    image: *ingestion
+    network_mode: bridge
+    restart: "no"
+    entrypoint: ["python", "/opt/datacon/publish.py", "--remote"]
+    environment:
+      DATACON_CATALOGUE_URL: ${DATACON_CATALOGUE_URL:-}
+    secrets: [remote_token]
+    volumes: *publisher
 
 networks:
   default:
     internal: true
 secrets:
+  remote_token:
+    file: ${DATACON_STATE_DIR:?select an instance}/remote_token
+  catalogue_admin:
+    file: ${DATACON_STATE_DIR:?select an instance}/catalogue_admin
+  catalogue_public:
+    file: ${DATACON_STATE_DIR:?select an instance}/catalogue_public
+  catalogue_private:
+    file: ${DATACON_STATE_DIR:?select an instance}/catalogue_private
+  catalogue_fernet:
+    file: ${DATACON_STATE_DIR:?select an instance}/catalogue_fernet
   catalogue_password:
     file: ${DATACON_STATE_DIR:?select an instance}/catalogue_password
 volumes:

@@ -175,7 +175,7 @@ with tempfile.TemporaryDirectory() as directory:
             self.summary["working_tree"] = self.run("working-tree", ["git", "status", "--porcelain"])
             self.summary["input_sha256"] = {
                 str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
-                for pattern in (".devcontainer/Dockerfile", "compose.yaml", ".python-version", "requirements/**/*",
+                for pattern in (".devcontainer/Dockerfile", "compose.yaml", "compose.catalogue.yaml", ".python-version", "requirements/**/*",
                                 "scripts/*.py", "platform/*.json")
                 for p in sorted(ROOT.glob(pattern)) if p.is_file()}
             report = json.loads(self.cli("doctor", "doctor", "--json"))

@@ -41,17 +41,4 @@ Inspect `pipeline.json` for the overall outcome, stage, per-scenario checks, obs
 
 ## Optional private catalogue
 
-For synthetic data only. Add `--catalogue` to a new pipeline run or use the following commands after a PASS or ALERT.
-
-```sh
-./datacon --instance example-all catalogue publish
-cat .local/instances/example-all/publication.json
-./datacon --instance example-all catalogue down
-./datacon --instance example-all down
-```
-
-The separate `dcmeta-<instance>` Compose project uses an internal network and no published ports. Authentication and authorisation are bypassed inside this isolated trial. Never attach other workloads, expose the API or point it at real data. There is no host UI, scheduler or remote endpoint. See [DEP-002](DEPENDENCIES.md#dep-002).
-
-Publication sends the saved report through stdin without mounting checkouts, database credentials or warehouse data in the publisher. It upserts reference and warehouse tables, links the contract and TMDL, summarises the successful GX run in the description and verifies both assets and five lineage edges by API. Individual GX histories are local. Catalogue updates are separate API calls. After an interruption, repeat `catalogue publish` to reconcile partial updates. A changed receipt fails the retry. This publishes historical evidence and does not revalidate later edits to the warehouse.
-
-Stop each project separately. Both retain volumes. Preserve the instance directory, including credentials, with the corresponding volumes. Use a new name for a new run. Backup/restore qualification and approval are outstanding. See the [S1–S5 record](evidence/2026-12-26-scenarios.md).
+Add `--catalogue` to a fresh pipeline or run `./datacon --instance example-all catalogue publish` against the saved results. See the [catalogue guide](CATALOGUE.md) for authentication, history, publication of failed runs, retry, recovery and separate shutdown. Older password-only trials need a fresh instance.

@@ -48,6 +48,25 @@ def check_grain(model, rows):
         keys.add(key)
 
 
+def catalogue_mapping(registry):
+    """Expose the reviewed physical mapping and report every field left in Git."""
+    mapping = {}
+    for label in ("source", "consumption"):
+        contract = registry[label]
+        objects = {}
+        for obj in contract["schema"]:
+            columns = {}
+            for prop in obj["properties"]:
+                columns[prop["name"]] = {k: prop[k] for k in ("classification", "logicalType", "businessName")}
+                columns[prop["name"]]["unmapped"] = sorted(set(prop) - set(columns[prop["name"]]) - {"name"})
+            objects[obj["physicalName"]] = {
+                "name": obj["name"], "columns": columns,
+                "unmapped": sorted(set(obj) - {"name", "physicalName", "properties"})}
+        mapping[label] = {"team": contract["team"], "objects": objects,
+                          "unmapped": sorted(set(contract) - {"team", "schema", "id", "version"})}
+    return mapping
+
+
 def build(project, spec, report, rows):
     base = spec["repository"].removesuffix(".git") + "/blob/" + spec["commit"] + "/" + spec["subdirectory"] + "/"
     pins = spec["semantic_assets"]
@@ -65,6 +84,7 @@ def build(project, spec, report, rows):
     fingerprint = sha(json.dumps(registry, sort_keys=True, separators=(",", ":")).encode())
     if fingerprint != report["delivery"]["registry_sha256"]:
         raise ValueError("Different registry")
+    report["catalogue"] = catalogue_mapping(registry)
     semantics = extension(registry["pipeline"], "scenarioSemantics")
     visual = registry["visualization"]
     annotations = dict(re.findall(r"annotation ODCS(\w+) = (.+)", history))

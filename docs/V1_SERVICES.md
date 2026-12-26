@@ -1,6 +1,6 @@
 # Datacon v1 service inventory
 
-Updated 2026-12-26. Datacon Compose provides the workspace, warehouse and optional finite toolchain job. The [private S1–S5 trial](LOCAL_PIPELINE.md) adds the three catalogue services separately. DC-018 to DC-020 still cover supported lifecycle, mapping and quality history. See the [core quick-start](CORE_QUICKSTART.md).
+Updated 2026-12-26. Use `./datacon --instance example-full up --full` for the authenticated five-service profile. See the [catalogue guide](CATALOGUE.md), [acceptance record](evidence/2026-12-26-catalogue.md) and [core quick-start](CORE_QUICKSTART.md). The profile exposes only an internal API. No host UI is published.
 
 OpenMetadata is a required part of the Datacon v1 platform. The Tech Lead owns its supported versions, configuration, lifecycle commands, ingestion tooling and integration tests in the platform repository. Delivery repositories supply their own contracts, ownership declarations, semantic definitions, transformation dependencies and quality rules/results. They do not provision a competing catalogue stack.
 
@@ -24,8 +24,8 @@ OpenMetadata supports database and search dependencies and API-driven ingestion.
 
 | Task | How it runs in v1 | Trigger |
 | --- | --- | --- |
-| OpenMetadata bootstrap/migration | Short-lived `metadata-bootstrap` container using the matching server release | Initial setup and an explicit platform upgrade, before the server becomes ready |
-| Metadata ingestion/publication | Short-lived `metadata-ingest` container with a matching SDK and selected connectors; platform adapters publish contracts, ownership, lineage and saved GX results | A documented sync command or a successful pipeline/validation workflow; retries are explicit and idempotent |
+| OpenMetadata bootstrap/migration | Short-lived `migrate` container using the matching server release | Initial setup and an explicit platform upgrade, before the server becomes ready |
+| Metadata ingestion/publication | Short-lived `publish` container with a matching SDK and selected connectors; platform adapters publish contracts, ownership, lineage and saved GX results | A documented sync command or a successful pipeline/validation workflow; retries are explicit and idempotent |
 | Great Expectations Core | Approved Python environment in `workspace`; the same task interface in CI | Local validation, pipeline checks and CI; no separate quality server |
 | ODCS validation and generation | Approved CLI/Python tools in `workspace` | Contract checks, DDL/migration proposals and GX suite generation |
 | Semantic validation | Tools and tests in `workspace`; native Snowflake checks use a configured remote development account | Validate definitions, joins, grain and measures; deploy/query Semantic Views for native acceptance |

@@ -8,7 +8,7 @@ Read [BACKLOG.md](BACKLOG.md) for prioritised, testable work, [the working guide
 
 The [platform and delivery operating model](docs/OPERATING_MODEL.md) clarifies the boundary: the Tech Lead governs the shared baseline and delivery dependencies; developers can retain personal workspaces or start fresh. Separate Git repositories do not require separate containers or independent development toolchains.
 
-The [S1–S5 proof](docs/LOCAL_PIPELINE.md) now connects reference replay to the warehouse and a private catalogue. Five GX Checkpoints and eight measure comparisons cover the pinned snapshots. The [manifest verifier](docs/DELIVERY_WORKSPACES.md#check-delivery-inputs) is reusable across local deliveries. The [semantic and PostgreSQL evidence](docs/evidence/2026-12-26-semantics.md) covers the portable S1–S5 bundle and local S2/S4 transformations. The full service model and native targets remain open.
+The [S1–S5 proof](docs/LOCAL_PIPELINE.md) now connects reference replay to the warehouse and a private catalogue. Five GX Checkpoints and eight measure comparisons cover the pinned snapshots. The [manifest verifier](docs/DELIVERY_WORKSPACES.md#check-delivery-inputs) is reusable across local deliveries. The [semantic and PostgreSQL evidence](docs/evidence/2026-12-26-semantics.md) covers the portable S1–S5 bundle and local S2/S4 transformations. The [authenticated five-service profile](docs/CATALOGUE.md) publishes ownership, lineage and quality history. DEP-002 and native targets remain open.
 
 ## 1. Confirmed direction
 
@@ -182,4 +182,4 @@ The first core milestone is an implementation increment. Datacon v1 must include
 - Semantic tests cover joins, aggregation grain, NULL/zero, time and non-additive measures; native targets have separate acceptance.
 - Agent evaluation uses a separate evaluator and records failed as well as successful attempts.
 
-DC-007 through DC-013 have local acceptance evidence. The [warehouse evidence](docs/evidence/2026-12-26-warehouse.md) covers the supported PostgreSQL 17.7 workload and the 18.7 candidate. Windows, resource limits, clean delivery adoption, native Snowflake, the catalogue group and agent evaluation still need acceptance.
+DC-007 through DC-013 have local acceptance evidence. The [warehouse evidence](docs/evidence/2026-12-26-warehouse.md) covers the supported PostgreSQL 17.7 workload and the 18.7 candidate. Windows, resource limits, clean delivery adoption, native Snowflake, catalogue adoption and agent evaluation still need acceptance.

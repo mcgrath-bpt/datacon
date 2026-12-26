@@ -26,7 +26,7 @@ The Tech Lead records the affected versions, replacement and applicable deadline
 
 End of support leaves existing pins and published artefacts intact. No unattended upgrade or data migration is permitted. `release verify` checks release identity and publication. Delivery teams check the support deadline separately.
 
-Current evidence is from an existing macOS ARM64/Docker Desktop host and native Linux AMD64 CI. Actual Windows/WSL, fresh-machine onboarding, the 4-GiB/two-vCPU allocation, native Snowflake and OpenMetadata remain unqualified. OpenMetadata and project integration remain required before v1. Local Snowflake connector imports/SQL compilation do not qualify packages inside Snowflake.
+Current evidence is from an existing macOS ARM64/Docker Desktop host and native Linux AMD64 CI. Actual Windows/WSL, fresh-machine onboarding, the 4-GiB/two-vCPU allocation, and native Snowflake remain unqualified. The [local catalogue](evidence/2026-12-26-catalogue.md) awaits DEP-002 approval before release. Local Snowflake connector imports/SQL compilation do not qualify packages inside Snowflake.
 
 ## Prepare and publish
 

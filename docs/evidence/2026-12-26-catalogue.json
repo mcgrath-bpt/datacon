@@ -1,0 +1,99 @@
+{
+  "sdk": "2.0.5.1",
+  "server": "2.0.5",
+  "quality_cases": 58,
+  "stable_retry": true,
+  "migration_blocked": true,
+  "run": "opharma-2026-12-26T19-11-58Z-ef07ad3f",
+  "samples": {
+    "idle_mib": [
+      2809.96,
+      2810.56
+    ],
+    "publication_mib": [
+      2849.91,
+      2825.41,
+      2666.0
+    ],
+    "validation_mib": [
+      2797.39,
+      2863.98,
+      2884.47
+    ]
+  },
+  "unmapped": {
+    "source": {
+      "contract": [
+        "apiVersion",
+        "customProperties",
+        "dataProduct",
+        "description",
+        "domain",
+        "kind",
+        "name",
+        "roles",
+        "servers",
+        "slaProperties",
+        "status",
+        "tags"
+      ],
+      "excluded": [
+        "raw_iqvia_like_affiliation",
+        "raw_iqvia_like_organisation",
+        "raw_iqvia_like_rx_weekly",
+        "raw_veeva_like_staff"
+      ],
+      "objects": [
+        "customProperties",
+        "dataGranularityDescription",
+        "description",
+        "logicalType",
+        "physicalType",
+        "quality"
+      ],
+      "properties": [
+        "businessName",
+        "criticalDataElement",
+        "physicalType",
+        "required"
+      ],
+      "authoritative": "https://github.com/mcgrath-bpt/opharma/blob/f1d68d01e6659ba3b279b98afbb9538cbece7473/pharma-commercial-lab/contracts/odcs/source.odcs.json"
+    },
+    "consumption": {
+      "contract": [
+        "apiVersion",
+        "customProperties",
+        "dataProduct",
+        "description",
+        "domain",
+        "kind",
+        "name",
+        "roles",
+        "servers",
+        "slaProperties",
+        "status",
+        "tags"
+      ],
+      "excluded": [
+        "consumption_dq",
+        "consumption_exceptions"
+      ],
+      "objects": [
+        "dataGranularityDescription",
+        "description",
+        "logicalType",
+        "physicalType",
+        "quality"
+      ],
+      "properties": [
+        "businessName",
+        "criticalDataElement",
+        "physicalType",
+        "primaryKey",
+        "primaryKeyPosition",
+        "required"
+      ],
+      "authoritative": "https://github.com/mcgrath-bpt/opharma/blob/f1d68d01e6659ba3b279b98afbb9538cbece7473/pharma-commercial-lab/contracts/odcs/consumption.odcs.json"
+    }
+  }
+}

@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PATTERNS = ('.devcontainer/Dockerfile', 'containers/toolchain/Dockerfile', 'containers/postgres/*.sh',
-            '.python-version', 'datacon', 'compose.yaml',
+            '.python-version', 'datacon', 'compose.yaml', 'compose.catalogue.yaml',
             'requirements/**/*.txt', 'requirements/os/*', 'scripts/*.py', 'platform/**/*.json')
 
 

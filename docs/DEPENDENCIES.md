@@ -29,6 +29,6 @@ No unrequested dependency is introduced solely to make the backlog appear comple
 
 ## DEP-002
 
-Pending Tech Lead review. The optional [private catalogue experiment](LOCAL_PIPELINE.md) exercises the v1 publication interface without changing delivery prerequisites. [Compose](../compose.catalogue.yaml) pins OpenMetadata server and ingestion images 2.0.5, PostgreSQL 17.7 Alpine and Elasticsearch 9.3.0 by digest. The ingestion image reports SDK 2.0.5.1. Publication uses the HTTP API. No native Snowflake packages change.
+Pending Tech Lead review. The optional [authenticated catalogue profile](CATALOGUE.md) exercises the v1 publication interface without changing delivery prerequisites. [Compose](../compose.catalogue.yaml) pins OpenMetadata server and ingestion images 2.0.5, PostgreSQL 17.7 Alpine and Elasticsearch 9.3.0 by digest. The ingestion image reports SDK 2.0.5.1. Publication uses the HTTP API. No native Snowflake packages change.
 
-Before adoption, qualify authenticated operation, backup and recovery, resource limits, supported hosts and quality history. Keep this synthetic trial off shared networks. No release or delivery pin includes this capability.
+Review [local authentication, database restoration, resource samples and native history](evidence/2026-12-26-catalogue.md). Initial key generation requires host OpenSSL. Full recovery, resource limits and host certification remain outstanding. Keep the local synthetic profile isolated. No release or delivery pin includes this capability.

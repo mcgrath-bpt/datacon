@@ -1,37 +1,15 @@
-"""Publish only the synthetic local proof to the private Compose catalogue."""
+"""Publish retained synthetic evidence with verified catalogue and SDK versions."""
 
 from importlib.metadata import version
-import html
 import json
 import sys
 
-
-def request(method, path, body=None):
-    import requests
-
-    response = requests.request(method, "http://openmetadata:8585/api/v1/" + path,
-                                json=body, timeout=30, allow_redirects=False)
-    if response.status_code not in (200, 201, 204):
-        raise RuntimeError(f"{method} {path} failed ({response.status_code})")
-    return response.json() if response.content else None
+from catalogue_assets import asset, edge, namespace, assets
+from catalogue_quality import history
+from catalogue_api import login, request
 
 
-def asset(service, kind, database, schema, model, description):
-    request("PUT", "services/databaseServices", {"name": service, "serviceType": kind})
-    request("PUT", "databases", {"name": database, "service": service})
-    request("PUT", "databaseSchemas", {"name": schema, "database": service + "." + database})
-    parent = ".".join([service, database, schema])
-    types = {"text": "TEXT", "date": "DATE", "bigint": "BIGINT", "timestamptz": "TIMESTAMPZ", "boolean": "BOOLEAN"}
-    columns = [{"name": k, "dataType": types[v]} for k, v in model["columns"].items()]
-    request("PUT", "tables", {"name": model["table"], "databaseSchema": parent,
-                              "columns": columns, "description": description})
-    table = request("GET", "tables/name/" + parent + "." + model["table"])
-    if html.unescape(table["description"]) != description or [c["name"] for c in table["columns"]] != list(model["columns"]):
-        raise RuntimeError("Asset read-back mismatch")
-    return table["id"]
-
-
-def publish(report):
+def validate(report):
     cases = report.get("scenarios")
     if cases is None:
         # Preserve retries for S2 receipts saved before the multi-scenario run.
@@ -41,7 +19,20 @@ def publish(report):
     elif report["stage"] != "complete":
         raise ValueError("Incomplete promotion")
     else:
-        for case in cases.values():
+        for code, case in cases.items():
+            if "catalogue" in report:
+                model = case["semantic"]
+                required = {"properties", "reconciliation", "uniqueGrain"}
+                required.update(k + ".required" for k in model["required"])
+                required.update(k + ".minimum" for k in model["minimum"])
+                bound = report["bundle"]["scenarios"][code]
+                example = bound["example"]
+                if (required != set(case["checks"]) or bound["table"] != model["table"]
+                        or report["reference"] != report["bundle"]["reference"]
+                        or bound["snapshot"] != case["snapshot"] or example["quality"] != case["quality"]
+                        or example["measures"] != case["observed"]
+                        or example["rates"] != [dict(r, scenario=code, snapshot_id=case["snapshot"]) for r in case["rates"]]):
+                    raise ValueError("Incomplete checks or inconsistent semantic evidence")
             if list(case["observed"].values()) != case["expected_measures"]:
                 raise ValueError("Unreconciled measures")
             for rate in case["rates"]:
@@ -57,12 +48,33 @@ def publish(report):
         if (case["quality"] not in ("PASS", "ALERT") or not case["checks"]
                 or any(c["outcome"] != "PASS" for c in case["checks"].values())):
             raise ValueError("Only validated snapshots can be published")
+    return cases
+
+
+def publish(report):
+    failed = report.get("outcome") in ("FAIL", "NO_DATA", "ERROR") and report.get("finished")
+    cases = {} if failed else validate(report)
     server = request("GET", "system/version")["version"]
     sdk = version("openmetadata-ingestion")
     if server != "2.0.5" or sdk != "2.0.5.1":
         raise RuntimeError("Unexpected catalogue version")
     receipt = {"server": server, "sdk": sdk, "run": report["run"]}
-    if "scenarios" in report:
+    if failed or "catalogue" in report:
+        receipt["scenarios"], tables = assets(report)
+        receipt["quality"] = history(report, tables)
+        receipt["outcome"] = report["outcome"]
+        if not failed:
+            for label, mapping in report["catalogue"].items():
+                used = ({k for case in receipt["scenarios"].values() for k in case["inputs"]}
+                        if label == "source" else {c["semantic"]["table"] for c in cases.values()})
+                objects = mapping["objects"]
+                receipt.setdefault("unmapped", {})[label] = {
+                    "contract": mapping["unmapped"], "excluded": sorted(set(objects) - used),
+                    "objects": sorted({k for obj in objects.values() for k in obj["unmapped"]}),
+                    "properties": sorted({"businessName"} | {k for obj in objects.values()
+                                          for col in obj["columns"].values() for k in col["unmapped"]}),
+                    "authoritative": report["bundle"]["contracts"][label]["url"]}
+    elif "scenarios" in report:
         receipt["scenarios"] = {code: publish_table(case, report["run"]) for code, case in cases.items()}
     else:
         receipt.update(publish_table(report, report["run"]))
@@ -71,7 +83,7 @@ def publish(report):
 
 def publish_table(report, run):
     model = report["semantic"]
-    source = asset("opharma_reference", "CustomDatabase", "sqlite", "main", model,
+    source = asset(namespace("opharma_reference", "CustomDatabase", "sqlite", "main"), model["table"], model["columns"],
                    "Synthetic SQLite reference. Logical columns from " + model["contract"])
     if "observed" in report:
         measures = ". ".join(f"{k} = {v}" for k, v in report["observed"].items())
@@ -85,14 +97,11 @@ def publish_table(report, run):
                    f'{report["expected"]} rows. {measures}. '
                    f'GX PASS ({len(report["checks"])} checks). Run {run}. '
                    f'[Contract]({model["contract"]}) [Model]({model["model"]})')
-    target = asset("opharma", "Postgres", "datacon", "workspace", model, description)
-    request("PUT", "lineage", {"edge": {"fromEntity": {"id": source, "type": "table"},
-                                       "toEntity": {"id": target, "type": "table"}}})
-    edges = request("GET", "lineage/table/" + target)["upstreamEdges"]
-    if sum(e["fromEntity"] == source and e["toEntity"] == target for e in edges) != 1:
-        raise RuntimeError("Lineage read-back mismatch")
+    target = asset(namespace("opharma", "Postgres", "datacon", "workspace"), model["table"], model["columns"], description)
+    edge(source, target, "SQLite reference run " + run)
     return {"source": source, "target": target}
 
 
 if __name__ == "__main__":
+    login(sys.argv[1:] == ["--remote"])
     print(json.dumps(publish(json.load(sys.stdin))))

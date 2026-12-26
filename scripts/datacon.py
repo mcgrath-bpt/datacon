@@ -2,12 +2,14 @@
 """Dependency-free host entry point; stable Python 3.12+ on macOS or Linux/WSL."""
 
 import argparse
+import base64
 import json
 import os
 from pathlib import Path
 import platform
 import re
 import secrets
+import shutil
 import subprocess
 import sys
 
@@ -217,29 +219,73 @@ def job(command, env, output=None, payload=None):
     raise DataconError("Missing job receipt")
 
 
+def catalogue_keys(instance, state, env):
+    names = ("password", "admin", "fernet", "private", "public")
+    paths = [state / ("catalogue_" + name) for name in names]
+    if any(path.exists() for path in paths):
+        if not all(path.is_file() and path.stat().st_size for path in paths):
+            raise DataconError("Incomplete or legacy catalogue credentials. Preserve them and use a new instance.")
+        return
+    assert_unused(instance, env, prefix="dcmeta-")
+    if not shutil.which("openssl"):
+        raise DataconError("OpenSSL is required for initial catalogue key generation.")
+    key = subprocess.check_output(["openssl", "genpkey", "-algorithm", "RSA", "-pkeyopt", "rsa_keygen_bits:2048"],
+                                  stderr=subprocess.DEVNULL)
+    private = subprocess.check_output(["openssl", "pkcs8", "-topk8", "-nocrypt", "-outform", "DER"], input=key)
+    public = subprocess.check_output(["openssl", "pkey", "-pubout", "-outform", "DER"], input=key)
+    values = (secrets.token_urlsafe(32).encode(), b"Aa9!" + secrets.token_hex(16).encode(),
+              base64.urlsafe_b64encode(secrets.token_bytes(32)), private, public)
+    for path, value in zip(paths, values):
+        with path.open("xb") as stream:
+            os.chmod(path, 0o444)
+            stream.write(value)
+
+
 def catalogue(instance, env, action):
     state = state_path(instance)
-    password = state / "catalogue_password"
     proof = state / "pipeline.json"
-    if not proof.exists():
-        raise DataconError("No pipeline evidence for this instance.")
     command = ["docker", "compose", "--project-name", "dcmeta-" + instance,
                "--file", str(ROOT / "compose.catalogue.yaml")]
     if action == "down":
         run(command + ["down"], env=env)
         return
+    if not state.is_dir():
+        raise DataconError("Initialise the instance first.")
+    if action in ("publish", "remote") and not proof.exists():
+        raise DataconError("No pipeline evidence for this instance.")
+    if action == "remote":
+        from catalogue_api import remote_origin
+        try:
+            origin = remote_origin(env.get("DATACON_CATALOGUE_URL", ""))
+        except ValueError as error:
+            raise DataconError("Set DATACON_CATALOGUE_URL to an HTTPS origin.") from error
+        if not (state / "remote_token").is_file():
+            raise DataconError("Provision the instance remote_token before remote publication.")
+        previous = state / "remote-publication.json"
+        if previous.exists() and json.loads(previous.read_text()).get("origin") != origin:
+            raise DataconError("Remote catalogue origin changed. Use a separate instance.")
+    else:
+        catalogue_keys(instance, state, env)
+        previous = state / "publication.json"
+        healthy = run(command + ["ps", "--status", "running", "--format", "{{.Service}} {{.Health}}"],
+                      env=env, capture=True).stdout.splitlines()
+        if not all(service + " healthy" in healthy for service in ("openmetadata", "metadata-search", "metadata-db")):
+            run(command + ["stop", "openmetadata"], env=env)
+            run(command + ["up", "-d", "--wait", "--wait-timeout", "300", "openmetadata"], env=env)
+        if action == "up":
+            return
+        if action == "backup":
+            backup = state / ("catalogue-" + secrets.token_hex(6) + ".dump")
+            with backup.open("xb") as stream:
+                os.chmod(backup, 0o600)
+                subprocess.run(command + ["exec", "-T", "metadata-db", "pg_dump", "-U", "catalogue",
+                                           "-Fc", "catalogue"], env=env, stdout=stream, check=True)
+            print(backup)
+            return
     report = json.loads(proof.read_text())
-    if report["outcome"] not in ("PASS", "ALERT"):
-        raise DataconError("The pipeline failed. Publication refused.")
-    if not password.exists():
-        assert_unused(instance, env, prefix="dcmeta-")
-        with password.open("x") as stream:
-            os.chmod(password, 0o444)
-            stream.write(secrets.token_urlsafe(32) + "\n")
-    run(command + ["up", "-d", "--wait", "--wait-timeout", "300", "openmetadata"], env=env)
-    receipt = job(command + ["run", "--rm", "--no-deps", "-T", "publish"], env,
-                  payload=json.dumps(report))
-    previous = state / "publication.json"
+    receipt = job(command + ["run", "--rm", "--no-deps", "-T", action], env, payload=json.dumps(report))
+    if action == "remote":
+        receipt["origin"] = origin
     if previous.exists() and json.loads(previous.read_text()) != receipt:
         raise DataconError("Catalogue identifiers changed. Inspect the retained publication.")
     projects.save_json(previous, receipt)
@@ -277,12 +323,13 @@ def main(argv=None):
     diagnostic.add_argument("--require-ready", action="store_true", help="Fail unless core is healthy and matches this checkout")
     start = commands.add_parser("up", help="Build and start the core; resume persistent volumes")
     start.add_argument("--workspace-only", action="store_true")
+    start.add_argument("--full", action="store_true", help="Also start the private catalogue")
     fresh = commands.add_parser("fresh", help="Start a new named instance without altering retained work")
     delivery = commands.add_parser("pipeline", help="Run the local S1–S5 proof on an unused instance")
     delivery.add_argument("name")
     delivery.add_argument("--catalogue", action="store_true")
     metadata = commands.add_parser("catalogue", help="Publish retained scenario evidence or stop its private catalogue")
-    metadata.add_argument("operation", choices=("publish", "down"))
+    metadata.add_argument("operation", choices=("up", "publish", "down", "remote", "backup"))
     fresh.add_argument("name")
     fresh.add_argument("--workspace-only", action="store_true")
     commands.add_parser("config", help="Validate Compose configuration without starting containers")
@@ -333,8 +380,12 @@ def main(argv=None):
             if args.action == "fresh" or not state_path(instance).exists():
                 assert_unused(instance, env)
             initialise(instance, fresh=args.action == "fresh")
+            if args.workspace_only and getattr(args, "full", False):
+                raise DataconError("Choose either --workspace-only or --full.")
             services = ["workspace"] if args.workspace_only else ["workspace", "warehouse"]
             run(compose(instance, "up", "--detach", "--build", "--wait", "--wait-timeout", "120", *services), env=env)
+            if getattr(args, "full", False):
+                catalogue(instance, env, "up")
             return 0
         if args.action == "config":
             run(compose(instance, "--profile", "core", "config", "--quiet"), env=env)
