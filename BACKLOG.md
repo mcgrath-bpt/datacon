@@ -4,7 +4,7 @@ Updated 2026-12-26. The [reference manifest](platform/reference.json) pins [Opha
 
 This backlog was initially committed in `601cee3`. The canonical remote is [mcgrath-bpt/datacon](https://github.com/mcgrath-bpt/datacon); no GitHub issues have been created. IDs remain stable when items are split or promoted to an issue tracker. Owners below are responsibility types, not assignments sent to individuals.
 
-The [S1–S5 evidence](docs/evidence/2026-12-26-scenarios.md) extends the [S2 trial](docs/evidence/2026-12-26-s2.md) to all five scenarios. Reusable semantic interfaces, authenticated catalogue lifecycle and native quality history remain open.
+The [S1–S5 evidence](docs/evidence/2026-12-26-scenarios.md) extends the [S2 trial](docs/evidence/2026-12-26-s2.md) to all five scenarios. See the [semantic and PostgreSQL evidence](docs/evidence/2026-12-26-semantics.md) for the portable bundle and public S2/S4 replay. Authenticated catalogue lifecycle and native quality history remain open.
 
 ## Operating rules
 
@@ -172,13 +172,14 @@ Completed locally, 2026-12-26. The [project verifier](docs/DELIVERY_WORKSPACES.m
 
 ### DC-013 — Establish the semantic bundle
 
-**P0 · M1 · OPEN · Owner: semantic maintainer · Dependencies: DC-008, DC-009**
+**P0 · M1 · DONE · Owner: semantic maintainer · Dependencies: DC-008, DC-009**
 
 Link ODCS IDs to entity grains, join/cardinality rules, authoritative sources, time semantics, aggregation/units, NULL/zero behaviour, publication cadence and access intent. Retain native SQL, DAX and TMDL with declared target mappings and verified business examples. Reuse existing Opharma definitions rather than infer new rules.
 
 **Done when:** references validate; invalid joins, double counting and mixed snapshot/rate scopes are caught by fixtures; a machine-readable bundle can be given to an agent without requiring the catalogue or a model server.
 
 ## Early native Snowflake acceptance
+**Evidence:** The [portable bundle](docs/LOCAL_PIPELINE.md#semantic-bundle) covers S1–S5. See the [semantic and PostgreSQL evidence](docs/evidence/2026-12-26-semantics.md).
 
 ### DC-014 — Bind a bounded Snowflake development environment
 
@@ -210,11 +211,12 @@ Create a small Semantic View from versioned YAML and verify dimensions, metrics 
 
 ### DC-017 — Qualify Opharma on PostgreSQL/pg_duckdb
 
-**P1 · M3 · OPEN · Owner: execution maintainer · Dependencies: DC-008, DC-010, DC-012**
+**P1 · M3 · NEEDS_ENVIRONMENT · Owner: execution maintainer · Dependencies: DC-008, DC-010, DC-012**
 
 Port representative S2/S4 transformations first, then expand by need. Compare public-source outputs against SQLite and Snowflake at the same fixture/contract revision; preserve decimal/time/NULL rules and explain dialect differences.
 
 **Done when:** the advertised supported scenarios reconcile across engines, including corrections and replay. A runnable PostgreSQL adapter must not be mistaken for a port merely because DDL was generated.
+**Evidence:** S2 and S4 passed twice on PostgreSQL across all 14 checkpoints. Both latest measures matched through pg_duckdb. Native Snowflake comparison awaits credentials. See the [semantic and PostgreSQL evidence](docs/evidence/2026-12-26-semantics.md).
 
 ### DC-018 — Package the required v1 OpenMetadata service group
 

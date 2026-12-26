@@ -257,6 +257,7 @@ def pipeline(instance, env, publish):
     proof = state / "pipeline.json"
     result = job(compose(instance, "run", "--rm", "--no-deps", "--build", "-T", "toolchain",
                          "python", "/opt/datacon/scripts/local_pipeline.py", name), env, proof)
+    projects.save_json(state / "semantic-bundle.json", result["bundle"])
     count = sum(len(c["checks"]) for c in result["scenarios"].values())
     print(f'{result["outcome"]} S1–S5, {count} GX checks. Evidence in {proof}', flush=True)
     if publish:

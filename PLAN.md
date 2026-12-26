@@ -8,7 +8,7 @@ Read [BACKLOG.md](BACKLOG.md) for prioritised, testable work, [the working guide
 
 The [platform and delivery operating model](docs/OPERATING_MODEL.md) clarifies the boundary: the Tech Lead governs the shared baseline and delivery dependencies; developers can retain personal workspaces or start fresh. Separate Git repositories do not require separate containers or independent development toolchains.
 
-The [S1–S5 proof](docs/LOCAL_PIPELINE.md) now connects reference replay to the warehouse and a private catalogue. Five GX Checkpoints and eight measure comparisons cover the pinned snapshots. The [manifest verifier](docs/DELIVERY_WORKSPACES.md#check-delivery-inputs) is reusable across local deliveries. The full service model, reusable semantic interfaces and native targets remain open.
+The [S1–S5 proof](docs/LOCAL_PIPELINE.md) now connects reference replay to the warehouse and a private catalogue. Five GX Checkpoints and eight measure comparisons cover the pinned snapshots. The [manifest verifier](docs/DELIVERY_WORKSPACES.md#check-delivery-inputs) is reusable across local deliveries. The [semantic and PostgreSQL evidence](docs/evidence/2026-12-26-semantics.md) covers the portable S1–S5 bundle and local S2/S4 transformations. The full service model and native targets remain open.
 
 ## 1. Confirmed direction
 
@@ -110,7 +110,7 @@ ODCS ownership declarations do not implement database permissions. Keep PostgreS
 
 The semantic layer must describe enough meaning for a person or agent to construct the right pipeline: entity grain, keys, authoritative sources, allowed joins/cardinality, measures and aggregation rules, units, NULL/zero behaviour, effective time versus arrival time, correction/deletion rules, publication cadence and access intent.
 
-Create a small versioned semantic bundle that links these definitions to ODCS IDs and native target artefacts. Reuse existing contracts and metadata before inventing another modelling language. Keep executable expressions in their native dialects and declare supported mappings.
+The local pipeline creates a versioned semantic bundle that links these definitions to ODCS IDs and native target artefacts. Reuse existing contracts and metadata before inventing another modelling language. Keep executable expressions in their native dialects and declare supported mappings.
 
 Opharma already has a Power BI TMDL model. Preserve it as a first-class target alongside new Snowflake Semantic View YAML. SQL and DAX are not interchangeable, and equivalent file shapes do not prove equivalent results. Use shared business examples and expected outputs to test both. Native TMDL/DAX/refresh validation needs an appropriate Microsoft engine; it is not established by parsing text in a Linux container.
 
@@ -182,4 +182,4 @@ The first core milestone is an implementation increment. Datacon v1 must include
 - Semantic tests cover joins, aggregation grain, NULL/zero, time and non-additive measures; native targets have separate acceptance.
 - Agent evaluation uses a separate evaluator and records failed as well as successful attempts.
 
-DC-007 through DC-010 have local acceptance evidence. The [warehouse evidence](docs/evidence/2026-12-26-warehouse.md) covers the supported PostgreSQL 17.7 workload and the 18.7 candidate. Windows, resource limits, clean delivery adoption, native Snowflake, the catalogue group and agent evaluation still need acceptance.
+DC-007 through DC-013 have local acceptance evidence. The [warehouse evidence](docs/evidence/2026-12-26-warehouse.md) covers the supported PostgreSQL 17.7 workload and the 18.7 candidate. Windows, resource limits, clean delivery adoption, native Snowflake, the catalogue group and agent evaluation still need acceptance.

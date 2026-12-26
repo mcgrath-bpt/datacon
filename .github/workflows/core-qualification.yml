@@ -24,11 +24,18 @@ jobs:
             (.delivery.batches | length == 14) and
             .delivery.registry_sha256 == .scenarios.S01.semantic.annotations.RegistrySHA256 and
             .scenarios.S01.quality == "ALERT" and
+            .postgresql.public_source_replays == 2 and
+            (.postgresql.snapshots | length == 14) and
+            all(.postgresql.snapshots[]; .S02.rows > 0 and .S04.rows > 0) and
+            .scenarios.S02.duckdb == .scenarios.S02.observed and
+            .scenarios.S04.duckdb == .scenarios.S04.observed and
             ([.scenarios[].checks[]] | length == 51) and
             all(.scenarios[].checks[]; .outcome == "PASS") and
             all(.scenarios[].rates[]; .postgresql == .status)' .local/instances/snapshot/pipeline.json
           jq -e --slurpfile approved docs/evidence/2026-12-26-replay/receipt.json \
             '.delivery == $approved[0]' .local/instances/snapshot/pipeline.json
+          jq -e --slurpfile handoff .local/instances/snapshot/semantic-bundle.json \
+            '.bundle == $handoff[0] and (.bundle.scenarios | length == 5)' .local/instances/snapshot/pipeline.json
           run=$(jq -er '.run' .local/instances/snapshot/pipeline.json)
           ./datacon --instance snapshot tools -- python /opt/datacon/scripts/qualify_snapshot.py "$run"
       - name: Retain the snapshot evidence
@@ -36,7 +43,9 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: snapshot-amd64
-          path: .local/instances/snapshot/pipeline.json
+          path: |
+            .local/instances/snapshot/pipeline.json
+            .local/instances/snapshot/semantic-bundle.json
           include-hidden-files: true
           retention-days: 30
 

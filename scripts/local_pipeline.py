@@ -14,6 +14,8 @@ from urllib.parse import quote
 
 from reference import PLATFORM, database_snapshot, input_hashes, verify_publication, verify_replay
 from replay import inspect_delivery
+import pg_reference
+import semantics
 
 TYPES = {"string": "text", "date": "date", "timestamp": "timestamptz", "integer": "bigint", "boolean": "boolean"}
 
@@ -101,6 +103,14 @@ def extract(name, report):
             rates = [dict(r) for r in conn.execute(
                 "SELECT scope,numerator,denominator,threshold,status FROM consumption_dq "
                 "WHERE snapshot_id=? AND scenario=? ORDER BY scope", (snapshot, code))]
+            for rate in rates:
+                records = conn.execute(
+                    "SELECT snapshot_id, scenario, scope, numerator, denominator, threshold, status "
+                    "FROM visualization_scenario_scorecard WHERE snapshot_id=? AND scenario=? AND scope=?",
+                    (snapshot, code, rate["scope"])).fetchall()
+                score = semantics.check_scope(records)
+                if any(score[k] != v for k, v in rate.items()):
+                    raise ValueError("Scorecard differs from scoped rate")
             if rates != pin["rates"]:
                 raise ValueError("Unexpected quality scope, rate or alert")
             report["scenarios"][code] = dict(snapshot=snapshot, as_of=point["hydration"]["as_of"],
@@ -217,7 +227,7 @@ def canonical(row):
     return tuple(values.items())
 
 
-def measure_values(conn, table, model):
+def measure_values(conn, table, model, accelerated=False):
     """Recognise only the reviewed expressions. Never interpolate DAX into SQL."""
     from sqlalchemy import text
 
@@ -238,7 +248,16 @@ def measure_values(conn, table, model):
                 mapping[f"CALCULATE(COUNTROWS({source}), {ref} = TRUE())"] = f'COUNT(*) FILTER (WHERE "{field}")'
             if kind == "bigint":
                 mapping[f"SUM({ref})"] = f'SUM("{field}")'
-        values[label] = int(conn.scalar(text(f"SELECT {mapping[expr]} FROM {table}")))
+        sql = f"SELECT {mapping[expr]} FROM {table}"
+        if accelerated:
+            # A second scan in the same transaction can fall back to PostgreSQL.
+            with conn.begin():
+                conn.execute(text("SET LOCAL duckdb.force_execution = true"))
+                plan = conn.scalars(text("EXPLAIN ANALYZE " + sql)).all()
+                if not any("DuckDBScan" in line for line in plan):
+                    raise RuntimeError("Missing accelerated plan")
+            conn.execute(text("SET LOCAL duckdb.force_execution = true"))
+        values[label] = int(conn.scalar(text(sql)))
     return values
 
 
@@ -299,6 +318,14 @@ def warehouse(rows, report):
                 case["observed"] = measure_values(conn, stage, model)
                 if list(case["observed"].values()) != case["expected_measures"]:
                     return "FAIL"
+            report["stage"] = "accelerated measures"
+            for code in ("S02", "S04"):
+                with engine.connect() as accelerated:
+                    case = cases[code]
+                    values = measure_values(accelerated, stages[code], case["semantic"], accelerated=True)
+                    if values != case["observed"]:
+                        return "FAIL"
+                    case["duckdb"] = values
             report["stage"] = "promotion"
             json.dumps(report)
             for code, stage in stages.items():
@@ -318,7 +345,19 @@ def main(name):
         raise ValueError("Invalid reference name")
     report = {"run": name, "outcome": "ERROR", "snowflake": "NOT_EXECUTED"}
     try:
-        report["outcome"] = warehouse(extract(name, report), report)
+        rows = extract(name, report)
+        spec = read(PLATFORM / "platform/reference.json")
+        project = Path("/workspaces") / name / spec["subdirectory"]
+        report["stage"] = "semantic bindings"
+        bundle = semantics.build(project, spec, report, rows)
+        report["stage"] = "public SQL"
+        evidence = Path("/workspaces/.datacon-evidence") / name
+        rows.update(pg_reference.reconcile(project, evidence, spec, report))
+        outcome = warehouse(rows, report)
+        if outcome in ("PASS", "ALERT"):
+            semantics.add_examples(bundle, report)
+            report["bundle"] = bundle
+        report["outcome"] = outcome
     except Exception as error:
         report["error"] = type(error).__name__
         import traceback
