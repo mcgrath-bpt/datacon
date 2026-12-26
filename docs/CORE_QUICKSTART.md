@@ -16,6 +16,10 @@ Allocate two CPUs and 4 GiB to Docker for the intended core measurement. The wor
 
 ### Measuring the core resource envelope (DC-005)
 
+The `core-budget-amd64` CI job runs [the measurement script](../scripts/qualify_budget.py) twice on a dedicated Linux runner with systemd and cgroup v2. Each run puts both core services under a single 200% CPU quota and 4 GiB memory ceiling with swap disabled. It verifies container membership, smoke results, all 14 reference checkpoints, replay, restart and kernel OOM counters. The JSON artifact records startup and replay times, idle and peak bytes, volume sizes and image sizes. Image sizes include shared layers. Fresh startup includes the build and any pulls. The second run can use cached layers.
+
+This budget covers the running services. It excludes BuildKit, the Docker daemon and host overhead. The separate whole-VM procedure follows.
+
 Use a dedicated native Docker daemon with a two-vCPU, 4 GiB allocation. Record the configured allocation and the daemon's reported resources before starting. On a shared Docker Desktop daemon, arrange downtime before changing the allocation. Keep catalogue services and other workloads out of the measurement.
 
 ```sh

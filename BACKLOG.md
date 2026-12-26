@@ -48,6 +48,8 @@ Decision, 2026-10-30: the user enabled repository-administrator `always` bypass 
 
 Progress, 2026-12-26. The immutable [v0.1.0-rc.1](https://github.com/mcgrath-bpt/datacon/releases/tag/v0.1.0-rc.1) core preview builds from source at `1aa9d2c`. The ODCS inventory and PostgreSQL DDL commands landed later in [PR #6](https://github.com/mcgrath-bpt/datacon/pull/6) at `a34552c`. Opharma main has no `datacon.lock.json`. Independent adoption and clean execution remain open.
 
+Progress, 2026-12-26. A candidate delivery pin passed [clean acceptance](docs/evidence/2026-12-26-acceptance.md). Adoption on the delivery default branch still requires independent review.
+
 **Done when:** a fresh checkout identifies its approved platform version; release inputs are pinned; a delivery adopts releases under the Tech Lead's compatibility/upgrade policy without sharing platform source/history; initial history and remote location are recorded.
 
 ### DC-002 — Build the minimal Dev Container and core runtime
@@ -64,13 +66,15 @@ Progress, 2026-10-30: actual VS Code graphical attachment, project terminal/data
 
 ### DC-003 — Attach independent delivery repositories safely
 
-**P0 · M1 · OPEN · Owner: platform maintainer · Dependencies: DC-001, DC-002**
+**P0 · M1 · DONE · Owner: platform maintainer · Dependencies: DC-001, DC-002**
 
 Support cloning/opening one or more independent delivery repositories from inside a Datacon workspace, with host-mounted checkouts also available. Keep compatibility metadata minimal: approved release/capabilities plus working directory and commands when needed. Namespace project services/data; optional task containers and delivery descriptors must use the approved baseline rather than define separate toolchains.
 
 Progress, 2026-10-29: actual `down`/`up` preserved an uncommitted Opharma file, its Git revision/status, home state, a database row and credentials. A fresh instance had separate workspace/home/database state, refused name reuse and left the original intact after shutdown. Separate per-project database identities within one instance, host-mounted checkout configuration and two independent delivery repositories in one instance remain outstanding. See [runtime evidence](docs/evidence/2026-10-29-core-runtime.md).
 
 Progress, 2026-10-30: `project` registration supports existing host and volume checkouts, separate database identities, scoped database reset and generated editor configuration. Native ARM64 acceptance used pinned Opharma plus an independent host Git fixture with spaces/dollar in its path. Reprovisioning, both cross-project access denials and resetting A while preserving B passed; recreation preserved dirty files and credentials. Native AMD64 [CI run 40972038473](https://github.com/mcgrath-bpt/datacon/actions/runs/40972038473) also passed the same project checks and both uncached core builds; evidence was downloaded and digest-verified. The existing-core workflow is complete; optional approved dependency environments and release/capability adoption await DC-001/DC-007/DC-032, so the broader item remains open. See [the guide](docs/DELIVERY_WORKSPACES.md) and [evidence](docs/evidence/2026-10-30-delivery-workspaces.md).
+
+Progress, 2026-12-26. The [clean rehearsal](docs/evidence/2026-12-26-acceptance.md) adds published-release execution and dependency isolation to the two-project regression above. The delivery adoption decision remains in DC-001.
 
 **Done when:** two repositories work inside one Datacon instance and retain independent histories; approved dependencies can be isolated where required; container recreation preserves retained uncommitted files; project A's reset cannot affect B; Opharma keeps its existing layout. No checkout is copied into Datacon or silently modified.
 
@@ -89,6 +93,8 @@ Exercise the workflow on an actual Windows host with WSL package 3.0.3 and WSL 2
 Run the core reference under a 4 GiB total container/VM allocation and two vCPUs. Bound PostgreSQL connections, DuckDB memory/threads and validation concurrency. Measure idle/peak memory, elapsed time, disk footprint and warm/cold startup. Catalogue and extra-tool profiles get independent figures.
 
 Baseline, 2026-12-25: a fresh ARM64 instance (`dc005-baseline-20261225-4ca9a37a`) at platform commit `1aa9d2c` passed readiness, core smoke, and all 14 Opharma checkpoints on both initial hydration and replay. The Docker VM reported four CPUs and 14,636,896,256 bytes of memory. A sample taken during the workload showed cgroup peaks to that point of 107,425,792 bytes for the workspace and 123,805,696 bytes for the warehouse, with zero OOM events in both. The capped run still needs end-of-run peaks, VM overhead, timings and disk measurements. The baseline containers and network were removed, with evidence retained in the named workspace volume.
+
+Progress, 2026-12-26. The [Linux budget job](docs/CORE_QUICKSTART.md#measuring-the-core-resource-envelope-dc-005) measures a shared quota for the two core containers. A Docker Desktop VM measurement remains separate.
 
 **Done when:** the selected workload finishes without OOMs or missing work under the cap; a regression budget and measurement recipe are checked in. If the target cannot be met, record the measured minimum and an explicit design decision rather than silently raising it.
 
@@ -353,9 +359,11 @@ Progress, 2026-10-30: [the dependency process](docs/DEPENDENCIES.md), request te
 
 ### DC-033 — Provide resume, fresh and clean acceptance workflows
 
-**P0 · M1 · OPEN · Owner: platform maintainer · Dependencies: DC-002, DC-003, DC-007**
+**P0 · M1 · DONE · Owner: platform maintainer · Dependencies: DC-002, DC-003, DC-007**
 
 Allow developers to retain repositories, uncommitted changes and personal experiments. Provide a fresh approved baseline and isolated task workspace without deleting retained work. Separate persistent source/data from disposable tool state. Clean acceptance uses a committed revision and excludes personal package overlays, inherited virtual environments/node_modules and uncontrolled database contents.
+
+Progress, 2026-12-26. [Clean acceptance](docs/CLEAN_ACCEPTANCE.md) passed the [dirty workspace, isolated release and resume rehearsal](docs/evidence/2026-12-26-acceptance.md).
 
 **Done when:** a developer resumes a dirty workspace, starts separate clean work, and returns with all original files intact; a personal-only dependency cannot satisfy the clean run; fresh state is evidenced by baseline/image and project revision. Restarting a container with contaminated mounts does not qualify as clean.
 

@@ -1,0 +1,53 @@
+[
+  {
+    "instance": "accept-6a7a9f33d63c4a80",
+    "stage": "complete",
+    "passed": true,
+    "revision": "4a0161c0432d9d697209fef7de975e027dfd8f60",
+    "workdir": "pharma-commercial-lab",
+    "platform": {
+      "release": "v0.1.0-rc.1",
+      "commit": "1aa9d2cadd48fdc0b50accf8b26f05d6a2198a61",
+      "capabilities": [
+        "workspace-python",
+        "postgres-duckdb",
+        "quality-contracts"
+      ],
+      "target": "local-linux-arm64",
+      "status": "PUBLISHED_RELEASE_VERIFIED",
+      "delivery_approval": "Required through the delivery repository review controls; not inferred by this command."
+    },
+    "runtime_inputs_sha256": "a6f51c09ae7d441395cf61015f665ac05dd09e9e7fbed50a485a6d1f1e52a9c0",
+    "images": {
+      "workspace": "sha256:fc6a2c8d92f6935862e8db2bbc9e45fe82fed9247aa4e5bea6f2a01587e1377a",
+      "warehouse": "sha256:c624136bd728eafd9b0baca834a86d56dac52d771f88e4db3ff7c30860b76638"
+    },
+    "finished": "2026-12-26T19:48:41.826744+00:00"
+  },
+  {
+    "instance": "accept-8f0313b5880d44b3",
+    "stage": "delivery",
+    "passed": false,
+    "revision": "4a0161c0432d9d697209fef7de975e027dfd8f60",
+    "workdir": "pharma-commercial-lab",
+    "platform": {
+      "release": "v0.1.0-rc.1",
+      "commit": "1aa9d2cadd48fdc0b50accf8b26f05d6a2198a61",
+      "capabilities": [
+        "workspace-python",
+        "postgres-duckdb",
+        "quality-contracts"
+      ],
+      "target": "local-linux-arm64",
+      "status": "PUBLISHED_RELEASE_VERIFIED",
+      "delivery_approval": "Required through the delivery repository review controls; not inferred by this command."
+    },
+    "runtime_inputs_sha256": "a6f51c09ae7d441395cf61015f665ac05dd09e9e7fbed50a485a6d1f1e52a9c0",
+    "images": {
+      "workspace": "sha256:ea7e90fa176300fda7d8e27bf4af859a3a24df13757615e3299f138928fc0f9b",
+      "warehouse": "sha256:c624136bd728eafd9b0baca834a86d56dac52d771f88e4db3ff7c30860b76638"
+    },
+    "error": "CalledProcessError",
+    "finished": "2026-12-26T19:49:07.583426+00:00"
+  }
+]

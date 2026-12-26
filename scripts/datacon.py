@@ -15,8 +15,9 @@ import sys
 
 # Also support host tests loading this file by absolute path.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import projects
+import acceptance
 import diagnostics
+import projects
 import releases
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -343,6 +344,7 @@ def main(argv=None):
     toolchain = commands.add_parser("tools", help="Run a finite command in the isolated toolchain (default: smoke)")
     toolchain.add_argument("command", nargs=argparse.REMAINDER)
     commands.add_parser("check", help="Run host-side unit tests without Docker or network access")
+    acceptance.add_parser(commands)
     projects.add_parser(commands)
     releases.add_parser(commands)
     args = parser.parse_args(argv)
@@ -355,6 +357,8 @@ def main(argv=None):
         if args.action == "catalogue":
             catalogue(instance, env, args.operation)
             return 0
+        if args.action == "accept":
+            return acceptance.handle(args)
         if args.action == "release":
             return releases.handle(args, ROOT)
         if args.action == "project":
