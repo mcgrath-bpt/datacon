@@ -59,7 +59,30 @@ def verify_replay(initial, replay, count):
                 raise RuntimeError("Checkpoint identity or reconciliation failed for " + batch)
 
 
+def verify_publication(database, receipt, report):
+    if report["release_id"] != receipt["release_id"]:
+        raise RuntimeError("Unexpected report release")
+    for batch in receipt["batches"]:
+        point = report["checkpoints"][batch["batch_id"]]["hydration"]
+        if point["as_of"] != batch["as_of"] or point["batch"] != batch["batch_id"]:
+            raise RuntimeError("Report checkpoint differs from validated inputs")
+    verify_audit(database, receipt)
+
+
+def verify_audit(database, receipt):
+    with closing(sqlite3.connect(database.as_uri() + "?mode=ro", uri=True)) as connection:
+        identity = connection.execute("SELECT release_id, contract_registry_sha256 FROM model_identity").fetchall()
+        audit = connection.execute("SELECT snapshot_id, release_id, manifest_sha256, as_of, available_at, status "
+                                   "FROM batch_audit ORDER BY snapshot_id").fetchall()
+    expected = [(b["batch_id"], receipt["release_id"], b["manifest_sha256"], b["as_of"],
+                 b["available_at"], "PUBLISHED") for b in receipt["batches"]]
+    if identity != [(receipt["release_id"], receipt["registry_sha256"])] or audit != expected:
+        raise RuntimeError("Published audit differs from validated inputs")
+
+
 def main():
+    from replay import inspect_delivery
+
     spec = json.loads((PLATFORM / "platform/reference.json").read_text())
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H-%M-%SZ")
     destination = Path("/workspaces") / ("opharma-" + stamp + "-" + uuid.uuid4().hex[:8])
@@ -93,18 +116,28 @@ sys.exit(0 if result.wasSuccessful() else 1)
     tests = json.loads((evidence / "tests.json").read_text())
     if tests["run"] != spec["expected_tests"] or tests["skipped"] != spec["expected_skipped_tests"]:
         raise RuntimeError("Test/skip counts differ from the pinned reference; inspect before accepting")
+    run([python, "src/generate_operations.py", "--out", str(fixture)], project, env)
+    inputs = (fixture / "public_s3", project / "contracts/odcs", spec["expected_checkpoints"])
+    receipt = inspect_delivery(*inputs)
+    hashes = input_hashes(project, fixture)
+    fingerprint = hashlib.sha256(json.dumps(hashes, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    if fingerprint != spec["inputs_sha256"]:
+        raise RuntimeError("Unreviewed reference inputs")
     command = [python, "src/run_operations.py", "--data", str(fixture), "--db", str(database)]
     run(command, project, env)
     report_file = fixture / "evidence/operations-report.json"
     initial_report = json.loads(report_file.read_text())
     (evidence / "first-run.json").write_text(json.dumps(initial_report, indent=2) + "\n")
     validate_report(initial_report, spec["expected_checkpoints"])
-    hashes = input_hashes(project, fixture)
+    verify_publication(database, receipt, initial_report)
+    inspect_delivery(*inputs, previous=receipt)
     before = database_snapshot(database)
     run(command, project, env)
     report = json.loads(report_file.read_text())
     (evidence / "replay.json").write_text(json.dumps(report, indent=2) + "\n")
     validate_report(report, spec["expected_checkpoints"])
+    verify_publication(database, receipt, report)
+    inspect_delivery(*inputs, previous=receipt)
     if database_snapshot(database) != before:
         raise RuntimeError("Identical replay changed stored table rows")
     verify_replay(initial_report, report, spec["expected_checkpoints"])
@@ -113,7 +146,7 @@ sys.exit(0 if result.wasSuccessful() else 1)
     summary = {"recorded_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                "reference_commit": revision, "python": sys.version, "tests": tests,
                "checkpoints": len(report["checkpoints"]), "identical_replay": True,
-               "table_sha256": before, "file_sha256": hashes, "snowflake": "NOT_EXECUTED", "passed": True}
+               "delivery": receipt, "table_sha256": before, "file_sha256": hashes, "snowflake": "NOT_EXECUTED", "passed": True}
     (evidence / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps({"passed": True, "checkout": str(destination), "evidence": str(evidence)}))
 

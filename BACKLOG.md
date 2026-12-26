@@ -4,7 +4,7 @@ Updated 2026-12-26. The [reference manifest](platform/reference.json) pins [Opha
 
 This backlog was initially committed in `601cee3`. The canonical remote is [mcgrath-bpt/datacon](https://github.com/mcgrath-bpt/datacon); no GitHub issues have been created. IDs remain stable when items are split or promoted to an issue tracker. Owners below are responsibility types, not assignments sent to individuals.
 
-The [S1–S5 evidence](docs/evidence/2026-12-26-scenarios.md) extends the [S2 trial](docs/evidence/2026-12-26-s2.md) to all five scenarios. Reusable replay and semantic interfaces, authenticated catalogue lifecycle and native quality history remain open.
+The [S1–S5 evidence](docs/evidence/2026-12-26-scenarios.md) extends the [S2 trial](docs/evidence/2026-12-26-s2.md) to all five scenarios. Reusable semantic interfaces, authenticated catalogue lifecycle and native quality history remain open.
 
 ## Operating rules
 
@@ -162,11 +162,13 @@ Completed locally, 2026-12-26. [Five-scenario acceptance](docs/evidence/2026-12-
 
 ### DC-012 — Standardise immutable inputs and replay evidence
 
-**P0 · M1 · OPEN · Owner: delivery maintainer · Dependencies: DC-008, DC-009**
+**P0 · M1 · DONE · Owner: delivery maintainer · Dependencies: DC-008, DC-009**
 
 Expose Opharma's manifest, ready-marker, ordered-batch, hash and registry-binding conventions through reusable project interfaces. Preserve corrections, tombstones, late-arrival handling and failed/repaired retry. Maintain separate arrival/effective times.
 
 **Done when:** mutated headers/hashes, changed replay identities and missing predecessors are detected; identical replay changes no published data; failure does not expose partial outputs or overwrite trusted state. Native transaction behaviour is proven separately in DC-015.
+
+Completed locally, 2026-12-26. The [project verifier](docs/DELIVERY_WORKSPACES.md#check-delivery-inputs) checks complete manifest-v1 deliveries and compares retained receipts. [Local evidence](docs/evidence/2026-12-26-replay.md) covers two fresh instances, the independent fixture, publication audit, identical replay and failure recovery. Native Snowflake transaction acceptance remains in DC-015.
 
 ### DC-013 — Establish the semantic bundle
 

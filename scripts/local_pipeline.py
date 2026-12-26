@@ -12,7 +12,8 @@ import sys
 import uuid
 from urllib.parse import quote
 
-from reference import PLATFORM, database_snapshot, input_hashes, verify_replay
+from reference import PLATFORM, database_snapshot, input_hashes, verify_publication, verify_replay
+from replay import inspect_delivery
 
 TYPES = {"string": "text", "date": "date", "timestamp": "timestamptz", "integer": "bigint", "boolean": "boolean"}
 
@@ -73,9 +74,13 @@ def extract(name, report):
             or summary["file_sha256"] != input_hashes(project, evidence / "fixture")
             or not db.is_file() or summary["table_sha256"] != database_snapshot(db)):
         raise ValueError("Reference evidence changed")
+    receipt = inspect_delivery(evidence / "fixture/public_s3", project / "contracts/odcs",
+                               spec["expected_checkpoints"], previous=summary["delivery"])
+    report["delivery"] = receipt
     replay = read(evidence / "replay.json")
     initial = read(evidence / "first-run.json")
     verify_replay(initial, replay, spec["expected_checkpoints"])
+    verify_publication(db, receipt, replay)
     report.update(reference=spec["commit"], inputs_sha256=digest(summary["file_sha256"]), scenarios={})
     if report["inputs_sha256"] != spec["inputs_sha256"]:
         raise ValueError("Unreviewed reference inputs")
