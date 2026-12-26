@@ -16,6 +16,8 @@ For the next session, read [HANDOVER.md](HANDOVER.md) first. The workspace targe
 
 Run `./datacon pipeline example-all` with an unused name. The [local pipeline guide](docs/LOCAL_PIPELINE.md) covers replay, PostgreSQL, GX evidence and optional private OpenMetadata publication. The reviewed S1 identity rate triggers an expected ALERT. These commands require the development checkout.
 
+The [authenticated catalogue](docs/CATALOGUE.md) publishes ownership, glossary terms, lineage and 58 quality cases. Start all five services with `./datacon --instance example-full up --full`.
+
 Independent projects can [check delivery inputs](docs/DELIVERY_WORKSPACES.md#check-delivery-inputs) before loading and compare later runs with the original receipt.
 
 ## Start here
@@ -39,7 +41,7 @@ The [portable bundle](docs/LOCAL_PIPELINE.md#semantic-bundle) covers S1–S5. Po
 
 ## Next implementation batch
 
-1. **DC-018**. Qualify the authenticated catalogue lifecycle. The [S1–S5 run](docs/evidence/2026-12-26-scenarios.md) covers the pinned local delivery. DC-010 passed on ARM64 for PostgreSQL 17.7 and the 18.7 candidate. See the [warehouse evidence](docs/evidence/2026-12-26-warehouse.md) for the upgrade decision.
+1. **DEP-002**. Review [catalogue acceptance](docs/evidence/2026-12-26-catalogue.md) before adoption. The [S1–S5 run](docs/evidence/2026-12-26-scenarios.md) covers the pinned local delivery. DC-010 passed on ARM64 for PostgreSQL 17.7 and the 18.7 candidate. See the [warehouse evidence](docs/evidence/2026-12-26-warehouse.md) for the upgrade decision.
 2. **DC-001, DC-032 and DC-033**. Demonstrate reviewed release adoption in an independent delivery and clean execution without personal dependencies. DEP-001 awaits a Tech Lead decision.
 3. **DC-002 to DC-006**. Verify fresh-machine onboarding, Windows with WSL 3.0.3 and the capped core workload.
-4. **DC-014 to DC-017**. Run S2, S4 and one Semantic View when Snowflake access is available. OpenMetadata integration remains required for v1.
+4. **DC-014 to DC-017**. Run S2, S4 and one Semantic View when Snowflake access is available. Catalogue adoption still requires DEP-002 approval.

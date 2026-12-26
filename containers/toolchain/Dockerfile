@@ -18,7 +18,7 @@ COPY platform /opt/datacon/platform
 COPY requirements /opt/datacon/requirements
 COPY .devcontainer/Dockerfile /opt/datacon/.devcontainer/Dockerfile
 COPY containers/toolchain/Dockerfile /opt/datacon/containers/toolchain/Dockerfile
-COPY compose.yaml /opt/datacon/compose.yaml
+COPY compose.yaml compose.catalogue.yaml /opt/datacon/
 COPY containers/postgres /opt/datacon/containers/postgres
 COPY .python-version datacon /opt/datacon/
 RUN python /opt/datacon/scripts/baseline.py > /opt/datacon/baseline.json

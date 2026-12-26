@@ -3,6 +3,7 @@
 !.devcontainer/
 !.devcontainer/Dockerfile
 !compose.yaml
+!compose.catalogue.yaml
 !requirements/
 !requirements/workspace.txt
 !requirements/toolchain.txt

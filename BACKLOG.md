@@ -4,7 +4,7 @@ Updated 2026-12-26. The [reference manifest](platform/reference.json) pins [Opha
 
 This backlog was initially committed in `601cee3`. The canonical remote is [mcgrath-bpt/datacon](https://github.com/mcgrath-bpt/datacon); no GitHub issues have been created. IDs remain stable when items are split or promoted to an issue tracker. Owners below are responsibility types, not assignments sent to individuals.
 
-The [S1–S5 evidence](docs/evidence/2026-12-26-scenarios.md) extends the [S2 trial](docs/evidence/2026-12-26-s2.md) to all five scenarios. See the [semantic and PostgreSQL evidence](docs/evidence/2026-12-26-semantics.md) for the portable bundle and public S2/S4 replay. Authenticated catalogue lifecycle and native quality history remain open.
+The [S1–S5 evidence](docs/evidence/2026-12-26-scenarios.md) extends the [S2 trial](docs/evidence/2026-12-26-s2.md) to all five scenarios. See the [semantic and PostgreSQL evidence](docs/evidence/2026-12-26-semantics.md) for the portable bundle and public S2/S4 replay. The [authenticated catalogue](docs/CATALOGUE.md) publishes lineage and native quality history.
 
 ## Operating rules
 
@@ -220,27 +220,30 @@ Port representative S2/S4 transformations first, then expand by need. Compare pu
 
 ### DC-018 — Package the required v1 OpenMetadata service group
 
-**P1 · M3 · OPEN · Owner: catalogue maintainer · Dependencies: DC-002, DC-007**
+**P1 · M3 · DONE · Owner: catalogue maintainer · Dependencies: DC-002, DC-007**
 
 Provide the platform-owned, pinned local catalogue group: OpenMetadata server, dedicated PostgreSQL metadata database and single-node Elasticsearch. Add short-lived bootstrap/migration and ingestion jobs with the matching SDK, plus a remote endpoint connection mode. Include this group in full v1 startup and allow it to be stopped for core work. Measure resource use independently and document start/stop/backup/reset behaviour, including the absence of UI-managed ingestion scheduling in the baseline.
 
 **Done when:** all five full-platform services pass readiness and persistence tests on the claimed hosts; failed metadata migration prevents server readiness; ingestion populates an example asset; its SDK matches the server; full-mode idle/peak requirements are recorded; and core work succeeds while the catalogue group is stopped. A warehouse reset cannot delete catalogue data or retained project checkouts. This item is required for v1 release.
+**Evidence:** [Local catalogue acceptance and scope](docs/evidence/2026-12-26-catalogue.md). DEP-002 remains pending for adoption.
 
 ### DC-019 — Publish contract, ownership and lineage information
 
-**P1 · M3 · OPEN · Owner: catalogue maintainer · Dependencies: DC-009, DC-012, DC-013, DC-018**
+**P1 · M3 · DONE · Owner: catalogue maintainer · Dependencies: DC-009, DC-012, DC-013, DC-018**
 
 Map project-qualified physical assets, multi-object contracts, ownership, glossary terms and classifications into OpenMetadata. Publish declared/run-backed lineage and immutable source links. Respect Git-managed versus UI-managed fields and inspect ODCS import losses.
 
 **Done when:** Opharma assets can be found and traced to source contracts; repeated sync creates no duplicates; newer unmapped fields remain available in the authoritative source and are reported visibly.
+**Evidence:** [Local catalogue acceptance and scope](docs/evidence/2026-12-26-catalogue.md). DEP-002 remains pending for adoption.
 
 ### DC-020 — Publish GX results without losing meaning
 
-**P1 · M3 · OPEN · Owner: quality maintainer · Dependencies: DC-011, DC-019**
+**P1 · M3 · DONE · Owner: quality maintainer · Dependencies: DC-011, DC-019**
 
 Qualify the pinned GX/OpenMetadata integration or implement a thin external-result publisher. Preserve stable case IDs, observed values, thresholds, outcome/severity, timestamps and revision/snapshot provenance. Save results before publishing and make retries idempotent.
 
 **Done when:** success, expected alert, hard failure and execution error can be distinguished in retained evidence; a catalogue outage can be retried without duplicate results or a false green run. The same rule is not scheduled twice by different engines.
+**Evidence:** [Local catalogue acceptance and scope](docs/evidence/2026-12-26-catalogue.md). DEP-002 remains pending for adoption.
 
 ### DC-021 — Expand cloud acceptance to S3, S1 and S5
 

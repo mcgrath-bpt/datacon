@@ -1,4 +1,4 @@
-"""Reconcile five pinned scenario snapshots without executing delivery SQL or DAX."""
+"""Reconcile five pinned scenario snapshots with reviewed PostgreSQL projections and measure checks."""
 
 from contextlib import closing
 from datetime import datetime, timezone
